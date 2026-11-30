@@ -2108,14 +2108,11 @@ def schedule_team(equipe, tarefas_all):
     day_caps = [DayCapacity(di, equipe=equipe) for di in range(5)]
     rows, pendentes = [], []
 
-    # 1) Zeladoria: paralela na segunda
-    zel = [t_ for t_ in tarefas_all if t_['zeladoria']]
-    zel_cursor = FIRST_OS_MIN
-    for tk in zel:
-        dur_min = int(round(tk['dur_h']*60))
-        rows.append(_row(equipe, 0, tk, zel_cursor, zel_cursor + dur_min, 0.0,
-                         zeladoria=True))
-        zel_cursor += dur_min + GAP_BETWEEN_OS
+    # 1) Zeladoria: fora da grade (30/11/2026, reunião do PCM). Ela ia "paralela na segunda", empilhada desde as 07h30,
+    #    e ocupava ~200 h da programação, com OS às 23h15, meia-noite e 2h da manhã e abertas de 3 a 5 semanas: dura o
+    #    serviço inteiro, a equipe não abre nem fecha direito, e distorcia os indicadores do time e da empresa. Agora não
+    #    entra na grade nem nas pendências (os passos abaixo já a deixam de fora); no App de Campo ela fica em
+    #    acompanhamento. O resumo da equipe conta quantas ficaram fora.
 
     # 2) MPA noturno — OS com pin nas observações saem daqui e vão pro step 3
     mpa = [t_ for t_ in tarefas_all
@@ -2760,7 +2757,7 @@ for equipe in equipes_com_tarefa:
         'Tarefas agendadas': len(rows),
         'Tarefas pendentes': len(pend),
         'Corretivas': int(sub['corretiva'].sum()),
-        'Zeladoria (paralela)': int(sub['zeladoria'].sum()),
+        'Zeladoria (fora da grade)': int(sub['zeladoria'].sum()),
         'MPA noturnas': int((sub['mp_cat']=='MPA').sum()),
     })
 

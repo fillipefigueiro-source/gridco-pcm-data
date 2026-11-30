@@ -1201,6 +1201,10 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
     if fora["erro"]:
         log(f"  ! {fora['erro']}: nada fica de fora por motivo nem pelo backoffice nesta rodada", "WARN")
     puladas_motivo, puladas_bo = 0, set()
+    # A zeladoria fica fora da grade (30/11/2026, reunião do PCM; a mesma regra do programacao_v7): ocupava ~200 h da
+    # programação, com OS de madrugada e abertas por semanas, e distorcia os indicadores. Não entra como OS nova; no App
+    # de Campo ela fica em acompanhamento. É o TIPO da tarefa no Fracttal, como o `is_zeladoria` do motor.
+    puladas_zel = 0
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     incorporadas = 0
@@ -1219,6 +1223,9 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
             continue
         if fora_da_programacao.do_backoffice(fora, row.get("Responsável")):
             puladas_bo.add(os_id)
+            continue
+        if _norm(row.get("Tipo de tarefa")).startswith("zeladoria"):
+            puladas_zel += 1
             continue
         # A CHAVE E' A TAREFA, NAO A OS (01/09/2026). A trava abaixo continua sendo o que
         # impede a duplicacao massiva — ela so passou a contar a coisa certa. Contando OS,
@@ -1365,6 +1372,8 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
     log(f"  → {incorporadas} OS novas incorporadas ({via_solicitacao} vieram de solicitações)")
     if puladas:
         log(f"  → {puladas} tarefa(s) que o PCM tirou da semana (Observacoes_Semana_Atual) ficaram de fora")
+    if puladas_zel:
+        log(f"  → {puladas_zel} tarefa(s) de zeladoria não entraram (zeladoria fica fora da grade)")
     if puladas_motivo or puladas_bo:
         log(f"  → fora da programação (Nexus): {puladas_motivo} tarefa(s) com motivo que tira e "
             f"{len(puladas_bo)} OS do backoffice não entraram como OS nova")
