@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-30T19:36:02Z",
+  "geradoEm": "2026-11-30T20:27:18Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-11-30 .. 2026-12-06",
   "tipologias": {
@@ -9,16 +9,16 @@
       "cor": "#f59e0b",
       "kpis": {
         "total": 6748,
-        "emAberto": 59,
+        "emAberto": 58,
         "atrasadas": 53,
-        "concluidas30d": 903,
-        "concluidas7d": 243,
+        "concluidas30d": 904,
+        "concluidas7d": 244,
         "naSemanaCorrente": 19
       },
       "mttr": {
-        "horas": 5.77,
+        "horas": 5.76,
         "label": "5h 46min",
-        "amostra": 903
+        "amostra": 904
       },
       "tendencia4Semanas": [
         {
@@ -39,7 +39,7 @@
         {
           "semana": "W49",
           "criadas": 19,
-          "finalizadas": 15
+          "finalizadas": 16
         }
       ],
       "topOfensores": {
@@ -47,7 +47,7 @@
           {
             "nome": "(sem equipe)",
             "total": 6748,
-            "emAberto": 59
+            "emAberto": 58
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 59,
+      "total": 58,
       "atrasadas": 53,
       "porStatus": {
-        "naoIniciada": 49,
+        "naoIniciada": 47,
         "emProgresso": 2,
-        "pausada": 8,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 59
+        "(sem equipe)": 58
       },
       "oss": [
         {
@@ -1077,26 +1077,8 @@
           "responsavel": "James Chaves ",
           "criadoPor": "Rúben Nunes da Silva ",
           "supervisor": "James Chaves ",
-          "status": "Não Iniciada",
-          "tarefa": "[MAB200-INVR5.7] - Religamento do MAB200-INVR5.7",
-          "criticidade": "",
-          "dataProgramada": "2026-11-30",
-          "dataCriacao": "2026-11-30",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "20936",
-          "ativo": "Inversor 4.4 Sungrow     { ALT100-INVR4.4 }",
-          "equipe": "",
-          "responsavel": "Anderson  Parente",
-          "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Anderson  Parente",
           "status": "Em progresso",
-          "tarefa": "[ALT100-INVR4.4] - Religamento do ALT100-INVR4.4",
+          "tarefa": "[MAB200-INVR5.7] - Religamento do MAB200-INVR5.7",
           "criticidade": "",
           "dataProgramada": "2026-11-30",
           "dataCriacao": "2026-11-30",
@@ -1114,14 +1096,15 @@
           "responsavel": "Thiago Morais ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Thiago Morais ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Cabine 1] - Análise do Religamento pelo Relé de Proteção",
           "criticidade": "",
           "dataProgramada": "2026-11-30",
           "dataCriacao": "2026-11-30",
-          "dataInicial": "",
+          "dataInicial": "2026-11-30",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -1150,7 +1133,7 @@
           "responsavel": "Matheus Leite ",
           "criadoPor": "Maria Emanuella de Souza Mota ",
           "supervisor": "Matheus Leite ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[THPN-VRT200] - Religamento do THPN-VRT200",
           "criticidade": "",
           "dataProgramada": "2026-11-30",
@@ -1185,6 +1168,26 @@
           "atrasada": false
         },
         {
+          "osId": "20936",
+          "ativo": "Inversor 4.4 Sungrow     { ALT100-INVR4.4 }",
+          "equipe": "",
+          "responsavel": "Anderson  Parente",
+          "criadoPor": "Maria Emanuella de Souza Mota ",
+          "supervisor": "Anderson  Parente",
+          "status": "Finalizados",
+          "tarefa": "[ALT100-INVR4.4] - Religamento do ALT100-INVR4.4",
+          "criticidade": "",
+          "dataProgramada": "2026-11-30",
+          "dataCriacao": "2026-11-30",
+          "dataInicial": "2026-11-30",
+          "dataFinal": "2026-11-30",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "20715",
           "ativo": "Thopen - Linhares 1 - ES Sítio São Francisco, Barro Novo Linhares  Espírito Santo  { THPN-LNH100 }",
           "equipe": "",
@@ -1196,11 +1199,11 @@
           "criticidade": "",
           "dataProgramada": "2026-11-27",
           "dataCriacao": "2026-11-27",
-          "dataInicial": "2026-11-28",
+          "dataInicial": "2026-11-27",
           "dataFinal": "2026-11-30",
           "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 48.0,
+          "horasAteAbrir": 0,
+          "horasAteFechar": 72.0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3585,26 +3588,6 @@
           "atrasada": false
         },
         {
-          "osId": "13675",
-          "ativo": "Inversor 1.3 Huawei SUN2000-215KTL-H0    { MRO100-INVR1.3 }",
-          "equipe": "",
-          "responsavel": "Frank  Melo",
-          "criadoPor": "Raphael Vitoriano",
-          "supervisor": "Frank  Melo",
-          "status": "Finalizados",
-          "tarefa": "[Inversor 1.3] - Religamento do Inversor 1.3",
-          "criticidade": "",
-          "dataProgramada": "2026-09-16",
-          "dataCriacao": "2026-09-16",
-          "dataInicial": "2026-09-23",
-          "dataFinal": "2026-09-23",
-          "linkFracttal": "",
-          "horasAteAbrir": 168.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "13978",
           "ativo": "Thopen - Brodowski 1 - SP Rodovia SP 334 S/N Batatais  São Paulo Brasil { THPN-BWK100 }",
           "equipe": "",
@@ -4165,12 +4148,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2689,
+      "historicoTotal": 2690,
       "subClassificacao": {
         "remoto": 760,
         "local": 5988,
         "remotoEmAberto": 2,
-        "localEmAberto": 57,
+        "localEmAberto": 56,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -4465,8 +4448,8 @@
       "total": 130,
       "atrasadas": 63,
       "porStatus": {
-        "naoIniciada": 120,
-        "emProgresso": 1,
+        "naoIniciada": 119,
+        "emProgresso": 2,
         "pausada": 9,
         "verificacao": 0
       },
@@ -4705,14 +4688,15 @@
           "responsavel": "Gabriel Oliveira ",
           "criadoPor": "Davi Damasceno",
           "supervisor": "Gabriel Oliveira ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPM - Nobreak e Banco de Baterias",
           "criticidade": "",
           "dataProgramada": "2026-10-20",
           "dataCriacao": "2026-10-07",
-          "dataInicial": "",
+          "dataInicial": "2026-11-30",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 1296.0,
           "atrasada": true
         },
         {
@@ -5472,9 +5456,9 @@
           "osId": "19302",
           "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
           "equipe": "",
-          "responsavel": "Ronaldo  Silva",
+          "responsavel": "Marcos  Camargo",
           "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Ronaldo  Silva",
+          "supervisor": "Marcos  Camargo",
           "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPM - Inversor",
           "criticidade": "",
@@ -7058,25 +7042,6 @@
           "atrasada": false
         },
         {
-          "osId": "18944",
-          "ativo": "Sistema de Segurança Parque Veraneiro, Aquiraz - CE, 61700-000 Aquiraz  Ceará Brasil { QAIR-AQZ100-SSEG1 }",
-          "equipe": "",
-          "responsavel": "Adriano Silva ",
-          "criadoPor": "Davi Damasceno",
-          "supervisor": "Adriano Silva ",
-          "status": "Finalizados",
-          "tarefa": "[Qair] - MPM - Sistema CFTV",
-          "criticidade": "",
-          "dataProgramada": "2026-11-13",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-26",
-          "dataFinal": "2026-11-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 408.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "18070",
           "ativo": "Transformador 1 Gázquez     { THPN-SCB100-TRFR1 }",
           "equipe": "",
@@ -7092,6 +7057,25 @@
           "dataFinal": "2026-11-26",
           "linkFracttal": "",
           "horasAteAbrir": 648.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "18944",
+          "ativo": "Sistema de Segurança Parque Veraneiro, Aquiraz - CE, 61700-000 Aquiraz  Ceará Brasil { QAIR-AQZ100-SSEG1 }",
+          "equipe": "",
+          "responsavel": "Adriano Silva ",
+          "criadoPor": "Davi Damasceno",
+          "supervisor": "Adriano Silva ",
+          "status": "Finalizados",
+          "tarefa": "[Qair] - MPM - Sistema CFTV",
+          "criticidade": "",
+          "dataProgramada": "2026-11-13",
+          "dataCriacao": "2026-11-09",
+          "dataInicial": "2026-11-26",
+          "dataFinal": "2026-11-26",
+          "linkFracttal": "",
+          "horasAteAbrir": 408.0,
           "horasAteFechar": 0,
           "atrasada": false
         },
@@ -10923,16 +10907,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1209,
-        "emAberto": 76,
-        "atrasadas": 63,
-        "concluidas30d": 219,
-        "concluidas7d": 71,
+        "emAberto": 74,
+        "atrasadas": 62,
+        "concluidas30d": 221,
+        "concluidas7d": 73,
         "naSemanaCorrente": 15
       },
       "mttr": {
-        "horas": 169.86,
+        "horas": 169.41,
         "label": "7d 1h",
-        "amostra": 219
+        "amostra": 221
       },
       "tendencia4Semanas": [
         {
@@ -10953,7 +10937,7 @@
         {
           "semana": "W49",
           "criadas": 13,
-          "finalizadas": 5
+          "finalizadas": 7
         }
       ],
       "topOfensores": {
@@ -10961,7 +10945,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1209,
-            "emAberto": 76
+            "emAberto": 74
           }
         ],
         "responsaveis": [
@@ -10992,16 +10976,16 @@
           }
         ]
       },
-      "total": 76,
-      "atrasadas": 63,
+      "total": 74,
+      "atrasadas": 62,
       "porStatus": {
         "naoIniciada": 63,
-        "emProgresso": 2,
+        "emProgresso": 0,
         "pausada": 11,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 76
+        "(sem equipe)": 74
       },
       "oss": [
         {
@@ -11780,24 +11764,6 @@
           "atrasada": true
         },
         {
-          "osId": "20187",
-          "ativo": "Inversor 1.9  6x SUN2000-250KTL-H1 / 3x SUN2000-330KTL-H1    { THPN-RCS100-INVR1.9 }",
-          "equipe": "",
-          "responsavel": "Marcelo Lino de Souza ",
-          "criadoPor": "Levi Maia ",
-          "supervisor": "Marcelo Lino de Souza ",
-          "status": "Em progresso",
-          "tarefa": "[Inversor 1.9] - Recomposição de String",
-          "criticidade": "",
-          "dataProgramada": "2026-11-23",
-          "dataCriacao": "2026-11-23",
-          "dataInicial": "2026-11-30",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 168.0,
-          "atrasada": true
-        },
-        {
           "osId": "20180",
           "ativo": "Inversor 1.15 Sungrow SG125HV    { THPN-TNB100-INVR1.15 }",
           "equipe": "",
@@ -12105,24 +12071,6 @@
           "atrasada": false
         },
         {
-          "osId": "20758",
-          "ativo": "Estação Meteorológica  Ipixuna  Pará Brasil { IPX100-ESTM1 }",
-          "equipe": "",
-          "responsavel": "Wesllen  Castro",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Wesllen  Castro",
-          "status": "Em progresso",
-          "tarefa": "[Estação Meteorológica] - Troca de sensores - POA e POARI",
-          "criticidade": "",
-          "dataProgramada": "2026-11-30",
-          "dataCriacao": "2026-11-27",
-          "dataInicial": "2026-11-30",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 72.0,
-          "atrasada": false
-        },
-        {
           "osId": "20726",
           "ativo": "Estação Meteorológica Sitio Santa Tereza, Marzagao KM 02 Diamantino  Mato Grosso Brasil { THPN-DMT100-ESTM1 }",
           "equipe": "",
@@ -12369,6 +12317,25 @@
           "atrasada": false
         },
         {
+          "osId": "20758",
+          "ativo": "Estação Meteorológica  Ipixuna  Pará Brasil { IPX100-ESTM1 }",
+          "equipe": "",
+          "responsavel": "Wesllen  Castro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Wesllen  Castro",
+          "status": "Finalizados",
+          "tarefa": "[Estação Meteorológica] - Troca de sensores - POA e POARI",
+          "criticidade": "",
+          "dataProgramada": "2026-11-30",
+          "dataCriacao": "2026-11-27",
+          "dataInicial": "2026-11-30",
+          "dataFinal": "2026-11-30",
+          "linkFracttal": "",
+          "horasAteAbrir": 72.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
           "osId": "20377",
           "ativo": "Tracker 1.100 STI H250    { GDEN-SON100-ETKR1.100 }",
           "equipe": "",
@@ -12384,6 +12351,25 @@
           "dataFinal": "2026-11-30",
           "linkFracttal": "",
           "horasAteAbrir": 144.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "20187",
+          "ativo": "Inversor 1.9  6x SUN2000-250KTL-H1 / 3x SUN2000-330KTL-H1    { THPN-RCS100-INVR1.9 }",
+          "equipe": "",
+          "responsavel": "Marcelo Lino de Souza ",
+          "criadoPor": "Levi Maia ",
+          "supervisor": "Marcelo Lino de Souza ",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 1.9] - Recomposição de String",
+          "criticidade": "",
+          "dataProgramada": "2026-11-23",
+          "dataCriacao": "2026-11-23",
+          "dataInicial": "2026-11-30",
+          "dataFinal": "2026-11-30",
+          "linkFracttal": "",
+          "horasAteAbrir": 168.0,
           "horasAteFechar": 0,
           "atrasada": false
         },
@@ -14402,25 +14388,6 @@
           "atrasada": false
         },
         {
-          "osId": "17935",
-          "ativo": "Inversor 1.4 SUNGROW     { BLN100-INVR1.4 }",
-          "equipe": "",
-          "responsavel": "Cláudio  Ferreira",
-          "criadoPor": "Levi Maia",
-          "supervisor": "Cláudio  Ferreira",
-          "status": "Finalizados",
-          "tarefa": "Recomposição de String",
-          "criticidade": "",
-          "dataProgramada": "2026-10-29",
-          "dataCriacao": "2026-10-29",
-          "dataInicial": "2026-11-11",
-          "dataFinal": "2026-11-11",
-          "linkFracttal": "",
-          "horasAteAbrir": 312.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "19112",
           "ativo": "Inversor 7.2 Huawei SUN2000-250KTL-H1    { CPP100-INVR7.2 }",
           "equipe": "",
@@ -15124,25 +15091,6 @@
           "atrasada": false
         },
         {
-          "osId": "17934",
-          "ativo": "Tracker 49.100 STI     { IND100-ETKR49.100 }",
-          "equipe": "",
-          "responsavel": "Felipe  Lima",
-          "criadoPor": "Levi Maia ",
-          "supervisor": "Felipe  Lima",
-          "status": "Finalizados",
-          "tarefa": "[Tracker 49.100] - Verificação de Tracker Parado",
-          "criticidade": "",
-          "dataProgramada": "2026-10-29",
-          "dataCriacao": "2026-10-29",
-          "dataInicial": "2026-10-29",
-          "dataFinal": "2026-10-30",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 24.0,
-          "atrasada": false
-        },
-        {
           "osId": "17053",
           "ativo": "Tracker 10.102  Array Technologies | STI    { APOL-RDP100-ETKR10.102 }",
           "equipe": "",
@@ -15162,7 +15110,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 583
+      "historicoTotal": 585
     },
     "engenharia": {
       "label": "Engenharia",
@@ -17181,14 +17129,15 @@
       "responsavel": "James Chaves ",
       "criadoPor": "Rúben Nunes da Silva ",
       "supervisor": "James Chaves ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[MAB200-INVR5.7] - Religamento do MAB200-INVR5.7",
       "criticidade": "",
       "dataProgramada": "2026-11-30",
       "dataCriacao": "2026-11-30",
-      "dataInicial": "",
+      "dataInicial": "2026-11-30",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17256,14 +17205,14 @@
       "linkFracttal": ""
     },
     {
-      "osId": "20936",
-      "ativo": "Inversor 4.4 Sungrow     { ALT100-INVR4.4 }",
+      "osId": "20935",
+      "ativo": "Cabine 1  Ponto Belo  Espírito Santo Brasil { PTB100-CABN1 }",
       "equipe": "",
-      "responsavel": "Anderson  Parente",
-      "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Anderson  Parente",
+      "responsavel": "Thiago Morais ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Thiago Morais ",
       "status": "Em progresso",
-      "tarefa": "[ALT100-INVR4.4] - Religamento do ALT100-INVR4.4",
+      "tarefa": "[Cabine 1] - Análise do Religamento pelo Relé de Proteção",
       "criticidade": "",
       "dataProgramada": "2026-11-30",
       "dataCriacao": "2026-11-30",
@@ -17271,23 +17220,6 @@
       "dataFinal": "",
       "linkFracttal": "",
       "horasAteAbrir": 0,
-      "modalidade": "local"
-    },
-    {
-      "osId": "20935",
-      "ativo": "Cabine 1  Ponto Belo  Espírito Santo Brasil { PTB100-CABN1 }",
-      "equipe": "",
-      "responsavel": "Thiago Morais ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Thiago Morais ",
-      "status": "Não Iniciada",
-      "tarefa": "[Cabine 1] - Análise do Religamento pelo Relé de Proteção",
-      "criticidade": "",
-      "dataProgramada": "2026-11-30",
-      "dataCriacao": "2026-11-30",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
       "modalidade": "local"
     },
     {
@@ -17554,7 +17486,7 @@
       "responsavel": "Matheus Leite ",
       "criadoPor": "Maria Emanuella de Souza Mota ",
       "supervisor": "Matheus Leite ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[THPN-VRT200] - Religamento do THPN-VRT200",
       "criticidade": "",
       "dataProgramada": "2026-11-30",
@@ -17663,23 +17595,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "20758",
-      "ativo": "Estação Meteorológica  Ipixuna  Pará Brasil { IPX100-ESTM1 }",
-      "equipe": "",
-      "responsavel": "Wesllen  Castro",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Wesllen  Castro",
-      "status": "Em progresso",
-      "tarefa": "[Estação Meteorológica] - Troca de sensores - POA e POARI",
-      "criticidade": "",
-      "dataProgramada": "2026-11-30",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-11-30",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0
     },
     {
       "osId": "20757",
@@ -19027,23 +18942,6 @@
       "modalidade": "local"
     },
     {
-      "osId": "20187",
-      "ativo": "Inversor 1.9  6x SUN2000-250KTL-H1 / 3x SUN2000-330KTL-H1    { THPN-RCS100-INVR1.9 }",
-      "equipe": "",
-      "responsavel": "Marcelo Lino de Souza ",
-      "criadoPor": "Levi Maia ",
-      "supervisor": "Marcelo Lino de Souza ",
-      "status": "Em progresso",
-      "tarefa": "[Inversor 1.9] - Recomposição de String",
-      "criticidade": "",
-      "dataProgramada": "2026-11-23",
-      "dataCriacao": "2026-11-23",
-      "dataInicial": "2026-11-30",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 168.0
-    },
-    {
       "osId": "20180",
       "ativo": "Inversor 1.15 Sungrow SG125HV    { THPN-TNB100-INVR1.15 }",
       "equipe": "",
@@ -19975,9 +19873,9 @@
       "osId": "19302",
       "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
       "equipe": "",
-      "responsavel": "Ronaldo  Silva",
+      "responsavel": "Marcos  Camargo",
       "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Ronaldo  Silva",
+      "supervisor": "Marcos  Camargo",
       "status": "Não Iniciada",
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
@@ -22146,14 +22044,15 @@
       "responsavel": "Gabriel Oliveira ",
       "criadoPor": "Davi Damasceno",
       "supervisor": "Gabriel Oliveira ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPM - Nobreak e Banco de Baterias",
       "criticidade": "",
       "dataProgramada": "2026-10-20",
       "dataCriacao": "2026-10-07",
-      "dataInicial": "",
+      "dataInicial": "2026-11-30",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 1296.0
     },
     {
       "osId": "15754",
@@ -22558,25 +22457,6 @@
       "atrasada": false
     },
     {
-      "osId": "18944",
-      "ativo": "Sistema de Segurança Parque Veraneiro, Aquiraz - CE, 61700-000 Aquiraz  Ceará Brasil { QAIR-AQZ100-SSEG1 }",
-      "equipe": "",
-      "responsavel": "Adriano Silva ",
-      "criadoPor": "Davi Damasceno",
-      "supervisor": "Adriano Silva ",
-      "status": "Finalizados",
-      "tarefa": "[Qair] - MPM - Sistema CFTV",
-      "criticidade": "",
-      "dataProgramada": "2026-11-13",
-      "dataCriacao": "2026-11-09",
-      "dataInicial": "2026-11-26",
-      "dataFinal": "2026-11-26",
-      "linkFracttal": "",
-      "horasAteAbrir": 408.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
       "osId": "18307",
       "ativo": "Cabine 1 Rodovia MA-262Km  Nº 01 Matões  Maranhão Brasil { MTS100-CABN1 }",
       "equipe": "",
@@ -22882,6 +22762,26 @@
       "atrasada": false
     },
     {
+      "osId": "20936",
+      "ativo": "Inversor 4.4 Sungrow     { ALT100-INVR4.4 }",
+      "equipe": "",
+      "responsavel": "Anderson  Parente",
+      "criadoPor": "Maria Emanuella de Souza Mota ",
+      "supervisor": "Anderson  Parente",
+      "status": "Finalizados",
+      "tarefa": "[ALT100-INVR4.4] - Religamento do ALT100-INVR4.4",
+      "criticidade": "",
+      "dataProgramada": "2026-11-30",
+      "dataCriacao": "2026-11-30",
+      "dataInicial": "2026-11-30",
+      "dataFinal": "2026-11-30",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "20912",
       "ativo": "NCU 1      { JCD100-NCU1 }",
       "equipe": "",
@@ -22978,6 +22878,25 @@
       "atrasada": false
     },
     {
+      "osId": "20758",
+      "ativo": "Estação Meteorológica  Ipixuna  Pará Brasil { IPX100-ESTM1 }",
+      "equipe": "",
+      "responsavel": "Wesllen  Castro",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Wesllen  Castro",
+      "status": "Finalizados",
+      "tarefa": "[Estação Meteorológica] - Troca de sensores - POA e POARI",
+      "criticidade": "",
+      "dataProgramada": "2026-11-30",
+      "dataCriacao": "2026-11-27",
+      "dataInicial": "2026-11-30",
+      "dataFinal": "2026-11-30",
+      "linkFracttal": "",
+      "horasAteAbrir": 72.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "20750",
       "ativo": "Tracker 31.100 AxialTracker1V Twin    { STN100-ETKR31.100 }",
       "equipe": "",
@@ -23046,11 +22965,11 @@
       "criticidade": "",
       "dataProgramada": "2026-11-27",
       "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-11-28",
+      "dataInicial": "2026-11-27",
       "dataFinal": "2026-11-30",
       "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 48.0,
+      "horasAteAbrir": 0,
+      "horasAteFechar": 72.0,
       "modalidade": "local",
       "atrasada": false
     },
@@ -23910,6 +23829,25 @@
       "linkFracttal": "",
       "horasAteAbrir": 24.0,
       "horasAteFechar": 24.0,
+      "atrasada": false
+    },
+    {
+      "osId": "20187",
+      "ativo": "Inversor 1.9  6x SUN2000-250KTL-H1 / 3x SUN2000-330KTL-H1    { THPN-RCS100-INVR1.9 }",
+      "equipe": "",
+      "responsavel": "Marcelo Lino de Souza ",
+      "criadoPor": "Levi Maia ",
+      "supervisor": "Marcelo Lino de Souza ",
+      "status": "Finalizados",
+      "tarefa": "[Inversor 1.9] - Recomposição de String",
+      "criticidade": "",
+      "dataProgramada": "2026-11-23",
+      "dataCriacao": "2026-11-23",
+      "dataInicial": "2026-11-30",
+      "dataFinal": "2026-11-30",
+      "linkFracttal": "",
+      "horasAteAbrir": 168.0,
+      "horasAteFechar": 0,
       "atrasada": false
     },
     {
@@ -25095,47 +25033,9 @@
       "horasAteAbrir": 456.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "19202",
-      "ativo": "Estação Meteorológica LOT Sucessão, ROD. MA 040, S/N, Jóia Timon  Maranhão Brasil { TIM200-ESTM1 }",
-      "equipe": "",
-      "responsavel": "José Neto ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "José Neto ",
-      "status": "Finalizados",
-      "tarefa": "[Estação Meteorológica] - [TIM200] - Troca de posição dos sensores de POA e POARI da ETM",
-      "criticidade": "",
-      "dataProgramada": "2026-11-12",
-      "dataCriacao": "2026-11-11",
-      "dataInicial": "2026-11-12",
-      "dataFinal": "2026-11-12",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "19175",
-      "ativo": "Transformador 4 GAZQUEZ     { THPN-SDN100-TRFR4 }",
-      "equipe": "",
-      "responsavel": "Janderson Miranda ",
-      "criadoPor": "Davi Damasceno",
-      "supervisor": "Janderson Miranda ",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-11-16",
-      "dataCriacao": "2026-11-10",
-      "dataInicial": "2026-11-13",
-      "dataFinal": "2026-11-13",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3752,
+  "historicoTotal": 3755,
   "totalGeral": 9508,
   "verificacao": {
     "total": 0,
