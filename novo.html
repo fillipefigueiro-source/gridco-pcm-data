@@ -1327,8 +1327,16 @@ async function _pegar(caminhos){
       const r = await fetch(c + (c.includes("?") ? "&" : "?") + "t=" + Date.now(),
                             { cache: "no-store" });
       if (r.ok) return await r.json();
+      /* 503 da /api/dados = o cadastro de acessos nao respondeu para quem so ve
+         algumas usinas (acesso por usina, 30/11/2026). Nao tenta o arquivo
+         estatico (daria 403 e a tela diria "sem acesso"): sobe a frase do servidor. */
+      if (r.status === 503) {
+        let m = ""; try { m = (await r.json()).erro || ""; } catch (e2) {}
+        const er = new Error(m || "O painel está atualizando. Tente de novo em 1 minuto.");
+        er.atualizando = true; throw er;
+      }
       ultimo = "HTTP " + r.status + " em " + c;
-    } catch (e) { ultimo = e.message + " em " + c; }
+    } catch (e) { if (e && e.atualizando) throw e; ultimo = e.message + " em " + c; }
   }
   throw new Error(ultimo || "sem origem");
 }
@@ -1368,6 +1376,11 @@ async function _quemEntrou(){
     return { papeis, quem: p.userDetails || "" };
   } catch (e) { return null; }        // sem /.auth (uso local): seletor volta
 }
+function _atualizando(msg){
+  document.querySelector(".main").innerHTML =
+    '<div class="carga-erro"><b>' + _esc(msg) + '</b>'
+    + '<div><button type="button" onclick="location.reload()">Tentar de novo</button></div></div>';
+}
 function _semPapel(quem){
   document.querySelector(".main").innerHTML =
     '<div class="carga-erro"><b>Sua conta autenticou, mas ainda nao tem acesso a este painel.</b>'
@@ -1393,7 +1406,8 @@ function _semPapel(quem){
        contato da Thopen, um minuto de intervalo, sem entender o que fazer. */
     const _m = (e && e.message) || "";
     const _s = (typeof window !== "undefined" && window.__SESSAO) || null;
-    if (_m.indexOf("403") >= 0 && _s) { _avisarFalha(_m, "sem-papel"); _semPapel(_s.quem); }
+    if (e && e.atualizando) { _avisarFalha(_m, "cadastro-fora"); _atualizando(_m); }
+    else if (_m.indexOf("403") >= 0 && _s) { _avisarFalha(_m, "sem-papel"); _semPapel(_s.quem); }
     else { _falha(_m, "carga"); }
     return;
   }

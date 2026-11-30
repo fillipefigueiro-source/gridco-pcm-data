@@ -114,4 +114,63 @@ async function gravar(acessos, etag) {
 
 const normalizar = (e) => String(e || '').trim().toLowerCase();
 
-module.exports = { CLIENTES, ler, gravar, normalizar };
+// ── ACESSO POR USINA (30/11/2026) ────────────────────────────────────────────
+// O cadastro pode limitar a pessoa a algumas usinas do cliente: `usinas` é a
+// lista (o nome exato da coluna `usina` do banco_dados.json). Sem `usinas`, ou
+// com `null`, a pessoa vê TODAS as usinas do cliente, inclusive as que entrarem
+// depois. Lista vazia não existe: a tela e a API recusam.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+// As usinas de cada cliente, tiradas do dado que o deploy embute (api/data,
+// o mesmo arquivo que a /api/dados serve). Todas as semanas do arquivo, para a
+// usina que não teve tarefa nesta semana também aparecer na tela.
+function usinasPorCliente() {
+  const base = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'banco_dados.json'), 'utf8'));
+  const por = {};
+  for (const w of base.semanas || []) {
+    for (const r of w.rows || []) {
+      const c = String(r.cliente || ''), u = String(r.usina || '').trim();
+      if (!c || !u) continue;
+      (por[c] = por[c] || new Set()).add(u);
+    }
+  }
+  const out = {};
+  for (const [c, s] of Object.entries(por)) out[c] = Array.from(s).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return out;
+}
+
+// O papel `ce-<hash>` que o login dá a quem é cliente: a /api/dados acha o
+// cadastro da pessoa por ele, e não pelo `userDetails` (no convidado da
+// Microsoft o userDetails pode vir no formato do UPN, e o e-mail do cadastro
+// não casaria). Hash, e não o e-mail: o papel não carrega dado pessoal.
+const hashEmail = (e) => 'ce-' + crypto.createHash('sha256').update(normalizar(e)).digest('hex').slice(0, 24);
+
+// O papel que marca quem só vê algumas usinas: SÓ essas contas dependem do
+// cadastro a cada carga (se ele não responder, elas recebem o aviso, nunca o
+// cliente inteiro). Quem vê todas abre como sempre, mesmo com o cadastro fora.
+const PAPEL_RESTRITO = 'usinas-restritas';
+
+const restrito = (a) => Array.isArray(a && a.usinas);
+
+// A leitura do cadastro com memória de 5 min e duas tentativas: um soluço do
+// Blob não vira tela de erro para o cliente.
+let _memoria = null;
+const MEMORIA_MS = 5 * 60 * 1000;
+async function lerComMemoria(agora = Date.now()) {
+  if (_memoria && agora - _memoria.em < MEMORIA_MS) return _memoria.acessos;
+  let erro;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const { acessos } = await module.exports.ler();
+      _memoria = { em: agora, acessos };
+      return acessos;
+    } catch (e) { erro = e; }
+  }
+  throw erro;
+}
+const esquecerMemoria = () => { _memoria = null; };
+
+module.exports = { CLIENTES, ler, gravar, normalizar, usinasPorCliente, hashEmail, PAPEL_RESTRITO, restrito,
+                   lerComMemoria, esquecerMemoria };

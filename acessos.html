@@ -42,6 +42,17 @@
   .vazio{text-align:center;color:var(--muted);padding:26px 10px;font-size:13px}
   .nota{background:var(--soft);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted);margin-top:14px}
   .nota b{color:var(--ink)}
+  .usinas{margin-top:14px;flex:1 1 100%}
+  .usinas .modo{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  .usinas .modo label,.usinas .lista label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:400;
+    text-transform:none;letter-spacing:0;color:var(--ink);margin:0;cursor:pointer}
+  .usinas input[type=radio],.usinas input[type=checkbox]{min-width:0;width:16px;height:16px;margin:0;padding:0}
+  .usinas .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px;margin-top:10px;
+    padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+  .usinas .conta{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .chip.parte{display:inline-block;margin-left:6px}
+  .meta-usinas{font-size:12px;color:var(--muted);margin-top:4px}
+  .tabela{overflow-x:auto}   /* no celular a tabela rola dentro do cartão, e não a página */
   @media(max-width:620px){ input,select{min-width:100%} form>div{flex:1 1 100%} }
 </style>
 </head>
@@ -70,6 +81,15 @@
         <label for="papel">Vai poder ver</label>
         <select id="papel" required><option value="">— escolha o cliente —</option></select>
       </div>
+      <!-- acesso por usina (30/11/2026): todas as do cliente, ou só as marcadas -->
+      <div class="usinas" id="usinas" hidden>
+        <div class="modo">
+          <label><input type="radio" name="modo" value="todas" checked> Todas as usinas do cliente</label>
+          <label><input type="radio" name="modo" value="algumas"> Só as usinas marcadas</label>
+        </div>
+        <div class="lista" id="lista-usinas" hidden></div>
+        <p class="conta" id="conta-usinas"></p>
+      </div>
       <div><button type="submit" id="salvar">Cadastrar</button></div>
     </form>
   </div>
@@ -77,13 +97,14 @@
   <div class="card">
     <h2>Cadastrados</h2>
     <p class="sub" id="contagem">—</p>
-    <table>
+    <div class="tabela"><table>
       <thead><tr><th>E-mail</th><th>Vê o cliente</th><th>Cadastrado por</th><th></th></tr></thead>
       <tbody id="linhas"></tbody>
-    </table>
+    </table></div>
     <div class="nota">
-      <b>O que o cliente vê:</b> só as linhas do cliente dele, servidas pela
-      <code>/api/dados</code>. As abas internas e os arquivos de dados brutos ficam fechados —
+      <b>O que o cliente vê:</b> só as linhas do cliente dele (ou só das usinas marcadas), servidas pela
+      <code>/api/dados</code>. Com "Todas as usinas", a usina nova do cliente entra sozinha; com "Só as
+      marcadas", ela entra quando alguém a marcar aqui. As abas internas e os arquivos de dados brutos ficam fechados —
       isso não depende desta tela, é regra de rota no Azure.
     </div>
   </div>
@@ -115,6 +136,35 @@ async function chamar(metodo, corpo) {
   return d;
 }
 
+// as usinas de cada cliente, que o GET traz (o nome exato do dado). O nome na
+// tela sai sem o "Cliente - " da frente
+let USINAS = {};
+const curta = (u, cliente) => String(u).startsWith(cliente + ' - ') ? String(u).slice(cliente.length + 3) : String(u);
+function modo() { return (document.querySelector('input[name=modo]:checked') || {}).value || 'todas'; }
+function marcadas() { return Array.from(document.querySelectorAll('#lista-usinas input:checked')).map(x => x.value); }
+function pintarUsinas(manter) {
+  const sel = $('papel'), papel = sel.value;
+  const nome = papel ? sel.options[sel.selectedIndex].textContent : '';
+  const lista = USINAS[papel] || [];
+  $('usinas').hidden = !papel;
+  const algumas = modo() === 'algumas';
+  $('lista-usinas').hidden = !algumas;
+  if (!manter) {
+    $('lista-usinas').innerHTML = lista.map(u => '<label><input type="checkbox" value="' + esc(u) + '"> ' +
+      esc(curta(u, nome)) + '</label>').join('') || '<span class="meta-usinas">Sem usina deste cliente no dado do painel.</span>';
+  }
+  contar();
+}
+function contar() {
+  const papel = $('papel').value, total = (USINAS[papel] || []).length;
+  $('conta-usinas').textContent = modo() === 'todas'
+    ? 'Todas as ' + total + ' usinas, e as que entrarem depois.'
+    : marcadas().length + ' de ' + total + ' usinas. Usina nova deste cliente só entra quando for marcada aqui.';
+}
+$('papel').addEventListener('change', () => pintarUsinas(false));
+document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => pintarUsinas(true)));
+$('lista-usinas').addEventListener('change', contar);
+
 function desenhar(dados) {
   const tb = $('linhas');
   tb.innerHTML = '';
@@ -131,7 +181,11 @@ function desenhar(dados) {
     const tr = document.createElement('tr');
     tr.innerHTML =
       '<td class="email">' + esc(a.email) + '</td>' +
-      '<td><span class="chip">' + esc(a.cliente || a.papel) + '</span></td>' +
+      '<td><span class="chip">' + esc(a.cliente || a.papel) + '</span>' +
+        (Array.isArray(a.usinas)
+          ? '<span class="chip parte">' + a.usinas.length + ' de ' + ((USINAS[a.papel] || []).length || '?') + ' usinas</span>' +
+            '<div class="meta-usinas">' + a.usinas.map(u => esc(curta(u, a.cliente || ''))).join(', ') + '</div>'
+          : '<div class="meta-usinas">todas as usinas</div>') + '</td>' +
       '<td class="meta">' + esc(a.por || '—') +
         (a.quando ? '<br>' + esc(String(a.quando).slice(0, 10).split('-').reverse().join('/')) : '') + '</td>' +
       '<td style="text-align:right"></td>';
@@ -149,6 +203,7 @@ async function carregar() {
   try {
     const d = await chamar('GET');
     const sel = $('papel');
+    for (const c of d.clientes || []) USINAS[c.papel] = c.usinas || [];
     if (sel.options.length <= 1) {
       for (const c of d.clientes || []) {
         const o = document.createElement('option');
@@ -168,11 +223,18 @@ $('form').onsubmit = async (ev) => {
   const email = $('email').value.trim();
   const papel = $('papel').value;
   if (!email || !papel) return;
+  const corpo = { email, papel };
+  if (modo() === 'algumas') {
+    corpo.usinas = marcadas();
+    if (!corpo.usinas.length) { avisar('Marque pelo menos uma usina, ou escolha "Todas as usinas do cliente".'); return; }
+  }
   $('salvar').disabled = true;
   try {
-    const d = await chamar('POST', { email, papel });
+    const d = await chamar('POST', corpo);
     avisar(email + ' foi ' + d.acao + '.', 'ok');
     $('email').value = ''; $('papel').value = '';
+    document.querySelector('input[name=modo][value=todas]').checked = true;
+    pintarUsinas(false);
     await carregar();
     avisar(email + ' foi ' + d.acao + '.', 'ok');
   } catch (e) {

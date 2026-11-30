@@ -73,6 +73,20 @@ async function authEntrar(p) {
   // No Pages/local não há /api, e CONFIG.JSON_URL continua o arquivo estático.
   CONFIG.JSON_URL = '/api/dados';
   await loadDB();
+  // acesso por usina (30/11/2026): o cadastro fora devolve 503 para quem só vê
+  // algumas usinas. Em vez do painel vazio, a frase do servidor e o Tentar de novo
+  if (window._erroDados && window._erroDados.status === 503) {
+    const err = document.getElementById('l-err');
+    if (err) {
+      err.style.display = 'block';
+      err.textContent = window._erroDados.msg || 'O painel está atualizando. Tente de novo em 1 minuto.';
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Tentar de novo'; b.style.marginLeft = '10px';
+      b.onclick = () => location.reload();
+      err.appendChild(b);
+    }
+    return;
+  }
   if (roles.includes('admin')) {
     S.isAdmin = true; S.user = 'Admin';
     // a chave da Gestão MPAS continua sendo pedida na aba (o mpas.json é cifrado)

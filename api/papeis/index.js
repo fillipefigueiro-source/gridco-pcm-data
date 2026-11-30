@@ -23,7 +23,7 @@ const TENANT_GRID = '70958e9f-5279-4fff-9577-93c88901a19e';
 // (api/acessos). A lista branca dos 11 papéis vem do mesmo módulo, para não
 // existirem duas listas que possam divergir em silêncio — que foi o achado A do
 // Fabrício em outra roupagem.
-const { CLIENTES, ler, normalizar } = require('../_acessos_store');
+const { CLIENTES, ler, normalizar, hashEmail, PAPEL_RESTRITO, restrito } = require('../_acessos_store');
 const PAPEIS_CLIENTE = new Set(Object.keys(CLIENTES));
 
 // Papel-sentinela: sai em TODO login que passa por esta função, inclusive quem
@@ -101,7 +101,14 @@ async function clientesDoEmail(email) {
   const { acessos } = await ler();          // se o Blob falhar, propaga e fecha
   return acessos
     .filter((a) => normalizar(a.email) === email)
-    .map((a) => ({ variavel: 'cadastro', papel: String(a.papel || '').toLowerCase() }));
+    .map((a) => ({ variavel: 'cadastro', papel: String(a.papel || '').toLowerCase(), restrito: restrito(a) }));
+}
+
+// O papel do cliente, o `ce-<hash>` do e-mail do cadastro (a /api/dados acha o
+// cadastro por ele) e, quando o cadastro limita as usinas, a marca
+// `usinas-restritas` (acesso por usina, 30/11/2026).
+function papeisDeCliente(achado, email) {
+  return [achado.papel, hashEmail(email)].concat(achado.restrito ? [PAPEL_RESTRITO] : []);
 }
 
 module.exports = async function (context, req) {
@@ -126,7 +133,7 @@ module.exports = async function (context, req) {
         // cliente: se estiver cadastrado, entra como cliente; senão, nada.
         const c = await clientesDoEmail(email);
         if (c.length === 1 && PAPEIS_CLIENTE.has(c[0].papel)) {
-          papeis = [c[0].papel];
+          papeis = papeisDeCliente(c[0], email);
           motivo = 'convidado B2B, cadastrado como cliente';
         } else {
           motivo = 'convidado B2B sem cadastro de cliente';
@@ -152,7 +159,7 @@ module.exports = async function (context, req) {
       } else if (achados.length === 1) {
         const { papel } = achados[0];
         if (PAPEIS_CLIENTE.has(papel)) {
-          papeis = [papel];
+          papeis = papeisDeCliente(achados[0], email);
           motivo = 'cadastro de cliente';
         } else {
           // Erro de digitação no nome da variável. O papel "existiria" e o

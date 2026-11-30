@@ -2,7 +2,7 @@
 // CADASTRO DE ACESSOS DE CLIENTE — a API por trás da tela
 //
 // GET    /api/acessos              lista o cadastro + os clientes disponíveis
-// POST   /api/acessos {email,papel} cadastra ou atualiza
+// POST   /api/acessos {email,papel[,usinas]} cadastra ou atualiza (sem `usinas`: todas)
 // DELETE /api/acessos {email}       remove
 //
 // SÓ ADMIN. A identidade vem do cabeçalho x-ms-client-principal, que o Azure
@@ -10,7 +10,7 @@
 // nada que o corpo da requisição diga sobre quem é o usuário.
 // ============================================================================
 
-const { CLIENTES, ler, gravar, normalizar } = require('../_acessos_store');
+const { CLIENTES, ler, gravar, normalizar, usinasPorCliente } = require('../_acessos_store');
 
 const RE_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
@@ -42,9 +42,11 @@ module.exports = async function (context, req) {
   try {
     if (req.method === 'GET') {
       const { acessos } = await ler();
+      let usinas = {};
+      try { usinas = usinasPorCliente(); } catch (e) { context.log.error('acessos: sem as usinas — ' + e.message); }
       return responder(200, {
         acessos: acessos.sort((a, b) => (a.email || '').localeCompare(b.email || '')),
-        clientes: Object.entries(CLIENTES).map(([papel, nome]) => ({ papel, nome })),
+        clientes: Object.entries(CLIENTES).map(([papel, nome]) => ({ papel, nome, usinas: usinas[nome] || [] })),
       });
     }
 
@@ -63,6 +65,18 @@ module.exports = async function (context, req) {
         return responder(400, { erro: 'conta da Grid já tem acesso pelo login Microsoft — não precisa de cadastro' });
       }
 
+      // as usinas (30/11/2026): sem a chave, ou null, todas as do cliente; a lista
+      // só aceita usina que é DESTE cliente no dado, e nunca vazia
+      let usinas = null;
+      if (corpo.usinas != null) {
+        if (!Array.isArray(corpo.usinas)) return responder(400, { erro: 'usinas deve ser uma lista' });
+        const doCliente = new Set(usinasPorCliente()[CLIENTES[papel]] || []);
+        usinas = Array.from(new Set(corpo.usinas.map((u) => String(u || '').trim()).filter(Boolean)));
+        if (!usinas.length) return responder(400, { erro: 'marque pelo menos uma usina, ou escolha todas' });
+        const fora = usinas.filter((u) => !doCliente.has(u));
+        if (fora.length) return responder(400, { erro: 'usina que não é de ' + CLIENTES[papel] + ': ' + fora.join(', ') });
+        usinas.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      }
       const { acessos, etag } = await ler();
       const i = acessos.findIndex((a) => normalizar(a.email) === email);
       const registro = {
@@ -72,10 +86,11 @@ module.exports = async function (context, req) {
         por: eu.email,
         quando: new Date().toISOString(),
       };
+      if (usinas) registro.usinas = usinas;
       const acao = i >= 0 ? 'atualizado' : 'cadastrado';
       if (i >= 0) acessos[i] = registro; else acessos.push(registro);
       await gravar(acessos, etag);
-      context.log(`acessos: ${acao} ${email} -> ${papel} (por ${eu.email})`);
+      context.log(`acessos: ${acao} ${email} -> ${papel}${usinas ? ' (' + usinas.length + ' usinas)' : ''} (por ${eu.email})`);
       return responder(200, { ok: true, acao, registro });
     }
 

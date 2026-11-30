@@ -82,7 +82,14 @@ async function loadDB(silent=false) {
   if (!silent) setStatus('Buscando dados...','loading');
   try {
     const res = await fetch(CONFIG.JSON_URL+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-    if (!res.ok) throw new Error('HTTP '+res.status);
+    if (!res.ok) {
+      // o servidor pode mandar a frase para a pessoa (o 503 do acesso por usina,
+      // 30/11/2026: "O painel está atualizando...")
+      let msg=''; try{ msg=(await res.json()).erro||''; }catch(e){}
+      window._erroDados={status:res.status,msg:msg};
+      throw new Error(msg||('HTTP '+res.status));
+    }
+    window._erroDados=null;
     const data = await res.json();
     // Passwords come from index.html only — ignore pwds from JSON
     // if (data.pwds) { S.pwds=Object.assign({},data.pwds,lsG(LS.P,{})); lsS(LS.P,S.pwds); }
