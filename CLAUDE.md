@@ -95,6 +95,8 @@ estiver, e a OS nova da semana cabe sem empurrar a de sexta. A janela da noite c
 O Nexus tem a cópia idêntica do motor (`nexus/pcm/motor`) e a conferência dele usa a mesma carga
 (`nexus/pcm/comparar.py`).
 
+**Nenhuma tarefa forçada acima do dia** (30/11/2026, reunião do PCM; Levi: "se lotou um dia, passa pro próximo e vai passando pro próximo. E se não caber na semana, tem que explicar o motivo"): a coleta de geração no dia programado, a OS com dia fixo nas observações (modo A) e a MPM da última semana do mês não entram mais com `[EXCEDE HH]`. O dia cheio passa ao seguinte da semana (nunca antes do dia pedido) e, sem folga até sexta, a tarefa vai à `_Pendentes` com o motivo escrito ("Coleta de geração: do dia programado (ter) até sexta...", "Dia fixo pelo PCM (qua) sem folga...", "Sem folga (70% do dia) nos dias em que a usina pode ser atendida (qua)..."). A zeladoria saiu da grade no mesmo dia. Exceções que continuam: a janela da noite da MPA e a OS nova do robô no meio da semana (a cascata do mesmo dia, regra de 16/10).
+
 ---
 
 ## Fontes de verdade

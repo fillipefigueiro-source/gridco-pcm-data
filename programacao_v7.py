@@ -2104,6 +2104,9 @@ def build_tarefas_atomicas(sub):
 
 
 # ====================== Escalonamento por equipe ======================
+DIA_SIGLA = ('seg', 'ter', 'qua', 'qui', 'sex')     # nos motivos das pendências (30/11/2026)
+
+
 def schedule_team(equipe, tarefas_all):
     day_caps = [DayCapacity(di, equipe=equipe) for di in range(5)]
     rows, pendentes = [], []
@@ -2319,33 +2322,36 @@ def schedule_team(equipe, tarefas_all):
                   f'→ dia {di} {t(start)}-{t(end)}')
 
         # Coleta de geração no dia da data programada (24/11/2026, `_dia_da_coleta`): nunca antes; feriado = o próximo
-        # dia útil da semana; dia cheio = forçada, com [EXCEDE HH]; sem dia útil depois da data, fica para a próxima.
+        # dia útil da semana. Dia cheio (30/11/2026, Levi: "se lotou um dia, passa pro próximo e vai passando pro
+        # próximo. E se não caber na semana, tem que explicar o motivo"): passa ao dia seguinte da semana, nunca
+        # forçada (até 30/11 entrava com [EXCEDE HH] no dia cheio); sem folga até sexta, pendência com o motivo.
         for tk in coletas_com_dia:
             dias = [d for d in range(tk['coleta_dia'], 5) if not day_caps[d].is_holiday]
             if not dias:
                 pendentes.append(_pend(equipe, tk, 'Coleta de geração: a data programada e o resto da semana são '
                                                    'feriado; entra na próxima semana'))
                 continue
-            di = dias[0]
-            dc = day_caps[di]
-            res = alloc_diurno(dc, tk['dur_h'], prefer_morning=True, termo=tk['termo'], coord=tk['coord'],
-                               allow_partial=False)
-            forcada = res is None
-            if forcada:
+            res = None
+            for di in dias:
+                dc = day_caps[di]
                 res = alloc_diurno(dc, tk['dur_h'], prefer_morning=True, termo=tk['termo'], coord=tk['coord'],
-                                   allow_partial=False, force=True)
+                                   allow_partial=False)
+                if res is not None:
+                    break
             if res is None:
-                pendentes.append(_pend(equipe, tk, f'Coleta de geração: não coube no dia {di} nem forçando'))
+                pendentes.append(_pend(equipe, tk, f'Coleta de geração: do dia programado ({DIA_SIGLA[dias[0]]}) '
+                                                   f'até sexta, nenhum dia com folga (70% do dia); entra na próxima '
+                                                   f'semana'))
                 continue
             start, end, desloc_h, used_h, completed = res
             is_first = (dc.coord != tk['coord'])
-            rows.append(_row(equipe, di, tk, start, end, desloc_h if is_first else 0.0, over_capacity=forcada))
+            rows.append(_row(equipe, di, tk, start, end, desloc_h if is_first else 0.0))
             commit_diurno(dc, start, end, int(round(used_h * 60)), tk['coord'], ativo)
             if day_assignments[di] is None:
                 day_assignments[di] = ativo
                 dc.ativo = ativo
             print(f'[COLETA] OS {tk["os_id"]} | {tk["tarefa_txt"][:44]} → dia {di}'
-                  + (' [EXCEDE HH]' if forcada else ''))
+                  + (f' (o dia {dias[0]} estava cheio)' if di != dias[0] else ''))
 
         # MODO A: distribui as tarefas da OS pelos dias permitidos.
         # Preenche o 1º dia até esgotar a capacidade; overflow vai pro próximo dia.
@@ -2400,47 +2406,34 @@ def schedule_team(equipe, tarefas_all):
                           f'→ janela estendida (dia cheio)')
                     placed = True
             if not placed:
-                # 2ª passada: o PIN MANDA (21/08/2026 — decisão do PCM).
-                # O dia pedido está cheio, mas a observação é ordem: força a
-                # entrada com [EXCEDE HH], a mesma marca da corretiva. Melhor
-                # o dia estourar VISIVELMENTE do que a tarefa sumir para
-                # pendentes contra o que foi pedido.
-                for di in allowed:
-                    if di < 0 or di > 4:
-                        continue
+                # 2ª passada (30/11/2026, Levi: "se lotou um dia, passa pro próximo e vai passando pro próximo. E se não
+                # caber na semana, tem que explicar o motivo"): o dia fixo cheio passa aos dias SEGUINTES da semana,
+                # nunca antes do pedido e nunca forçado. Até 30/11 a tarefa entrava forçada no dia pedido ([EXCEDE HH],
+                # a regra de 21/08/2026), e era um dos motivos das equipes com 24 h num dia.
+                _validos = [d for d in allowed if 0 <= d <= 4]
+                for di in (range(min(_validos) + 1, 5) if _validos else ()):
                     dc = day_caps[di]
-                    if dc.is_holiday:
+                    if di in allowed or dc.is_holiday:
                         continue
-                    _turno = turno_map.get(di)
-                    if _turno == NIGHT_START_MIN:
-                        continue                    # noturno tem regra própria
-                    if _turno is not None:
-                        dc.cursor = max(dc.cursor, _turno)
-                    res = alloc_diurno(dc, tk['dur_h'],
-                                       prefer_morning=(_turno is None
-                                                       or _turno < LUNCH_START_MIN),
-                                       termo=tk['termo'], coord=tk['coord'],
-                                       allow_partial=False, force=True)
+                    res = alloc_diurno(dc, tk['dur_h'], prefer_morning=True, termo=tk['termo'],
+                                       coord=tk['coord'], allow_partial=False)
                     if res is None:
                         continue
                     start, end, desloc_h, used_h, completed = res
                     is_first = (dc.coord != tk['coord'])
-                    rows.append(_row(equipe, di, tk, start, end,
-                                     desloc_h if is_first else 0.0,
-                                     over_capacity=True))
-                    commit_diurno(dc, start, end, int(round(used_h * 60)),
-                                  tk['coord'], ativo)
+                    rows.append(_row(equipe, di, tk, start, end, desloc_h if is_first else 0.0))
+                    commit_diurno(dc, start, end, int(round(used_h * 60)), tk['coord'], ativo)
                     if day_assignments[di] is None:
                         day_assignments[di] = ativo
                         dc.ativo = ativo
-                    print(f'[PIN FORÇADO] OS {tk["os_id"]} | '
-                          f'{tk["tarefa_txt"][:44]} → {_DN[di]} [EXCEDE HH]')
+                    print(f'[PIN] OS {tk["os_id"]} | {tk["tarefa_txt"][:44]} → {_DN[di]} '
+                          f'(o dia fixo estava cheio)')
                     placed = True
                     break
             if not placed:
                 pendentes.append(_pend(equipe, tk,
-                    f'Modo A: OS {tk["os_id"]} não coube nos dias '
-                    f'{[_DN[d] for d in allowed]} nem forçando'))
+                    f'Dia fixo pelo PCM ({", ".join(_DN[d] for d in allowed if 0 <= d <= 4)}) sem folga (70% do '
+                    f'dia), nem nos dias seguintes da semana; entra na próxima semana'))
 
     # Alocar tarefas por usina nos dias atribuídos
     # Estratégia em 2 passes por dia:
@@ -2563,29 +2556,9 @@ def schedule_team(equipe, tarefas_all):
                 tk['dur_h'] = tk['dur_h'] - used_h
                 break
 
-    # 5) MPM do fim do mês que não coube em dia nenhum: entra forçada ([EXCEDE HH]) num dia da própria usina, o que
-    # termina mais cedo, para o estouro se dividir entre os dias dela em vez de empilhar no primeiro. Usina sem dia
-    # na semana segue para pendência, como antes.
-    if ULTIMA_SEMANA_MES:
-        for ativo, tarefas_restantes in by_usina.items():
-            dias_da_usina = [di for di in range(5)
-                             if not day_caps[di].is_holiday and day_caps[di].ativo == ativo]
-            if not dias_da_usina:
-                continue
-            for tk in [x for x in tarefas_restantes if _mpm_fim_do_mes(x)]:
-                dc = min((day_caps[di] for di in dias_da_usina), key=lambda d: d.cursor)
-                res = alloc_diurno(dc, tk['dur_h'], prefer_morning=False, termo=tk['termo'],
-                                   coord=tk['coord'], allow_partial=False, force=True)
-                if res is None:
-                    continue    # termografia fora da janela: nem forçando
-                start, end, desloc_h_val, used_h, _ = res
-                rows.append(_row(equipe, dc.day_idx, tk, start, end,
-                                 desloc_h_val if dc.coord != tk['coord'] else 0.0,
-                                 over_capacity=True))
-                commit_diurno(dc, start, end, int(round(used_h * 60)), tk['coord'], ativo)
-                tarefas_restantes.remove(tk)
-                print(f'[EXCEDE HH] OS {tk["os_id"]} | {tk["tarefa_txt"][:50]} '
-                      f'→ dia {dc.day_idx} (MPM do fim do mês, nenhum dia com folga)')
+    # 5) MPM do fim do mês que não coube em dia nenhum (30/11/2026): vai às pendências com o motivo, como toda tarefa
+    # sem folga na semana. Até 30/11 entrava forçada ([EXCEDE HH]) num dia da usina (Levi: "se não caber na semana,
+    # tem que explicar o motivo").
 
     # 4) Sobras: tentar reaproveitar capacidade em dias com sobra significativa
     # (se uma usina terminou rápido, podemos colocar tarefas de outra usina pendente
@@ -2594,9 +2567,17 @@ def schedule_team(equipe, tarefas_all):
         for tk in tarefas_restantes:
             # Verifica se essa usina foi atribuída a algum dia
             tem_dia = ativo in day_assignments
-            motivo = ('Sem capacidade no(s) dia(s) atribuído(s) à usina'
-                      if tem_dia else
-                      f'Usina "{ativo}" não recebeu dia na semana (cluster com {len(usinas_carga)} usinas)')
+            # o motivo diz por que não coube (30/11/2026, Levi: "se não caber na semana, tem que explicar o motivo")
+            _pode = [d for d in range(5) if not day_caps[d].is_holiday and _usina_pode_no_dia(ativo, d)]
+            if not tem_dia:
+                motivo = f'Usina "{ativo}" não recebeu dia na semana (cluster com {len(usinas_carga)} usinas)'
+            elif len(_pode) < 5:
+                motivo = (f'Sem folga (70% do dia) nos dias em que a usina pode ser atendida '
+                          f'({", ".join(DIA_SIGLA[d] for d in _pode) or "nenhum"}); entra na próxima semana')
+            else:
+                motivo = 'Sem folga (70% do dia) nos dias da semana; entra na próxima semana'
+            if ULTIMA_SEMANA_MES and _mpm_fim_do_mes(tk):
+                motivo = f'MPM do fim do mês: {motivo}'
             pendentes.append(_pend(equipe, tk, motivo))
 
     # v8 — Ajuste final da MPA: corretivas entram forçadas (EXCEDE HH) e podem
