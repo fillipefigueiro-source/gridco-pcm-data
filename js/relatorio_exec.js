@@ -207,8 +207,11 @@ function rexSemanas(bd) {
     // contam — não é foto de sexta 8h). O gerador injeta linhas extras com
     // foraDoPlano:true, mas só de seg→sáb 00h; por isso o "fora do plano"
     // daqui é recalculado do Fracttal com a semana CHEIA (seg→dom).
+    // Sem linha no plano a semana NÃO some (01/12/2026, Fabrício): o cliente pode
+    // ter tido só trabalho fora do plano (religamento, inspeção) e esconder a
+    // semana dá a impressão de que nada foi feito. Ela só sai do relatório se
+    // também não houver nada fora do plano (teste no fim, plan + npT === 0).
     const rowsAll = (w.rows || []).filter(r => rexEscopoFiltro(r) && !r.foraDoPlano);
-    if (!rowsAll.length) return;
     const rows = rowsAll.filter(r => rexGrupoBd(r.tipo) !== 'Remoto');   // remoto fora do cálculo
     const dom = rexIso(new Date(new Date(seg + 'T12:00:00').getTime() + 6 * 86400000));
     // CORTE DO PLANO = quando a planilha da semana foi GERADA (carimbo interno
@@ -313,6 +316,7 @@ function rexSemanas(bd) {
     const motivos = {};
     pend.forEach(p => { const m = String(p.motivo || '—'); motivos[m] = (motivos[m] || 0) + 1; });
     const topMot = Object.entries(motivos).sort((x, y) => y[1] - x[1]).slice(0, 3);
+    if (!plan && !npT) return;                             // semana sem nenhuma atividade no recorte
     out.push({ week: w.week, label: w.label, seg, sex, plan, fin, G, NP, npT, npF,
       remotos, CL, abertasPlano, rolagens, corte, GC, GR, pend: pend.length, topMot,
       atual: bd.semana_ativa === w.week });
@@ -592,7 +596,10 @@ async function rexGerar() {
   // síntese automática (template da narrativa)
   const topo = M.rank[0];
   const pctT = (f, t) => t ? Math.round(100 * f / t) : 0;
-  const SW = SEM.length ? SEM[SEM.length - 1] : null;   // semana mais recente (Tático)
+  // semana mais recente COM programação (Tático, síntese, KPI): a semana só com
+  // fora do plano não tem aderência a mostrar nem cluster/dia a detalhar
+  const _SP = SEM.filter(s => s.plan);
+  const SW = _SP.length ? _SP[_SP.length - 1] : (SEM.length ? SEM[SEM.length - 1] : null);
   const sintese = 'Em ' + rexFmt(M.a) + '–' + rexFmt(M.b) + ', ' + escopo + ' executou <b>'
     + rexN(M.osFin) + ' OSs</b>'
     + (SW && SW.plan
@@ -642,14 +649,18 @@ async function rexGerar() {
       const adP = pctT(s.fin, s.plan), adN = pctT(s.npF, s.npT), adT = pctT(s.fin + s.npF, s.plan + s.npT);
       const _c = s.corte || '';
       h += '<div class="rex-h3">' + rexEsc(s.label) + (s.atual ? ' <em>— semana corrente, parcial</em>' : '')
-        + (_c ? ' <em>· plano fechado em ' + _c.slice(8, 10) + '/' + _c.slice(5, 7) + ' às ' + _c.slice(11, 16) + '</em>' : '') + '</div>'
+        + (s.plan && _c ? ' <em>· plano fechado em ' + _c.slice(8, 10) + '/' + _c.slice(5, 7) + ' às ' + _c.slice(11, 16) + '</em>' : '') + '</div>'
+        + (s.plan ? '' : '<div class="rex-nota"><b>Sem programação nesta semana.</b> Não havia tarefa planejada no escopo do relatório; '
+            + 'a equipe atuou nas demandas que surgiram ao longo da semana, listadas abaixo como fora do plano.</div>')
         // card largo: manchete "Execução total" + as duas componentes com micro-barras
         + '<div class="rex-ade"><div class="rex-ade-m"><b class="' + rexFx(adT) + '">' + adT + '%</b>'
         + '<span>Execução total<br><small>tudo que foi feito ÷ tudo que havia · '
         + rexN(s.fin + s.npF) + '/' + rexN(s.plan + s.npT) + '</small></span></div>'
         + '<div class="rex-ade-c">'
         + '<div class="rex-ade-l"><span>Aderência ao plano <small>executadas ÷ planejadas na semana</small></span>'
-        + '<i><b class="' + rexFx(adP) + '" style="width:' + adP + '%"></b></i><em>' + adP + '% · ' + rexN(s.fin) + '/' + rexN(s.plan) + '</em></div>'
+        + (s.plan
+          ? '<i><b class="' + rexFx(adP) + '" style="width:' + adP + '%"></b></i><em>' + adP + '% · ' + rexN(s.fin) + '/' + rexN(s.plan) + '</em></div>'
+          : '<i></i><em>— · sem programação</em></div>')
         + '<div class="rex-ade-l"><span>Resposta ao imprevisto <small>resolvidas ÷ surgidas fora do plano</small></span>'
         + '<i><b class="' + rexFx(adN) + '" style="width:' + adN + '%"></b></i><em>' + adN + '% · ' + rexN(s.npF) + '/' + rexN(s.npT) + '</em></div>'
         + '</div></div>'
