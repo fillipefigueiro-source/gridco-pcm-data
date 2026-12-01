@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-01T09:24:56Z",
+  "geradoEm": "2026-12-01T10:22:53Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-11-30 .. 2026-12-06",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 6754,
-        "emAberto": 59,
+        "total": 6757,
+        "emAberto": 61,
         "atrasadas": 58,
-        "concluidas30d": 889,
-        "concluidas7d": 208,
-        "naSemanaCorrente": 25
+        "concluidas30d": 890,
+        "concluidas7d": 209,
+        "naSemanaCorrente": 28
       },
       "mttr": {
-        "horas": 6.13,
-        "label": "6h 8min",
-        "amostra": 889
+        "horas": 6.12,
+        "label": "6h 7min",
+        "amostra": 890
       },
       "tendencia4Semanas": [
         {
@@ -38,22 +38,22 @@
         },
         {
           "semana": "W49",
-          "criadas": 25,
-          "finalizadas": 21
+          "criadas": 28,
+          "finalizadas": 22
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 6754,
-            "emAberto": 59
+            "total": 6757,
+            "emAberto": 61
           }
         ],
         "responsaveis": [
           {
             "nome": "Raphael Vitoriano",
-            "total": 812,
+            "total": 813,
             "emAberto": 2
           },
           {
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 59,
+      "total": 61,
       "atrasadas": 58,
       "porStatus": {
-        "naoIniciada": 49,
+        "naoIniciada": 51,
         "emProgresso": 0,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 59
+        "(sem equipe)": 61
       },
       "oss": [
         {
@@ -1143,6 +1143,42 @@
           "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "20995",
+          "ativo": "Inversor 5.7 SOLAREDGE SE100K    { CTS100-INVR5.7 }",
+          "equipe": "",
+          "responsavel": "Railson Gomes ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Railson Gomes ",
+          "status": "Não Iniciada",
+          "tarefa": "Inspeção e religamento(caso necessário)",
+          "criticidade": "",
+          "dataProgramada": "2026-12-01",
+          "dataCriacao": "2026-12-01",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "20994",
+          "ativo": "Thopen - Santo Inácio 1 e 2 - SP  Santo Inácio  São Paulo Brasil { THPN-STI100 }",
+          "equipe": "",
+          "responsavel": "Hélio Silva ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Hélio Silva ",
+          "status": "Não Iniciada",
+          "tarefa": "[Thopen - Santo Inácio 1 e 2 - SP] - Religamento do Thopen - Santo Inácio 1 e 2 - SP",
+          "criticidade": "",
+          "dataProgramada": "2026-12-01",
+          "dataCriacao": "2026-12-01",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         },
         {
           "osId": "20990",
@@ -4165,12 +4201,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2671,
+      "historicoTotal": 2672,
       "subClassificacao": {
         "remoto": 760,
-        "local": 5994,
+        "local": 5997,
         "remotoEmAberto": 2,
-        "localEmAberto": 57,
+        "localEmAberto": 59,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -17107,6 +17143,40 @@
   },
   "ossPublicas": [
     {
+      "osId": "20995",
+      "ativo": "Inversor 5.7 SOLAREDGE SE100K    { CTS100-INVR5.7 }",
+      "equipe": "",
+      "responsavel": "Railson Gomes ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Railson Gomes ",
+      "status": "Não Iniciada",
+      "tarefa": "Inspeção e religamento(caso necessário)",
+      "criticidade": "",
+      "dataProgramada": "2026-12-01",
+      "dataCriacao": "2026-12-01",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "20994",
+      "ativo": "Thopen - Santo Inácio 1 e 2 - SP  Santo Inácio  São Paulo Brasil { THPN-STI100 }",
+      "equipe": "",
+      "responsavel": "Hélio Silva ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Hélio Silva ",
+      "status": "Não Iniciada",
+      "tarefa": "[Thopen - Santo Inácio 1 e 2 - SP] - Religamento do Thopen - Santo Inácio 1 e 2 - SP",
+      "criticidade": "",
+      "dataProgramada": "2026-12-01",
+      "dataCriacao": "2026-12-01",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "20991",
       "ativo": "Inversor 1.9 Huawei SUN2000-250KTL-H1    { THPN-JNC100-INVR1.9 }",
       "equipe": "",
@@ -25100,8 +25170,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3726,
-  "totalGeral": 9519,
+  "historicoTotal": 3727,
+  "totalGeral": 9522,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
