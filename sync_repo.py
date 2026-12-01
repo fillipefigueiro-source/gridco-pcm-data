@@ -11,8 +11,12 @@ O que faz, nesta ordem:
      então SEMPRE pode haver commit remoto novo entre o clone e o push
   4. push, injetando o GITHUB_TOKEN só no comando (não fica em .git/config)
 
-Token: env GITHUB_TOKEN, ou o .env da pasta de dados do PCM (OneDrive).
+Token: env GITHUB_TOKEN, ou o .env da pasta de dados do PCM (OneDrive),
+procurado em PCM_PROG_DIR e nos layouts de OneDrive conhecidos.
+    py -3 sync_repo.py --onde-token   # diz qual .env seria usado, sem mostrar o token
+    py -3 sync_repo.py "fix: ..." --so js/arquivo.js   # publica só os caminhos listados
 """
+import glob
 import os
 import subprocess
 import sys
@@ -24,21 +28,55 @@ except Exception:
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 OWNER_REPO = "fillipefigueiro-source/gridco-pcm-data"
-ENV_PCM = os.path.join(
-    os.path.expanduser("~"),
-    "GRID CO", "GRID CO. - Gridco", "4. O&M", "11.Pré-Operação",
-    "6. PCM", "09. Programação Semanal", ".env")
+_SUB = os.path.join("4. O&M", "11.Pré-Operação", "6. PCM", "09. Programação Semanal")
+ENV_PCM = os.path.join(os.path.expanduser("~"), "GRID CO", "GRID CO. - Gridco", _SUB, ".env")
 
 
-def token():
+def _candidatos_env():
+    """Onde o .env da pasta do PCM pode estar, na ordem de preferência.
+    O caminho fixo antigo (ENV_PCM) não existe em todas as máquinas: na do
+    Fabrício a pasta vem como atalho do SharePoint dentro de
+    'OneDrive - GRID CO\\Shortcuts\\GRID CO_ - 4. O&M\\...' (01/12/2026, o push
+    do relatório executivo falhou com "GITHUB_TOKEN não encontrado")."""
+    home = os.path.expanduser("~")
+    c = []
+    pd = os.environ.get("PCM_PROG_DIR", "").strip()
+    if pd:
+        c.append(os.path.join(pd, ".env"))
+    c.append(ENV_PCM)
+    for raiz in ("GRID CO", "Grid Co. - Gridco", "OneDrive - GRID CO", "OneDrive - Grid Co", "OneDrive - Gridco"):
+        c.append(os.path.join(home, raiz, _SUB, ".env"))
+        c.append(os.path.join(home, raiz, "Grid Co. - Gridco", _SUB, ".env"))
+    # atalho do SharePoint no OneDrive: '<OneDrive>\Shortcuts\<nome do atalho de 4. O&M>\...'
+    c += sorted(glob.glob(os.path.join(home, "OneDrive*", "Shortcuts", "*4. O&M*",
+                                       "11.Pré-Operação", "6. PCM", "09. Programação Semanal", ".env")))
+    vistos = []
+    for p in c:
+        if p not in vistos:
+            vistos.append(p)
+    return vistos
+
+
+def _ler_token(caminho):
+    for ln in open(caminho, encoding="utf-8-sig"):
+        if ln.strip().startswith("GITHUB_TOKEN"):
+            return ln.split("=", 1)[1].strip().strip('"').strip("'") or None
+    return None
+
+
+def token(com_origem=False):
     t = os.environ.get("GITHUB_TOKEN")
     if t:
-        return t
-    if os.path.exists(ENV_PCM):
-        for ln in open(ENV_PCM, encoding="utf-8"):
-            if ln.strip().startswith("GITHUB_TOKEN"):
-                return ln.split("=", 1)[1].strip().strip('"').strip("'")
-    return None
+        return (t, "variável de ambiente") if com_origem else t
+    for p in _candidatos_env():
+        try:
+            if os.path.isfile(p):
+                t = _ler_token(p)
+                if t:
+                    return (t, p) if com_origem else t
+        except OSError:
+            continue
+    return (None, None) if com_origem else None
 
 
 def _redigir(texto, tok):
@@ -60,16 +98,38 @@ def git(*args, ok_codes=(0,)):
 
 
 def main():
-    msg = sys.argv[1] if len(sys.argv) > 1 else "chore: atualiza scripts do PCM"
+    if len(sys.argv) > 1 and sys.argv[1] == "--onde-token":
+        tok, origem = token(com_origem=True)
+        print("token encontrado em: " + origem if tok else "token NÃO encontrado")
+        return 0 if tok else 1
+    # --so <arquivos...>: publica SÓ esses caminhos. O checkout costuma ter saídas
+    # locais soltas (_auto_*, _nuvem_*, prints de conferência) que o add -A levaria
+    # junto (01/12/2026). Sem --so, o comportamento antigo continua.
+    args = sys.argv[1:]
+    so = []
+    if "--so" in args:
+        i = args.index("--so")
+        so, args = args[i + 1:], args[:i]
+        if not so:
+            print("ERRO: --so sem arquivos.")
+            return 1
+    msg = args[0] if args else "chore: atualiza scripts do PCM"
     tok = token()
     if not tok:
-        print("ERRO: GITHUB_TOKEN não encontrado (env ou .env da pasta do PCM).")
+        print("ERRO: GITHUB_TOKEN não encontrado. Procurado na variável de ambiente e em:")
+        for p in _candidatos_env():
+            print("  " + p)
+        print("Defina PCM_PROG_DIR para a pasta '09. Programação Semanal' ou GITHUB_TOKEN.")
         return 1
     _TOK_ATUAL[0] = tok
     url = f"https://x-access-token:{tok}@github.com/{OWNER_REPO}.git"
 
-    git("add", "-A")
-    pend = git("status", "--porcelain")
+    if so:
+        git("add", "--", *so)
+        pend = git("diff", "--cached", "--name-only")
+    else:
+        git("add", "-A")
+        pend = git("status", "--porcelain")
     if pend:
         git("-c", "user.name=PCM Grid Co.",
             "-c", "user.email=fabricio.barreto@gridco.com.br",
@@ -84,7 +144,9 @@ def main():
     git("config", "user.name", "PCM Grid Co.")
     git("config", "user.email", "fabricio.barreto@gridco.com.br")
     git("fetch", url, "main")
-    git("rebase", "FETCH_HEAD")
+    # com --so sobram alterações locais fora do commit; --autostash as guarda e
+    # devolve, senão o rebase recusa a árvore suja
+    git("rebase", *(["--autostash"] if so else []), "FETCH_HEAD")
     git("push", url, "HEAD:main")
     print("push OK -> " + git("log", "--oneline", "-1"))
     return 0
