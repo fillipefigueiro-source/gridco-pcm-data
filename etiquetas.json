@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-02T16:09:52Z",
+  "geradoEm": "2026-12-02T17:08:21Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-11-30 .. 2026-12-06",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 6805,
-        "emAberto": 61,
+        "total": 6809,
+        "emAberto": 63,
         "atrasadas": 58,
-        "concluidas30d": 918,
-        "concluidas7d": 222,
-        "naSemanaCorrente": 75
+        "concluidas30d": 920,
+        "concluidas7d": 224,
+        "naSemanaCorrente": 79
       },
       "mttr": {
-        "horas": 5.72,
+        "horas": 5.71,
         "label": "5h 43min",
-        "amostra": 918
+        "amostra": 920
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W49",
-          "criadas": 76,
-          "finalizadas": 70
+          "criadas": 80,
+          "finalizadas": 72
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 6805,
-            "emAberto": 61
+            "total": 6809,
+            "emAberto": 63
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 61,
+      "total": 63,
       "atrasadas": 58,
       "porStatus": {
-        "naoIniciada": 50,
-        "emProgresso": 0,
-        "pausada": 11,
+        "naoIniciada": 51,
+        "emProgresso": 2,
+        "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 61
+        "(sem equipe)": 63
       },
       "oss": [
         {
@@ -895,7 +895,7 @@
           "responsavel": "Janderson Miranda ",
           "criadoPor": "ItaloLustosa",
           "supervisor": "Janderson Miranda ",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[THPN-CLN100-INVR3.7] - Religamento do THPN-CLN100-INVR3.7",
           "criticidade": "",
           "dataProgramada": "2026-11-25",
@@ -1145,20 +1145,57 @@
           "atrasada": true
         },
         {
-          "osId": "21172",
-          "ativo": "Thopen - Ibaté 1 - SP  Ibaté  São Paulo Brasil { THPN-IBT100 }",
+          "osId": "21175",
+          "ativo": "Thopen - Colorado 1 - PR Zona Rural S/N Colorado  Paraná Brasil { THPN-CLR100 }",
           "equipe": "",
-          "responsavel": "Rogério Aparecido Paravani ",
+          "responsavel": "Matheus Gois ",
           "criadoPor": "Juliana Rogério ",
-          "supervisor": "Rogério Aparecido Paravani ",
+          "supervisor": "Matheus Gois ",
           "status": "Não Iniciada",
-          "tarefa": "[Thopen - Ibaté 1 - SP] - Religamento do Thopen - Ibaté 1 - SP",
+          "tarefa": "[Thopen - Colorado 1 - PR] - Religamento do Thopen - Colorado 1 - PR",
           "criticidade": "",
           "dataProgramada": "2026-12-02",
           "dataCriacao": "2026-12-02",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21174",
+          "ativo": "Thopen - Colorado 2 - PR Sítio São Francisco, s/n, Zona Rural Colorado  Paraná Brasil { THPN-CLR200 }",
+          "equipe": "",
+          "responsavel": "Matheus Gois ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Matheus Gois ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-CLR200] - Religamento do THPN-CLR200",
+          "criticidade": "",
+          "dataProgramada": "2026-12-02",
+          "dataCriacao": "2026-12-02",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21172",
+          "ativo": "Thopen - Ibaté 1 - SP  Ibaté  São Paulo Brasil { THPN-IBT100 }",
+          "equipe": "",
+          "responsavel": "Rogério Aparecido Paravani ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Rogério Aparecido Paravani ",
+          "status": "Em progresso",
+          "tarefa": "[Thopen - Ibaté 1 - SP] - Religamento do Thopen - Ibaté 1 - SP",
+          "criticidade": "",
+          "dataProgramada": "2026-12-02",
+          "dataCriacao": "2026-12-02",
+          "dataInicial": "2026-12-02",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -4202,12 +4239,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2690,
+      "historicoTotal": 2692,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6045,
+        "local": 6049,
         "remotoEmAberto": 2,
-        "localEmAberto": 59,
+        "localEmAberto": 61,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -10842,16 +10879,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1229,
-        "emAberto": 76,
+        "emAberto": 75,
         "atrasadas": 62,
-        "concluidas30d": 239,
-        "concluidas7d": 83,
+        "concluidas30d": 240,
+        "concluidas7d": 84,
         "naSemanaCorrente": 33
       },
       "mttr": {
-        "horas": 163.78,
+        "horas": 163.2,
         "label": "6d 19h",
-        "amostra": 239
+        "amostra": 240
       },
       "tendencia4Semanas": [
         {
@@ -10872,7 +10909,7 @@
         {
           "semana": "W49",
           "criadas": 33,
-          "finalizadas": 25
+          "finalizadas": 26
         }
       ],
       "topOfensores": {
@@ -10880,7 +10917,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1229,
-            "emAberto": 76
+            "emAberto": 75
           }
         ],
         "responsaveis": [
@@ -10911,16 +10948,16 @@
           }
         ]
       },
-      "total": 76,
+      "total": 75,
       "atrasadas": 62,
       "porStatus": {
         "naoIniciada": 62,
         "emProgresso": 4,
-        "pausada": 10,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 76
+        "(sem equipe)": 75
       },
       "oss": [
         {
@@ -11516,7 +11553,7 @@
           "responsavel": "Felipe  Lima",
           "criadoPor": "Gabriela Dias ",
           "supervisor": "Felipe  Lima",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[Tracker 6.100] - Verificação de Tracker Parado",
           "criticidade": "",
           "dataProgramada": "2026-11-17",
@@ -12144,24 +12181,6 @@
           "atrasada": false
         },
         {
-          "osId": "21088",
-          "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
-          "equipe": "",
-          "responsavel": "Felipe  Lima",
-          "criadoPor": "Lara Fortes ",
-          "supervisor": "Felipe  Lima",
-          "status": "Em progresso",
-          "tarefa": "[Inversor 2.1] - Coleta de Dados de Geração",
-          "criticidade": "",
-          "dataProgramada": "2026-12-04",
-          "dataCriacao": "2026-12-01",
-          "dataInicial": "2026-12-02",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "atrasada": false
-        },
-        {
           "osId": "21039",
           "ativo": "Tracker 38.100 Brametal     { STB100-ETKR38.100 }",
           "equipe": "",
@@ -12285,6 +12304,25 @@
           "dataFinal": "2026-12-02",
           "linkFracttal": "",
           "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "21088",
+          "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+          "equipe": "",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "Lara Fortes ",
+          "supervisor": "Felipe  Lima",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 2.1] - Coleta de Dados de Geração",
+          "criticidade": "",
+          "dataProgramada": "2026-12-04",
+          "dataCriacao": "2026-12-01",
+          "dataInicial": "2026-12-02",
+          "dataFinal": "2026-12-02",
+          "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "horasAteFechar": 0,
           "atrasada": false
         },
@@ -12513,25 +12551,6 @@
           "dataFinal": "2026-12-01",
           "linkFracttal": "",
           "horasAteAbrir": 96.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
-          "osId": "20509",
-          "ativo": "Estrutura Trackers LOT Sucessão, ROD. MA 040, S/N, Jóia Timon  Maranhão Brasil { TIM200-ETKR1 }",
-          "equipe": "",
-          "responsavel": "Luiz  Silva",
-          "criadoPor": "Gabriela Dias ",
-          "supervisor": "Luiz  Silva",
-          "status": "Finalizados",
-          "tarefa": "[Estrutura Trackers] - Verificação de Tracker 111 - Tracker 36 NCU 2",
-          "criticidade": "",
-          "dataProgramada": "2026-11-25",
-          "dataCriacao": "2026-11-25",
-          "dataInicial": "2026-12-01",
-          "dataFinal": "2026-12-01",
-          "linkFracttal": "",
-          "horasAteAbrir": 144.0,
           "horasAteFechar": 0,
           "atrasada": false
         },
@@ -15082,7 +15101,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 579
+      "historicoTotal": 580
     },
     "engenharia": {
       "label": "Engenharia",
@@ -17090,20 +17109,55 @@
   },
   "ossPublicas": [
     {
-      "osId": "21172",
-      "ativo": "Thopen - Ibaté 1 - SP  Ibaté  São Paulo Brasil { THPN-IBT100 }",
+      "osId": "21175",
+      "ativo": "Thopen - Colorado 1 - PR Zona Rural S/N Colorado  Paraná Brasil { THPN-CLR100 }",
       "equipe": "",
-      "responsavel": "Rogério Aparecido Paravani ",
+      "responsavel": "Matheus Gois ",
       "criadoPor": "Juliana Rogério ",
-      "supervisor": "Rogério Aparecido Paravani ",
+      "supervisor": "Matheus Gois ",
       "status": "Não Iniciada",
-      "tarefa": "[Thopen - Ibaté 1 - SP] - Religamento do Thopen - Ibaté 1 - SP",
+      "tarefa": "[Thopen - Colorado 1 - PR] - Religamento do Thopen - Colorado 1 - PR",
       "criticidade": "",
       "dataProgramada": "2026-12-02",
       "dataCriacao": "2026-12-02",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21174",
+      "ativo": "Thopen - Colorado 2 - PR Sítio São Francisco, s/n, Zona Rural Colorado  Paraná Brasil { THPN-CLR200 }",
+      "equipe": "",
+      "responsavel": "Matheus Gois ",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Matheus Gois ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-CLR200] - Religamento do THPN-CLR200",
+      "criticidade": "",
+      "dataProgramada": "2026-12-02",
+      "dataCriacao": "2026-12-02",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21172",
+      "ativo": "Thopen - Ibaté 1 - SP  Ibaté  São Paulo Brasil { THPN-IBT100 }",
+      "equipe": "",
+      "responsavel": "Rogério Aparecido Paravani ",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Rogério Aparecido Paravani ",
+      "status": "Em progresso",
+      "tarefa": "[Thopen - Ibaté 1 - SP] - Religamento do Thopen - Ibaté 1 - SP",
+      "criticidade": "",
+      "dataProgramada": "2026-12-02",
+      "dataCriacao": "2026-12-02",
+      "dataInicial": "2026-12-02",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17237,23 +17291,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "21088",
-      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Lara Fortes ",
-      "supervisor": "Felipe  Lima",
-      "status": "Em progresso",
-      "tarefa": "[Inversor 2.1] - Coleta de Dados de Geração",
-      "criticidade": "",
-      "dataProgramada": "2026-12-04",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-02",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0
     },
     {
       "osId": "21086",
@@ -17962,7 +17999,7 @@
       "responsavel": "Felipe  Lima",
       "criadoPor": "Gabriela Dias ",
       "supervisor": "Felipe  Lima",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[Tracker 6.100] - Verificação de Tracker Parado",
       "criticidade": "",
       "dataProgramada": "2026-11-17",
@@ -18610,7 +18647,7 @@
       "responsavel": "Janderson Miranda ",
       "criadoPor": "ItaloLustosa",
       "supervisor": "Janderson Miranda ",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[THPN-CLN100-INVR3.7] - Religamento do THPN-CLN100-INVR3.7",
       "criticidade": "",
       "dataProgramada": "2026-11-25",
@@ -22998,6 +23035,25 @@
       "atrasada": false
     },
     {
+      "osId": "21088",
+      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+      "equipe": "",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "Lara Fortes ",
+      "supervisor": "Felipe  Lima",
+      "status": "Finalizados",
+      "tarefa": "[Inversor 2.1] - Coleta de Dados de Geração",
+      "criticidade": "",
+      "dataProgramada": "2026-12-04",
+      "dataCriacao": "2026-12-01",
+      "dataInicial": "2026-12-02",
+      "dataFinal": "2026-12-02",
+      "linkFracttal": "",
+      "horasAteAbrir": 24.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "21084",
       "ativo": "Estação Meteorológica Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100-ESTM1 }",
       "equipe": "",
@@ -23861,25 +23917,6 @@
       "dataFinal": "2026-11-26",
       "linkFracttal": "",
       "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "20509",
-      "ativo": "Estrutura Trackers LOT Sucessão, ROD. MA 040, S/N, Jóia Timon  Maranhão Brasil { TIM200-ETKR1 }",
-      "equipe": "",
-      "responsavel": "Luiz  Silva",
-      "criadoPor": "Gabriela Dias ",
-      "supervisor": "Luiz  Silva",
-      "status": "Finalizados",
-      "tarefa": "[Estrutura Trackers] - Verificação de Tracker 111 - Tracker 36 NCU 2",
-      "criticidade": "",
-      "dataProgramada": "2026-11-25",
-      "dataCriacao": "2026-11-25",
-      "dataInicial": "2026-12-01",
-      "dataFinal": "2026-12-01",
-      "linkFracttal": "",
-      "horasAteAbrir": 144.0,
       "horasAteFechar": 0,
       "atrasada": false
     },
@@ -24953,8 +24990,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3756,
-  "totalGeral": 9601,
+  "historicoTotal": 3759,
+  "totalGeral": 9605,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
