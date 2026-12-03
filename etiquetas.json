@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-03T12:27:55Z",
+  "geradoEm": "2026-12-03T13:27:15Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-11-30 .. 2026-12-06",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 6827,
-        "emAberto": 65,
+        "total": 6831,
+        "emAberto": 67,
         "atrasadas": 60,
-        "concluidas30d": 910,
-        "concluidas7d": 206,
-        "naSemanaCorrente": 98
+        "concluidas30d": 911,
+        "concluidas7d": 207,
+        "naSemanaCorrente": 101
       },
       "mttr": {
         "horas": 6.01,
-        "label": "6h 1min",
-        "amostra": 910
+        "label": "6h 0min",
+        "amostra": 911
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W49",
-          "criadas": 99,
-          "finalizadas": 88
+          "criadas": 102,
+          "finalizadas": 89
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 6827,
-            "emAberto": 65
+            "total": 6831,
+            "emAberto": 67
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 65,
+      "total": 67,
       "atrasadas": 60,
       "porStatus": {
-        "naoIniciada": 52,
-        "emProgresso": 3,
+        "naoIniciada": 55,
+        "emProgresso": 2,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 65
+        "(sem equipe)": 67
       },
       "oss": [
         {
@@ -1183,21 +1183,56 @@
           "atrasada": true
         },
         {
-          "osId": "21227",
-          "ativo": "Cabine 1  Santarém  Pará Brasil { STR100-CABN1 }",
+          "osId": "21239",
+          "ativo": "Cabine 2 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN2 }",
           "equipe": "",
-          "responsavel": "Júlio Willers ",
-          "criadoPor": "ItaloLustosa",
-          "supervisor": "Júlio Willers ",
-          "status": "Em progresso",
-          "tarefa": "[STR100-CABN1] - Religamento do STR100-CABN1",
+          "responsavel": "Milton Ramos ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Milton Ramos ",
+          "status": "Não Iniciada",
+          "tarefa": "[Cabine 2] - Religamento da usina",
           "criticidade": "",
           "dataProgramada": "2026-12-03",
           "dataCriacao": "2026-12-03",
-          "dataInicial": "2026-12-03",
+          "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "horasAteAbrir": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21238",
+          "ativo": "Cabine 1 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN1 }",
+          "equipe": "",
+          "responsavel": "Milton Ramos ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Milton Ramos ",
+          "status": "Não Iniciada",
+          "tarefa": "[Cabine 1] - Religamento da usina",
+          "criticidade": "",
+          "dataProgramada": "2026-12-03",
+          "dataCriacao": "2026-12-03",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21237",
+          "ativo": "SKID 2 Sítio Nossa Senhora Salete, Estrada Vicinal Rural, S/N. Colíder  Mato Grosso Brasil { CLD200-SKID2 }",
+          "equipe": "",
+          "responsavel": "Pablo Vinicius ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Pablo Vinicius ",
+          "status": "Não Iniciada",
+          "tarefa": "[SKID 2] - Religamento do SKID 2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-03",
+          "dataCriacao": "2026-12-03",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
           "modalidade": "local",
           "atrasada": false
         },
@@ -1275,6 +1310,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21227",
+          "ativo": "Cabine 1  Santarém  Pará Brasil { STR100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Júlio Willers ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Júlio Willers ",
+          "status": "Finalizados",
+          "tarefa": "[STR100-CABN1] - Religamento do STR100-CABN1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-03",
+          "dataCriacao": "2026-12-03",
+          "dataInicial": "2026-12-03",
+          "dataFinal": "2026-12-03",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "21219",
           "ativo": "Axis - Petrolina 2 - PE  Petrolina  Pernambuco Brasil { AXIS-PTL200 }",
@@ -4254,34 +4309,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "13748",
-          "ativo": "Inversor 2.5 Huawei SUN2000-250KTL-H1    { 2C-IPX100-INVR2.5 }",
-          "equipe": "",
-          "responsavel": "Wesllen  Castro",
-          "criadoPor": "Lucas  Nascimento",
-          "supervisor": "Wesllen  Castro",
-          "status": "Finalizados",
-          "tarefa": "[Inversor 2.5] - Religamento do Inversor 2.5",
-          "criticidade": "",
-          "dataProgramada": "2026-09-17",
-          "dataCriacao": "2026-09-17",
-          "dataInicial": "2026-09-17",
-          "dataFinal": "2026-09-17",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2681,
+      "historicoTotal": 2682,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6067,
+        "local": 6071,
         "remotoEmAberto": 2,
-        "localEmAberto": 63,
+        "localEmAberto": 65,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -4504,16 +4539,16 @@
       "cor": "#10b981",
       "kpis": {
         "total": 1133,
-        "emAberto": 118,
-        "atrasadas": 67,
-        "concluidas30d": 143,
-        "concluidas7d": 42,
+        "emAberto": 117,
+        "atrasadas": 66,
+        "concluidas30d": 144,
+        "concluidas7d": 43,
         "naSemanaCorrente": 31
       },
       "mttr": {
-        "horas": 309.99,
-        "label": "12d 21h",
-        "amostra": 143
+        "horas": 308.83,
+        "label": "12d 20h",
+        "amostra": 144
       },
       "tendencia4Semanas": [
         {
@@ -4534,7 +4569,7 @@
         {
           "semana": "W49",
           "criadas": 19,
-          "finalizadas": 29
+          "finalizadas": 30
         }
       ],
       "topOfensores": {
@@ -4542,7 +4577,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1133,
-            "emAberto": 118
+            "emAberto": 117
           }
         ],
         "responsaveis": [
@@ -4550,6 +4585,11 @@
             "nome": "Marcos Duarte",
             "total": 43,
             "emAberto": 2
+          },
+          {
+            "nome": "Francisco  Santos",
+            "total": 38,
+            "emAberto": 1
           },
           {
             "nome": "Felipe  Lima",
@@ -4562,27 +4602,22 @@
             "emAberto": 1
           },
           {
-            "nome": "Francisco  Santos",
-            "total": 37,
-            "emAberto": 0
-          },
-          {
             "nome": "Eduardo  Mendes",
             "total": 36,
             "emAberto": 5
           }
         ]
       },
-      "total": 118,
-      "atrasadas": 67,
+      "total": 117,
+      "atrasadas": 66,
       "porStatus": {
-        "naoIniciada": 107,
+        "naoIniciada": 105,
         "emProgresso": 3,
-        "pausada": 8,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 118
+        "(sem equipe)": 117
       },
       "oss": [
         {
@@ -4884,14 +4919,15 @@
           "responsavel": "Gabriel Oliveira ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Gabriel Oliveira ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Preventiva Grupo de Inversores] - Inspeção Elétrica, Medições CC e Teste de Comunicação entre Unidades - UFV Nova Xavantina 2",
           "criticidade": "",
           "dataProgramada": "2026-11-03",
           "dataCriacao": "2026-10-30",
-          "dataInicial": "",
+          "dataInicial": "2026-12-03",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 816.0,
           "atrasada": true
         },
         {
@@ -5648,23 +5684,6 @@
           "atrasada": true
         },
         {
-          "osId": "20724",
-          "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Wesllen  Castro",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Wesllen  Castro",
-          "status": "Não Iniciada",
-          "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
-          "criticidade": "",
-          "dataProgramada": "2026-12-02",
-          "dataCriacao": "2026-11-27",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "atrasada": true
-        },
-        {
           "osId": "20538",
           "ativo": "Transformador 1  Tamura | 2.500 kVA    { APOL-GVT200-TRFR1 }",
           "equipe": "",
@@ -6284,7 +6303,7 @@
           "responsavel": "Janderson Miranda ",
           "criadoPor": "Milena Araújo",
           "supervisor": "Janderson Miranda ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
@@ -6467,16 +6486,16 @@
           "atrasada": false
         },
         {
-          "osId": "21236",
-          "ativo": "Transformador 2 COMTRAFO     { BWK100-TRFR2 }",
+          "osId": "21240",
+          "ativo": "Transformador 1 COMTRAFO     { MTS200-TRFR1 }",
           "equipe": "",
-          "responsavel": "Luis  Moura",
+          "responsavel": "Francisco  Santos",
           "criadoPor": "Davi Damasceno",
-          "supervisor": "Luis  Moura",
+          "supervisor": "Francisco  Santos",
           "status": "Não Iniciada",
-          "tarefa": "[Grid Co.] - MPA - Transformador (diurno)",
+          "tarefa": "[Athon] - MPA - Transformador (Diurno)",
           "criticidade": "",
-          "dataProgramada": "2026-12-18",
+          "dataProgramada": "2026-12-16",
           "dataCriacao": "2026-12-03",
           "dataInicial": "",
           "dataFinal": "",
@@ -6484,7 +6503,7 @@
           "atrasada": false
         },
         {
-          "osId": "21234",
+          "osId": "21236",
           "ativo": "Transformador 2 COMTRAFO     { BWK100-TRFR2 }",
           "equipe": "",
           "responsavel": "Luis  Moura",
@@ -6634,6 +6653,25 @@
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-04",
+          "dataCriacao": "2026-11-27",
+          "dataInicial": "2026-12-03",
+          "dataFinal": "2026-12-03",
+          "linkFracttal": "",
+          "horasAteAbrir": 144.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "20724",
+          "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Wesllen  Castro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Wesllen  Castro",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
+          "criticidade": "",
+          "dataProgramada": "2026-12-02",
           "dataCriacao": "2026-11-27",
           "dataInicial": "2026-12-03",
           "dataFinal": "2026-12-03",
@@ -8182,25 +8220,6 @@
           "atrasada": false
         },
         {
-          "osId": "18951",
-          "ativo": "Preventiva Grupo de Inversores      { GY-CDP100-PGINVR1 }",
-          "equipe": "",
-          "responsavel": "Jeferson Jean dos Santos ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Jeferson Jean dos Santos ",
-          "status": "Finalizada",
-          "tarefa": "[GreenYellow] - MPM - Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-11-16",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-13",
-          "dataFinal": "2026-11-13",
-          "linkFracttal": "",
-          "horasAteAbrir": 96.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "18010",
           "ativo": "Transformador 4  WEG | seco | 1.250 kVA    { APOL-RDP100-TRFR4 }",
           "equipe": "",
@@ -9455,7 +9474,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 354
+      "historicoTotal": 355
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -9463,16 +9482,16 @@
       "cor": "#ef4444",
       "kpis": {
         "total": 216,
-        "emAberto": 25,
-        "atrasadas": 19,
-        "concluidas30d": 22,
-        "concluidas7d": 7,
+        "emAberto": 23,
+        "atrasadas": 18,
+        "concluidas30d": 24,
+        "concluidas7d": 9,
         "naSemanaCorrente": 5
       },
       "mttr": {
-        "horas": 201.82,
-        "label": "8d 9h",
-        "amostra": 22
+        "horas": 202.0,
+        "label": "8d 10h",
+        "amostra": 24
       },
       "tendencia4Semanas": [
         {
@@ -9493,7 +9512,7 @@
         {
           "semana": "W49",
           "criadas": 8,
-          "finalizadas": 3
+          "finalizadas": 5
         }
       ],
       "topOfensores": {
@@ -9501,7 +9520,7 @@
           {
             "nome": "(sem equipe)",
             "total": 216,
-            "emAberto": 25
+            "emAberto": 23
           }
         ],
         "responsaveis": [
@@ -9513,7 +9532,7 @@
           {
             "nome": "James Chaves",
             "total": 22,
-            "emAberto": 2
+            "emAberto": 0
           },
           {
             "nome": "Luiz  Silva",
@@ -9532,16 +9551,16 @@
           }
         ]
       },
-      "total": 25,
-      "atrasadas": 19,
+      "total": 23,
+      "atrasadas": 18,
       "porStatus": {
-        "naoIniciada": 18,
-        "emProgresso": 4,
-        "pausada": 3,
+        "naoIniciada": 15,
+        "emProgresso": 6,
+        "pausada": 2,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 25
+        "(sem equipe)": 23
       },
       "oss": [
         {
@@ -9621,7 +9640,7 @@
           "responsavel": "Gabriel Oliveira ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Gabriel Oliveira ",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "Abertura de Chamado em Garantia",
           "criticidade": "",
           "dataProgramada": "2026-10-21",
@@ -9724,14 +9743,15 @@
           "responsavel": "Gabriel Oliveira ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Gabriel Oliveira ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Nova Xavantina 1][Inversor 2.4 SOLAREDGE] - Abertura de chamado de garantia",
           "criticidade": "",
           "dataProgramada": "2026-10-30",
           "dataCriacao": "2026-10-29",
-          "dataInicial": "",
+          "dataInicial": "2026-12-03",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 840.0,
           "atrasada": true
         },
         {
@@ -9776,14 +9796,15 @@
           "responsavel": "Gabriel Oliveira ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Gabriel Oliveira ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Nova Xavantina 2][Inversor 3.1 SOLAREDGE] - Abertura de chamado de garantia",
           "criticidade": "",
           "dataProgramada": "2026-11-09",
           "dataCriacao": "2026-11-05",
-          "dataInicial": "",
+          "dataInicial": "2026-12-03",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 672.0,
           "atrasada": true
         },
         {
@@ -9801,24 +9822,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "atrasada": true
-        },
-        {
-          "osId": "19672",
-          "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
-          "equipe": "",
-          "responsavel": "James Chaves ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "James Chaves ",
-          "status": "Em progresso",
-          "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
-          "criticidade": "",
-          "dataProgramada": "2026-11-23",
-          "dataCriacao": "2026-11-16",
-          "dataInicial": "2026-11-27",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 264.0,
           "atrasada": true
         },
         {
@@ -9943,23 +9946,6 @@
           "atrasada": false
         },
         {
-          "osId": "21229",
-          "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
-          "equipe": "",
-          "responsavel": "James Chaves ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "James Chaves ",
-          "status": "Não Iniciada",
-          "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
-          "criticidade": "",
-          "dataProgramada": "2026-12-10",
-          "dataCriacao": "2026-12-03",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "atrasada": false
-        },
-        {
           "osId": "21080",
           "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { SMP100-INVR1.2 }",
           "equipe": "",
@@ -9978,6 +9964,44 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21229",
+          "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "James Chaves ",
+          "status": "Finalizados",
+          "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
+          "criticidade": "",
+          "dataProgramada": "2026-12-10",
+          "dataCriacao": "2026-12-03",
+          "dataInicial": "2026-12-03",
+          "dataFinal": "2026-12-03",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "19672",
+          "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "James Chaves ",
+          "status": "Finalizados",
+          "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
+          "criticidade": "",
+          "dataProgramada": "2026-11-23",
+          "dataCriacao": "2026-11-16",
+          "dataInicial": "2026-11-27",
+          "dataFinal": "2026-12-03",
+          "linkFracttal": "",
+          "horasAteAbrir": 264.0,
+          "horasAteFechar": 144.0,
+          "atrasada": false
+        },
         {
           "osId": "20373",
           "ativo": "Inversor 2.9 Huawei SUN2000-100KTL-H1    { MAB200-INVR2.9 }",
@@ -10929,7 +10953,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 50
+      "historicoTotal": 52
     },
     "performance": {
       "label": "Performance",
@@ -13873,6 +13897,25 @@
           "atrasada": false
         },
         {
+          "osId": "18406",
+          "ativo": "Tracker 35.100 STI STI-H250    { THPN-PRM100-ETKR35.100 }",
+          "equipe": "",
+          "responsavel": "Marcos Duarte ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Marcos Duarte ",
+          "status": "Finalizados",
+          "tarefa": "[Primavera 1][Tracker 35.100 STI STI-H250] - Chamado de tracker",
+          "criticidade": "",
+          "dataProgramada": "2026-11-05",
+          "dataCriacao": "2026-11-03",
+          "dataInicial": "2026-11-05",
+          "dataFinal": "2026-11-18",
+          "linkFracttal": "",
+          "horasAteAbrir": 48.0,
+          "horasAteFechar": 312.0,
+          "atrasada": false
+        },
+        {
           "osId": "19702",
           "ativo": "Inversor 1.3 Huawei SUN2000-250KTL-H1    { THPN-EBG100-INVR1.3 }",
           "equipe": "",
@@ -14489,25 +14532,6 @@
           "supervisor": "Luiz  Silva",
           "status": "Finalizados",
           "tarefa": "[Tracker 103.100] - [TIM100] - Instalação de módulo da TCU",
-          "criticidade": "",
-          "dataProgramada": "2026-11-10",
-          "dataCriacao": "2026-11-10",
-          "dataInicial": "2026-11-11",
-          "dataFinal": "2026-11-11",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
-          "osId": "19131",
-          "ativo": "Tracker 97.100 STI Norland     { TIM100-ETKR97.100 }",
-          "equipe": "",
-          "responsavel": "Luiz  Silva",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Luiz  Silva",
-          "status": "Finalizados",
-          "tarefa": "[Tracker 97.100] - [TIM100] - Instalação de módulo da TCU",
           "criticidade": "",
           "dataProgramada": "2026-11-10",
           "dataCriacao": "2026-11-10",
@@ -17041,7 +17065,7 @@
           "responsavel": "Matheus Gois ",
           "criadoPor": "Davi Damasceno",
           "supervisor": "Matheus Gois ",
-          "status": "Finalizados",
+          "status": "Finalizada",
           "tarefa": "[Paranavaí] - Investigação e regularização dos sensores de GHI e POARI",
           "criticidade": "",
           "dataProgramada": "2026-08-11",
@@ -17097,23 +17121,74 @@
   },
   "ossPublicas": [
     {
-      "osId": "21236",
-      "ativo": "Transformador 2 COMTRAFO     { BWK100-TRFR2 }",
+      "osId": "21240",
+      "ativo": "Transformador 1 COMTRAFO     { MTS200-TRFR1 }",
       "equipe": "",
-      "responsavel": "Luis  Moura",
+      "responsavel": "Francisco  Santos",
       "criadoPor": "Davi Damasceno",
-      "supervisor": "Luis  Moura",
+      "supervisor": "Francisco  Santos",
       "status": "Não Iniciada",
-      "tarefa": "[Grid Co.] - MPA - Transformador (diurno)",
+      "tarefa": "[Athon] - MPA - Transformador (Diurno)",
       "criticidade": "",
-      "dataProgramada": "2026-12-18",
+      "dataProgramada": "2026-12-16",
       "dataCriacao": "2026-12-03",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
     },
     {
-      "osId": "21234",
+      "osId": "21239",
+      "ativo": "Cabine 2 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN2 }",
+      "equipe": "",
+      "responsavel": "Milton Ramos ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Milton Ramos ",
+      "status": "Não Iniciada",
+      "tarefa": "[Cabine 2] - Religamento da usina",
+      "criticidade": "",
+      "dataProgramada": "2026-12-03",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21238",
+      "ativo": "Cabine 1 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN1 }",
+      "equipe": "",
+      "responsavel": "Milton Ramos ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Milton Ramos ",
+      "status": "Não Iniciada",
+      "tarefa": "[Cabine 1] - Religamento da usina",
+      "criticidade": "",
+      "dataProgramada": "2026-12-03",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21237",
+      "ativo": "SKID 2 Sítio Nossa Senhora Salete, Estrada Vicinal Rural, S/N. Colíder  Mato Grosso Brasil { CLD200-SKID2 }",
+      "equipe": "",
+      "responsavel": "Pablo Vinicius ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Pablo Vinicius ",
+      "status": "Não Iniciada",
+      "tarefa": "[SKID 2] - Religamento do SKID 2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-03",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21236",
       "ativo": "Transformador 2 COMTRAFO     { BWK100-TRFR2 }",
       "equipe": "",
       "responsavel": "Luis  Moura",
@@ -17143,40 +17218,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "21229",
-      "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
-      "equipe": "",
-      "responsavel": "James Chaves ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "James Chaves ",
-      "status": "Não Iniciada",
-      "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
-      "criticidade": "",
-      "dataProgramada": "2026-12-10",
-      "dataCriacao": "2026-12-03",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": ""
-    },
-    {
-      "osId": "21227",
-      "ativo": "Cabine 1  Santarém  Pará Brasil { STR100-CABN1 }",
-      "equipe": "",
-      "responsavel": "Júlio Willers ",
-      "criadoPor": "ItaloLustosa",
-      "supervisor": "Júlio Willers ",
-      "status": "Em progresso",
-      "tarefa": "[STR100-CABN1] - Religamento do STR100-CABN1",
-      "criticidade": "",
-      "dataProgramada": "2026-12-03",
-      "dataCriacao": "2026-12-03",
-      "dataInicial": "2026-12-03",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "modalidade": "local"
     },
     {
       "osId": "21224",
@@ -18225,22 +18266,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "20724",
-      "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
-      "equipe": "",
-      "responsavel": "Wesllen  Castro",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Wesllen  Castro",
-      "status": "Não Iniciada",
-      "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
-      "criticidade": "",
-      "dataProgramada": "2026-12-02",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": ""
-    },
-    {
       "osId": "20721",
       "ativo": "Axis - Petrolina 2 - PE  Petrolina  Pernambuco Brasil { AXIS-PTL200 }",
       "equipe": "",
@@ -18736,7 +18761,7 @@
       "responsavel": "Janderson Miranda ",
       "criadoPor": "Milena Araújo",
       "supervisor": "Janderson Miranda ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Grid Co.] - MPM - Transformador",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
@@ -19613,23 +19638,6 @@
       "dataFinal": "",
       "linkFracttal": "",
       "horasAteAbrir": 0
-    },
-    {
-      "osId": "19672",
-      "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
-      "equipe": "",
-      "responsavel": "James Chaves ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "James Chaves ",
-      "status": "Em progresso",
-      "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
-      "criticidade": "",
-      "dataProgramada": "2026-11-23",
-      "dataCriacao": "2026-11-16",
-      "dataInicial": "2026-11-27",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 264.0
     },
     {
       "osId": "19648",
@@ -20723,14 +20731,15 @@
       "responsavel": "Gabriel Oliveira ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Gabriel Oliveira ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Nova Xavantina 2][Inversor 3.1 SOLAREDGE] - Abertura de chamado de garantia",
       "criticidade": "",
       "dataProgramada": "2026-11-09",
       "dataCriacao": "2026-11-05",
-      "dataInicial": "",
+      "dataInicial": "2026-12-03",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 672.0
     },
     {
       "osId": "18570",
@@ -20888,14 +20897,15 @@
       "responsavel": "Gabriel Oliveira ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Gabriel Oliveira ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Preventiva Grupo de Inversores] - Inspeção Elétrica, Medições CC e Teste de Comunicação entre Unidades - UFV Nova Xavantina 2",
       "criticidade": "",
       "dataProgramada": "2026-11-03",
       "dataCriacao": "2026-10-30",
-      "dataInicial": "",
+      "dataInicial": "2026-12-03",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 816.0
     },
     {
       "osId": "18183",
@@ -21050,14 +21060,15 @@
       "responsavel": "Gabriel Oliveira ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Gabriel Oliveira ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Nova Xavantina 1][Inversor 2.4 SOLAREDGE] - Abertura de chamado de garantia",
       "criticidade": "",
       "dataProgramada": "2026-10-30",
       "dataCriacao": "2026-10-29",
-      "dataInicial": "",
+      "dataInicial": "2026-12-03",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 840.0
     },
     {
       "osId": "17942",
@@ -21488,7 +21499,7 @@
       "responsavel": "Gabriel Oliveira ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Gabriel Oliveira ",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "Abertura de Chamado em Garantia",
       "criticidade": "",
       "dataProgramada": "2026-10-21",
@@ -22188,6 +22199,25 @@
       "atrasada": false
     },
     {
+      "osId": "20724",
+      "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Wesllen  Castro",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Wesllen  Castro",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
+      "criticidade": "",
+      "dataProgramada": "2026-12-02",
+      "dataCriacao": "2026-11-27",
+      "dataInicial": "2026-12-03",
+      "dataFinal": "2026-12-03",
+      "linkFracttal": "",
+      "horasAteAbrir": 144.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "20676",
       "ativo": "Transformador de Potencial 2      { THPN-TGI100-TRTP2 }",
       "equipe": "",
@@ -22812,6 +22842,45 @@
       "linkFracttal": "",
       "horasAteAbrir": 3144.0,
       "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "21229",
+      "ativo": "Inversor 3.3 Huawei SUN2000-100KTL-H1    { MAB100-INVR3.3 }",
+      "equipe": "",
+      "responsavel": "James Chaves ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "James Chaves ",
+      "status": "Finalizados",
+      "tarefa": "[Marabá 1][Inversor 3.3 Huawei SUN2000-100KTL-H1] - Abertura de chamado de garantia",
+      "criticidade": "",
+      "dataProgramada": "2026-12-10",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "2026-12-03",
+      "dataFinal": "2026-12-03",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "21227",
+      "ativo": "Cabine 1  Santarém  Pará Brasil { STR100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Júlio Willers ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Júlio Willers ",
+      "status": "Finalizados",
+      "tarefa": "[STR100-CABN1] - Religamento do STR100-CABN1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-03",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "2026-12-03",
+      "dataFinal": "2026-12-03",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
       "atrasada": false
     },
     {
@@ -24888,68 +24957,10 @@
       "horasAteAbrir": 24.0,
       "horasAteFechar": 144.0,
       "atrasada": false
-    },
-    {
-      "osId": "19858",
-      "ativo": "Inversor 1.7 Huawei SUN2000-215KTL-H3    { DML100-INVR1.7 }",
-      "equipe": "",
-      "responsavel": "Ailton Leal ",
-      "criadoPor": "Levi Maia ",
-      "supervisor": "Ailton Leal ",
-      "status": "Finalizados",
-      "tarefa": "[Inversor 1.7] - Recomposição de String",
-      "criticidade": "",
-      "dataProgramada": "2026-11-18",
-      "dataCriacao": "2026-11-18",
-      "dataInicial": "2026-11-18",
-      "dataFinal": "2026-11-19",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 24.0,
-      "atrasada": false
-    },
-    {
-      "osId": "19818",
-      "ativo": "Inversor 2.1 Huawei SUN2000-100KTL-H1    { MAB200-INVR2.1 }",
-      "equipe": "",
-      "responsavel": "James Chaves ",
-      "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "James Chaves ",
-      "status": "Finalizados",
-      "tarefa": "[MAB200-INVR2.1] - Religamento do MAB200-INVR2.1",
-      "criticidade": "",
-      "dataProgramada": "2026-11-18",
-      "dataCriacao": "2026-11-18",
-      "dataInicial": "2026-11-18",
-      "dataFinal": "2026-11-18",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
-    },
-    {
-      "osId": "19799",
-      "ativo": "Tracker 18.100 Axial AXIAL 4X28    { THPN-CGH100-ETKR18.100 }",
-      "equipe": "",
-      "responsavel": "Ronaldo  Silva",
-      "criadoPor": "Roger Lélis",
-      "supervisor": "Ronaldo  Silva",
-      "status": "Finalizados",
-      "tarefa": "[Tracker 18.100] - Verificação de Tracker Parado",
-      "criticidade": "",
-      "dataProgramada": "2026-11-14",
-      "dataCriacao": "2026-11-17",
-      "dataInicial": "2026-11-18",
-      "dataFinal": "2026-12-01",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 312.0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3731,
-  "totalGeral": 9630,
+  "historicoTotal": 3735,
+  "totalGeral": 9634,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
