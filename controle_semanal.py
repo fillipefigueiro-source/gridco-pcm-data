@@ -7,7 +7,8 @@ versao anterior (casamento por OS/usina/tarefa).
 
 Regras: OS em Finalizados OU Verificação = concluida (fora das pendencias);
 usinas de teste fora; Responsavel = designado da OS no Fracttal
-(resp_os da Programacao; fallback BD da API); Supervisor = Responsavel O&M.
+(resp_os da Programacao; fallback BD da API); Gestor de Contrato = 'responsavel'
+da nuvem; Supervisor = RESPONSAVEL O&M da AUXILIAR, casado pela usina (03/12/2026).
 """
 import datetime as dt, io, json, os, re, urllib.request
 from collections import defaultdict
@@ -69,6 +70,101 @@ except Exception as e:
 
 def resp_de(os_):
     return RESP.get(str(os_), '')
+
+
+# ── Gestor de Contrato x Supervisor da usina (03/12/2026, Fabrício) ──
+# Toda aba mostra os dois: Gestor de Contrato = 'responsavel' da nuvem (a
+# gestao_pcm.json lê o Gestor da AUXILIAR desde 09/10) e Supervisor = coluna
+# RESPONSÁVEL O&M da AUXILIAR, casada pela usina. AUXILIAR: a da pasta de
+# dados (PCM_PROG_DIR, a mais fresca) ou, sem ela, a cópia sanitizada do repo.
+from gerar_gestao_pcm_json import _norm, _strip_uf, _variantes_usina
+SUP_IDX = {}
+
+
+def _carrega_sup():
+    cands = []
+    if os.environ.get('PCM_PROG_DIR'):
+        cands.append(os.path.join(os.environ['PCM_PROG_DIR'], 'AUXILIAR - FABRICIO.xlsx'))
+    cands += [os.path.join(BASE, 'AUXILIAR_gestao.xlsx'),
+              os.path.join(BASE, 'AUXILIAR - FABRICIO.xlsx')]
+    for c in cands:
+        if not os.path.exists(c):
+            continue
+        try:
+            wb_ = openpyxl.load_workbook(c, read_only=True, data_only=True)
+            ws_ = wb_['Operacoes_1'] if 'Operacoes_1' in wb_.sheetnames else wb_.worksheets[0]
+            it = ws_.iter_rows(values_only=True)
+            cab = [_norm(x) for x in (next(it, None) or [])]
+            if 'responsavel o&m' not in cab:
+                wb_.close()
+                continue
+            iu, ir = cab.index('ufv'), cab.index('responsavel o&m')
+            ig = cab.index('gestor de contrato') if 'gestor de contrato' in cab else None
+            ic = cab.index('cliente') if 'cliente' in cab else None
+            io_ = cab.index('operacao') if 'operacao' in cab else None
+            for r in it:
+                ufv = r[iu] if iu < len(r) else None
+                sup = ' '.join(str(r[ir] or '').split()) if ir < len(r) else ''
+                if not ufv or not sup:
+                    continue
+                ks = {_norm(ufv), _strip_uf(_norm(ufv))}
+                if ic is not None and io_ is not None and r[ic] and r[io_]:
+                    ks |= {_norm('%s - %s' % (r[ic], r[io_])),
+                           _strip_uf(_norm('%s - %s' % (r[ic], r[io_])))}
+                m = re.search(r'(.*?)(\d)00\s*$', _strip_uf(_norm(ufv)))
+                if m:
+                    ks.add('%s %s' % (m.group(1).strip(), m.group(2)))
+                for k in ks:
+                    if k:
+                        SUP_IDX.setdefault(k, (sup, ' '.join(str(r[ig] or '').split())
+                                               if ig is not None and ig < len(r) else ''))
+            wb_.close()
+            print('supervisor da usina: %d chaves de %s' % (len(SUP_IDX), os.path.basename(c)))
+            return
+        except Exception as e:
+            print('AVISO: nao li supervisor em %s (%s)' % (c, e))
+    print('AVISO: AUXILIAR sem RESPONSÁVEL O&M; coluna Supervisor ficará vazia')
+
+
+_carrega_sup()
+_SUP_CACHE = {}
+# nome no Fracttal -> nome na BD_Operacoes (03/12/2026: sem isto ficavam sem supervisor)
+_SUP_ALIAS = {
+    'thopen - guatambu 1': 'thopen - guatambu 1 a 4',
+    'thopen - corrego do sapucaia 1': 'thopen - corrego de sapucaia',
+    'thopen - ribeirao cascalheiras': 'thopen - ribeirao cascalheira',
+    'thopen - pharmas': 'thopen - pharmas 2',
+    'thopen - campos dos goytacazes 1': 'thopen - goytacazes 1',
+    'thopen - santo inacio 12': 'thopen - santo inacio 1 e 2',
+    'qair - aquiraz 1, 2 e 3': 'qair - aquiraz',
+    'e1 - boituva 18': 'e1 - boituva 1',
+    'sal energia - cascavel 1 (sunpower)': 'sal energia - cascavel (sunpower)',
+    '2c - uniao 1': '2c - uniao 1 e 2',
+}
+
+
+def _aux_de(usina):
+    u = str(usina or '')
+    if u not in _SUP_CACHE:
+        ks = _variantes_usina(u.replace('Utragaz', 'Ultragaz'))
+        ks |= {_SUP_ALIAS[k] for k in ks if k in _SUP_ALIAS}
+        # chave mais específica primeiro ('x - usina 1' antes de 'x - usina')
+        _SUP_CACHE[u] = next((SUP_IDX[k] for k in sorted(ks, key=len, reverse=True)
+                              if k in SUP_IDX), ('', ''))
+    return _SUP_CACHE[u]
+
+
+def sup_de(usina):
+    return _aux_de(usina)[0]
+
+
+# Gestor "TBD"/vazio na nuvem (usina com nome diferente do cadastro): completa
+# com o Gestor de Contrato da AUXILIAR, pelos mesmos apelidos.
+for _t in list(g.get('tarefas', [])) + [r for s_ in b.get('semanas', []) for r in s_.get('rows', [])]:
+    if str(_t.get('responsavel') or '').strip().upper() in ('', 'TBD'):
+        _gx = _aux_de(_t.get('usina'))[1]
+        if _gx and _gx.upper() != 'TBD':
+            _t['responsavel'] = _gx
 
 
 def curta(u):
@@ -190,7 +286,8 @@ for i, (k, v) in enumerate(kpis, 4):
 regras = [
     'Regras: OS em Finalizados ou Verificação = concluída · tarefas de OS finalizada não contam · '
     'usinas de teste fora.',
-    'Responsável = designado da OS no Fracttal · Supervisor = Responsável O&M do cluster.',
+    'Responsável = designado da OS no Fracttal · Gestor de Contrato = gestor do contrato da usina · '
+    'Supervisor = Responsável O&M da usina (cadastro da BD_Operacoes / AUXILIAR).',
     'MPM mensal: mês fechado mostra o que foi CONCLUÍDO nele; tarefa não concluída é reprogramada e aparece no mês corrente (por isso meses fechados tendem a 100%).',
     'Preencham só a coluna amarela "%s"; o resto é regravado a cada atualização (diária, 6h, e sexta 12h).' % OBS_COL,
 ]
@@ -227,7 +324,7 @@ for r in rows:
     PL[grupo_b(r)] += 1
     d = r.get('dia')
     hh = float(r.get('duracao') or 0)
-    s_ = r.get('responsavel') or 'Sem supervisor'
+    s_ = (r.get('responsavel') or 'Sem gestor', sup_de(r.get('usina')) or 'Sem supervisor')
     SUP[s_][d] += 1
     SUP[s_]['tot'] += 1
     ro = ' '.join(str(r.get('resp_os') or '').split()) or 'Sem responsável'
@@ -237,10 +334,10 @@ for r in rows:
     RSP[ro]['hh_tot'] += hh
 aba('Plano por tipo', ['Tipo', 'Tarefas'],
     sorted(PL.items(), key=lambda kv: -kv[1]), [34, 10])
-aba('Supervisor x Dia', ['Supervisor', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Total'],
-    [[s] + [int(d.get(x, 0)) for x in DIAS] + [int(d['tot'])]
-     for s, d in sorted(SUP.items(), key=lambda kv: -kv[1]['tot'])],
-    [24, 7, 7, 7, 7, 7, 9])
+aba('Supervisor x Dia', ['Gestor de Contrato', 'Supervisor', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Total'],
+    [list(s) + [int(d.get(x, 0)) for x in DIAS] + [int(d['tot'])]
+     for s, d in sorted(SUP.items(), key=lambda kv: (kv[0][0], -kv[1]['tot']))],
+    [22, 22, 7, 7, 7, 7, 7, 9])
 aba('Responsável x Dia (HH)',
     ['Responsável', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Total',
      'HH Seg', 'HH Ter', 'HH Qua', 'HH Qui', 'HH Sex', 'HH Total'],
@@ -262,11 +359,11 @@ for t in AB:
 rk = sorted(UR.items(), key=lambda kv: -kv[1]['n'])[:30]
 aba('Usinas atenção',
     ['#', 'Usina', 'Cliente', 'Em aberto', 'Corretivas (OS)', 'Mais antiga (d)',
-     'Responsável (OS com mais tarefas)', 'Supervisor'],
+     'Responsável (OS com mais tarefas)', 'Gestor de Contrato', 'Supervisor'],
     [[i, curta(u), cli(u), e['n'], len(e['corr']), e['dias'],
-      resp_de(max(e['oss'], key=e['oss'].get)), e['sup']]
+      resp_de(max(e['oss'], key=e['oss'].get)), e['sup'], sup_de(u)]
      for i, (u, e) in enumerate(rk, 1)],
-    [5, 30, 14, 11, 14, 14, 24, 18],
+    [5, 30, 14, 11, 14, 14, 24, 18, 18],
     chaves=[curta(u) + '|' + cli(u) for u, _ in rk])
 
 # ── Rolagens ─────────────────────────────────────────────────────────
@@ -277,9 +374,10 @@ for r in rows:
     if o not in porv or v > porv[o]['v']:
         porv[o] = dict(v=v, u=r.get('usina', ''), t=r.get('tarefa', ''), tp=str(r.get('tipo', '')), sup=r.get('responsavel') or '')
 rl = sorted(porv.items(), key=lambda kv: -kv[1]['v'])[:15]
-aba('Rolagens top 15', ['OS', 'Usina', 'Tarefa', 'Tipo', 'Rolagens', 'Responsável', 'Supervisor'],
-    [[o, curta(e['u']), e['t'], e['tp'], e['v'], resp_de(o), e['sup']] for o, e in rl],
-    [9, 24, 56, 16, 10, 22, 18], chaves=[o for o, _ in rl])
+aba('Rolagens top 15', ['OS', 'Usina', 'Tarefa', 'Tipo', 'Rolagens', 'Responsável',
+                         'Gestor de Contrato', 'Supervisor'],
+    [[o, curta(e['u']), e['t'], e['tp'], e['v'], resp_de(o), e['sup'], sup_de(e['u'])] for o, e in rl],
+    [9, 24, 56, 16, 10, 22, 18, 18], chaves=[o for o, _ in rl])
 
 # ── Atrasadas +35d por OS ────────────────────────────────────────────
 tot_os = defaultdict(int)
@@ -301,12 +399,12 @@ for t in AB:
 o35 = sorted(O35.items(), key=lambda kv: -kv[1]['dias'])
 aba('Atrasadas +35d (por OS)',
     ['Dias', 'OS', 'Cliente', 'Usina', 'Tarefas abertas', 'Faltam', 'Tarefa(s)',
-     'Etiqueta', 'Responsável', 'Supervisor', 'Observação no Fracttal'],
+     'Etiqueta', 'Responsável', 'Gestor de Contrato', 'Supervisor', 'Observação no Fracttal'],
     [[e['dias'], o, cli(e['u']), curta(e['u']), e['n'],
       '%d/%d' % (e['n'], tot_os[o]), ' · '.join(sorted(e['ts'])[:4]), e['etq'],
-      resp_de(o), e['sup'], ' '.join(e['obs'].split())[:250]]
+      resp_de(o), e['sup'], sup_de(e['u']), ' '.join(e['obs'].split())[:250]]
      for o, e in o35],
-    [7, 9, 13, 24, 13, 9, 46, 16, 22, 18, 58], chaves=[o for o, _ in o35])
+    [7, 9, 13, 24, 13, 9, 46, 16, 22, 18, 18, 58], chaves=[o for o, _ in o35])
 
 # ── Religamentos ─────────────────────────────────────────────────────
 RL = defaultdict(lambda: dict(n=0, dias=0, u='', tp='', sup=''))
@@ -319,9 +417,11 @@ for t in AB:
         e['tp'] = str(t.get('tipo', ''))
         e['sup'] = t.get('responsavel') or ''
 rls = sorted(RL.items(), key=lambda kv: -kv[1]['dias'])
-aba('Religamentos', ['Dias', 'OS', 'Usina', 'Cliente', 'Tipo', 'Responsável', 'Supervisor'],
-    [[e['dias'], o, curta(e['u']), cli(e['u']), e['tp'], resp_de(o), e['sup']] for o, e in rls],
-    [7, 9, 28, 13, 20, 22, 18], chaves=[o for o, _ in rls])
+aba('Religamentos', ['Dias', 'OS', 'Usina', 'Cliente', 'Tipo', 'Responsável',
+                     'Gestor de Contrato', 'Supervisor'],
+    [[e['dias'], o, curta(e['u']), cli(e['u']), e['tp'], resp_de(o), e['sup'], sup_de(e['u'])]
+     for o, e in rls],
+    [7, 9, 28, 13, 20, 22, 18, 18], chaves=[o for o, _ in rls])
 
 # ── MPAS por usina ───────────────────────────────────────────────────
 MU = defaultdict(lambda: dict(n=0, dias=0, oss=defaultdict(int), tipos=set(), sup=''))
@@ -335,11 +435,12 @@ for t in AB:
         e['tipos'].add('MPS' if rxS.search(str(t.get('tarefa', '')) + str(t.get('tipo', ''))) else 'MPA')
 mus = sorted(MU.items(), key=lambda kv: -kv[1]['dias'])
 aba('MPAS atrasadas (usina)',
-    ['Usina', 'Cliente', 'Tipo', 'OS', 'Tarefas abertas', 'Mais antiga (d)', 'Responsável', 'Supervisor'],
+    ['Usina', 'Cliente', 'Tipo', 'OS', 'Tarefas abertas', 'Mais antiga (d)', 'Responsável',
+     'Gestor de Contrato', 'Supervisor'],
     [[curta(u), cli(u), '/'.join(sorted(e['tipos'])), ', '.join(sorted(e['oss'])),
-      e['n'], e['dias'], resp_de(max(e['oss'], key=e['oss'].get)), e['sup']]
+      e['n'], e['dias'], resp_de(max(e['oss'], key=e['oss'].get)), e['sup'], sup_de(u)]
      for u, e in mus],
-    [28, 14, 10, 20, 13, 13, 22, 18], chaves=[curta(u) for u, _ in mus])
+    [28, 14, 10, 20, 13, 13, 22, 18, 18], chaves=[curta(u) for u, _ in mus])
 
 # ── Handovers ────────────────────────────────────────────────────────
 HU = defaultdict(lambda: dict(n=0, atr=0, dias=0, oss=defaultdict(int), sup=''))
@@ -354,11 +455,12 @@ for t in AB:
         e['sup'] = t.get('responsavel') or ''
 hus = sorted(HU.items(), key=lambda kv: -kv[1]['dias'])
 aba('Handovers',
-    ['Usina', 'Cliente', 'OS', 'Tarefas', 'Atrasadas', 'Mais antiga (d)', 'Responsável', 'Supervisor'],
+    ['Usina', 'Cliente', 'OS', 'Tarefas', 'Atrasadas', 'Mais antiga (d)', 'Responsável',
+     'Gestor de Contrato', 'Supervisor'],
     [[curta(u), cli(u), ' / '.join(sorted(e['oss'])), e['n'], e['atr'], e['dias'],
-      resp_de(max(e['oss'], key=e['oss'].get)), e['sup']]
+      resp_de(max(e['oss'], key=e['oss'].get)), e['sup'], sup_de(u)]
      for u, e in hus],
-    [30, 13, 14, 9, 10, 13, 22, 18], chaves=[curta(u) for u, _ in hus])
+    [30, 13, 14, 9, 10, 13, 22, 18, 18], chaves=[curta(u) for u, _ in hus])
 
 # ── Backlog detalhado ────────────────────────────────────────────────
 det, chaves = [], []
@@ -368,14 +470,15 @@ for t in AB:
     det.append([reg(t.get('cluster', '')), str(t.get('cluster') or ''),
                 curta(t['usina']), cli(t['usina']), str(t['os']),
                 str(t.get('tipo', '')), str(t.get('tarefa', ''))[:90],
-                t.get('dias') or 0, resp_de(t['os']), t.get('responsavel') or ''])
+                t.get('dias') or 0, resp_de(t['os']), t.get('responsavel') or '',
+                sup_de(t['usina'])])
 ordem = sorted(range(len(det)), key=lambda i: (det[i][0], det[i][1], -det[i][7]))
 det = [det[i] for i in ordem]
 chaves = [d[4] + '|' + d[6][:50] for d in det]
 aba('Backlog detalhado',
     ['Região', 'Cluster', 'Usina', 'Cliente', 'OS', 'Tipo', 'Tarefa', 'Dias',
-     'Responsável', 'Supervisor'],
-    det, [8, 14, 24, 13, 9, 18, 56, 7, 22, 18], chaves=chaves)
+     'Responsável', 'Gestor de Contrato', 'Supervisor'],
+    det, [8, 14, 24, 13, 9, 18, 56, 7, 22, 18, 18], chaves=chaves)
 
 # ── MPM mes a mes (jan ate o mes corrente) ───────────────────────────
 rxM = re.compile(r'\bMPM\b|preventiva mensal', re.I)
@@ -436,14 +539,14 @@ for m in sorted(MPM):
         _os = sorted(o for o in e['os'] if o)
         _os_txt = ', '.join(sorted(_os, key=lambda o: (o not in e['os_ab'], o)))
         _os_txt = ', '.join(o + ('*' if o in e['os_ab'] else '') for o in _os_txt.split(', ')) if _os_txt else ''
-        usi_rows.append([MESES_N[m - 1], m, curta(u), _os_txt, e['cli'], e['clu'], e['sup'],
+        usi_rows.append([MESES_N[m - 1], m, curta(u), _os_txt, e['cli'], e['clu'], e['sup'], sup_de(u),
                          e['n'], e['ok'], e['n'] - e['ok'],
                          round(100.0 * e['ok'] / e['n']) if e['n'] else 0])
         usi_keys.append('%02d|%s' % (m, curta(u)))
 aba('MPM mensal (usina)',
-    ['Mês', 'Nº mês', 'Usina', 'OS (* = com pendência)', 'Cliente', 'Cluster', 'Supervisor',
-     'Tarefas', 'Concluídas', 'Pendentes', '%'],
-    usi_rows, [7, 7, 26, 18, 13, 13, 18, 9, 11, 10, 7], chaves=usi_keys)
+    ['Mês', 'Nº mês', 'Usina', 'OS (* = com pendência)', 'Cliente', 'Cluster', 'Gestor de Contrato',
+     'Supervisor', 'Tarefas', 'Concluídas', 'Pendentes', '%'],
+    usi_rows, [7, 7, 26, 18, 13, 13, 18, 18, 9, 11, 10, 7], chaves=usi_keys)
 
 # ── MPM matriz usina x mes: % (feitas/total) ─────────────────────────
 meses_ativos = sorted(MPM)
@@ -455,7 +558,7 @@ mat_rows, mat_keys = [], []
 for u in sorted(POR_US, key=lambda u: (next(iter(POR_US[u].values()))['clu'], u)):
     ms = POR_US[u]
     qq = next(iter(ms.values()))
-    linha = [curta(u), qq['cli'], qq['clu']]
+    linha = [curta(u), qq['cli'], qq['clu'], qq['sup'], sup_de(u)]
     for m in meses_ativos:
         e = ms.get(m)
         linha.append('%d%% (%d/%d)' % (round(100.0 * e['ok'] / e['n']), e['ok'], e['n'])
@@ -463,8 +566,9 @@ for u in sorted(POR_US, key=lambda u: (next(iter(POR_US[u].values()))['clu'], u)
     mat_rows.append(linha)
     mat_keys.append(curta(u))
 aba('MPM % usina x mês',
-    ['Usina', 'Cliente', 'Cluster'] + [MESES_N[m - 1] for m in meses_ativos],
-    mat_rows, [26, 13, 13] + [12] * len(meses_ativos), chaves=mat_keys)
+    ['Usina', 'Cliente', 'Cluster', 'Gestor de Contrato', 'Supervisor']
+    + [MESES_N[m - 1] for m in meses_ativos],
+    mat_rows, [26, 13, 13, 18, 18] + [12] * len(meses_ativos), chaves=mat_keys)
 
 # ── Plano de Acao Drone (termografia pos-MPA; le planilhas locais) ───
 try:
