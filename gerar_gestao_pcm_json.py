@@ -379,6 +379,12 @@ def coletar(client, usina_idx, cluster_major, ativos, max_items=None):
             # campo API final_date). NÃO é wo_final_date (Status/fim da OS).
             "dataFinal": _data_iso(row.get("final_date")),
             "criacao": _data_iso(row.get("creation_date")),
+            # Data CALCULADA (data do plano no Fracttal; não muda quando a tarefa é
+            # reprogramada). Só quando difere da programada, p/ não inflar o JSON.
+            # Define o mês da OS de MPM no Relatório Executivo (04/12/2026).
+            # Leitor: dataCalc || dataProg.
+            **({"dataCalc": _dc}
+               if (_dc := _data_iso(row.get("cal_date_maintenance"))) and _dc != data_prog else {}),
             "dias": dias,
             "atrasado": atrasado,
             # Duração estimada da tarefa (API `duration`, em segundos) → horas.

@@ -563,6 +563,130 @@ function rexTabAdesao(rotulo, linhas) {
     + '</tr></table>';
 }
 
+
+// ── Preventivas mensais (MPM) do mês — 04/12/2026, Fabrício ──────────────────
+// O cliente vê a semana mas não sabe como vai o mês. Conta SÓ MPM, pela OS do
+// mês: o mês da OS é a DATA CALCULADA do Fracttal (data do plano; não muda
+// quando a tarefa é reprogramada — campo dataCalc da gestao_pcm.json, ausente
+// quando igual à programada), a mais antiga entre as tarefas MPM da OS. Assim a
+// MPM de novembro reprogramada para dezembro continua pendente em NOVEMBRO, e a
+// OS de dezembro criada em 25/11 não entra em novembro. Período 21–27/11 → todo
+// o mês de novembro; período que cruza meses → um bloco por mês (até 3).
+const REX_MPM_RX = /\bMPM\b|preventiva mensal/i;
+const rexEhMpm = t => { const x = String(t.tarefa || '') + ' ' + String(t.tipo || '');
+  return REX_MPM_RX.test(x) && !/spare/i.test(x); };
+const REX_MES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
+  'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const rexMpmData = t => String(t.dataCalc || t.dataProg || '').slice(0, 10);
+
+function rexMpmMeses(a, b) {                 // 'aaaa-mm' de cada mês tocado pelo período
+  const out = [];
+  let y = +a.slice(0, 4), m = +a.slice(5, 7);
+  const fim = b.slice(0, 7);
+  for (let i = 0; i < 24; i++) {
+    const k = y + '-' + String(m).padStart(2, '0');
+    out.push(k);
+    if (k >= fim) break;
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out.slice(-3);
+}
+
+function rexMpmModelo(meses) {
+  // a opção "sem preventivas criadas no período" não vale aqui: a MPM do mês é
+  // criada no fim do mês anterior e sumiria do próprio mês
+  const sp = REX.semPrevNovas; REX.semPrevNovas = false;
+  let T;
+  try { T = gpScopedTarefas().filter(t => rexEhMpm(t) && rexEscopoFiltro(t)); }
+  finally { REX.semPrevNovas = sp; }
+  const osMes = {};
+  T.forEach(t => {
+    const d = rexMpmData(t); if (!d) return;
+    const o = String(t.os);
+    if (!osMes[o] || d < osMes[o]) osMes[o] = d;
+  });
+  const hoje = rexHoje(), out = {}, usMes = {};
+  meses.forEach(k => { out[k] = { us: {}, fora: 0, semOS: [] }; });
+  T.forEach(t => {
+    const mk = (osMes[String(t.os)] || '').slice(0, 7);
+    (usMes[mk] || (usMes[mk] = new Set())).add(t.usina);
+    const r = out[mk];
+    if (!r) return;
+    const fin = rexFin(t);
+    if (!fin && !rexAbertaViva(t)) { r.fora++; return; }   // cancelada / OS encerrada sem execução
+    const u = r.us[t.usina] || (r.us[t.usina] = { n: 0, f: 0, venc: 0, os: new Set() });
+    u.n++; u.os.add(String(t.os));
+    if (fin) u.f++;
+    else if (rexMpmData(t) < hoje) u.venc++;
+  });
+  // teve OS de MPM no mês anterior e não tem neste: OS não gerada? (só versão interna)
+  meses.forEach(k => {
+    let y = +k.slice(0, 4), m = +k.slice(5, 7) - 1;
+    if (!m) { m = 12; y--; }
+    const ant = usMes[y + '-' + String(m).padStart(2, '0')];
+    if (ant && k <= hoje.slice(0, 7)) out[k].semOS = Array.from(ant).filter(u => !out[k].us[u]).sort();
+  });
+  return out;
+}
+
+function rexMpmBloco(k, r, modoCliente) {
+  const hoje = rexHoje();
+  const y = +k.slice(0, 4), m = +k.slice(5, 7);
+  const ultDia = new Date(y, m, 0).getDate();
+  const fechado = hoje.slice(0, 7) > k, futuro = hoje.slice(0, 7) < k;
+  const L = Object.entries(r.us).map(([u, x]) => {
+    const pend = x.n - x.f;
+    return { u, n: x.n, f: x.f, pend, venc: x.venc, os: Array.from(x.os).sort(),
+             p: x.n ? Math.round(100 * x.f / x.n) : 0,
+             st: pend <= 0 ? 'ok' : x.venc ? 'atr' : 'pz' };
+  });
+  const rot = REX_MES_NOME[m - 1].replace(/^./, c => c.toUpperCase()) + ' ' + y;
+  let h = '<div class="rex-h3">' + rot + ' <em>· '
+    + (fechado ? 'mês encerrado — situação em ' + rexFmt(hoje) : futuro ? 'mês ainda não começou'
+       : 'parcial, até ' + hoje.slice(8, 10) + '/' + hoje.slice(5, 7)) + '</em></div>';
+  if (!L.length) return h + '<p class="rex-nota">Nenhuma OS de MPM deste mês no escopo do relatório'
+    + (!modoCliente && r.semOS.length ? ' (no mês anterior havia: ' + r.semOS.map(u => rexEsc(rexUsiNome(u))).join(' · ') + ')' : '') + '.</p>';
+  const N = L.reduce((s, x) => s + x.n, 0), F = L.reduce((s, x) => s + x.f, 0);
+  const V = L.reduce((s, x) => s + x.venc, 0);
+  const pT = N ? Math.round(100 * F / N) : 0;
+  const u100 = L.filter(x => x.st === 'ok').length, pU = Math.round(100 * u100 / L.length);
+  const dec = fechado ? 100 : futuro ? 0 : Math.round(100 * (+hoje.slice(8, 10)) / ultDia);
+  const lin = (rotulo, sub, p, cls, txt) => '<div class="rex-ade-l"><span>' + rotulo + ' <small>' + sub + '</small></span>'
+    + '<i><b class="' + cls + '" style="width:' + p + '%"></b></i><em>' + txt + '</em></div>';
+  h += '<div class="rex-ade"><div class="rex-ade-m"><b class="' + rexFx(pT) + '">' + pT + '%</b>'
+    + '<span>MPM do mês realizadas<br><small>tarefas finalizadas ÷ tarefas das OS de MPM do mês · '
+    + rexN(F) + '/' + rexN(N) + '</small></span></div><div class="rex-ade-c">'
+    + lin('Usinas com MPM 100%', 'todas as tarefas do mês finalizadas', pU, rexFx(pU), pU + '% · ' + u100 + '/' + L.length)
+    + (fechado ? '' : lin('Mês decorrido', 'referência de ritmo', dec, 'and', dec + '% · dia ' + (futuro ? 0 : +hoje.slice(8, 10)) + '/' + ultDia))
+    + lin('Pendentes vencidas', 'data do plano já passou', N ? Math.round(100 * V / N) : 0, V ? 'crit' : 'ok', rexN(V) + ' tarefa(s)')
+    + '</div></div>';
+  const ordem = { atr: 0, pz: 1, ok: 2 };
+  const abertas = L.filter(x => x.st !== 'ok').sort((a, b) => (ordem[a.st] - ordem[b.st]) || (a.p - b.p) || (b.pend - a.pend));
+  const nome = x => modoCliente && REX.cliente ? rexUsiCurta(x.u) : rexUsiNome(x.u);
+  if (abertas.length) {
+    const ST = { atr: '<b class="rex-red">Atrasada</b>', pz: '<b class="rex-amb">No prazo</b>' };
+    h += '<table class="rex-tbl"><tr><th>Usina</th><th>OS</th><th>Tarefas do mês</th><th>Realizadas</th>'
+      + '<th>Pendentes</th><th>%</th><th>Situação</th></tr>'
+      + abertas.map(x => '<tr><td class="rex-esq">' + rexEsc(nome(x)) + '</td>'
+        + '<td>' + rexEsc(x.os.join(', ')) + '</td><td>' + rexN(x.n) + '</td><td>' + rexN(x.f) + '</td>'
+        + '<td>' + rexN(x.pend) + (x.venc ? ' <small class="rex-red">(' + x.venc + ' vencida' + (x.venc > 1 ? 's' : '') + ')</small>' : '') + '</td>'
+        + '<td class="' + (x.p < 60 ? 'rex-red' : x.p >= 85 ? 'rex-grn' : '') + '"><b>' + x.p + '%</b> <small>('
+        + rexN(x.f) + '/' + rexN(x.n) + ')</small></td><td>' + ST[x.st] + '</td></tr>').join('')
+      + '</table>';
+  }
+  const ok = L.filter(x => x.st === 'ok').sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR'));
+  if (ok.length) {
+    h += '<div class="rex-nota"><b class="rex-grn">MPM concluída (100%) — ' + ok.length + ' usina(s):</b> '
+      + ok.map(x => rexEsc(nome(x)) + ' (' + x.f + '/' + x.n + ')').join(' · ') + '</div>';
+  }
+  if (!modoCliente && r.semOS.length) {
+    h += '<div class="rex-nota"><b class="rex-red">Sem OS de MPM neste mês — ' + r.semOS.length + ' usina(s) que tiveram no mês anterior:</b> '
+      + r.semOS.map(u => rexEsc(rexUsiNome(u))).join(' · ') + ' — conferir se a OS foi gerada no Fracttal.</div>';
+  }
+  if (r.fora) h += '<div class="rex-nota">' + rexN(r.fora) + ' tarefa(s) cancelada(s) ou de OS encerrada sem execução registrada não entram na conta.</div>';
+  return h;
+}
+
 // ── render do relatório ─────────────────────────────────────────────────────
 async function rexGerar() {
   REX.de = (document.getElementById('rex-de') || {}).value || REX.de;
@@ -585,6 +709,8 @@ async function rexGerar() {
   const M = rexModelo();
   const SEM = rexSemanas(await rexBdCarregar());    // semanas do programador no período
   const CF = rexFamilias(await rexCfCarregar());    // confiabilidade por família
+  const MPM_MESES = rexMpmMeses(REX.de, REX.ate);
+  const MPM = rexMpmModelo(MPM_MESES);             // MPM do(s) mês(es) do período
   let nsec = 0;
   const sec = t => (++nsec) + ' · ' + t;
   const escopo = [REX.cliente || (ehCliente ? S.user : 'Todos os clientes'),
@@ -606,6 +732,12 @@ async function rexGerar() {
       ? '; na ' + rexEsc(SW.label.split(' · ')[0]).toLowerCase() + ', aderência ao plano <b>'
         + pctT(SW.fin, SW.plan) + '%</b> e execução total <b>' + pctT(SW.fin + SW.npF, SW.plan + SW.npT) + '%</b>'
       : (pctPlano !== null ? ' (' + pctPlano + '% do programado no Fracttal no período)' : ''))
+    + (() => {                                   // MPM do último mês do período
+        const k = MPM_MESES[MPM_MESES.length - 1], us = Object.values((MPM[k] || {}).us || {});
+        const n = us.reduce((s, x) => s + x.n, 0), f = us.reduce((s, x) => s + x.f, 0);
+        return n ? '; preventivas mensais de ' + REX_MES_NOME[+k.slice(5, 7) - 1] + ' em <b>'
+          + pctT(f, n) + '%</b> (' + rexN(f) + '/' + rexN(n) + ')' : '';
+      })()
     + '; <b>' + rexN(new Set(M.corrAbertas.map(t => t.os)).size) + ' corretivas abertas</b>'
     + (topo && topo.abertas ? ' — <b>' + rexEsc(topo.usina.replace(/\s*-\s*[A-Z]{2}\s*$/, ''))
       + '</b> lidera o backlog (' + topo.abertas + ' tarefas em aberto, mais antiga '
@@ -688,6 +820,16 @@ async function rexGerar() {
       + 'não planejada = criada após o fechamento E programada para a própria semana, ou executada sem estar na planilha (até domingo) · '
       + 'preventivas contam sempre no plano (vêm do PCM 52 Semanas), mesmo quando entram depois do fechamento ou fora da planilha · '
       + 'preventiva mede cumprimento do plano; corretiva mede resposta à demanda.</div></section>';
+  }
+
+  // Preventivas mensais (MPM) do mês — a semana não mostra como vai o mês (04/12/2026)
+  if (MPM_MESES.some(k => Object.keys(MPM[k].us).length)) {
+    h += '<section><h2>' + sec('Preventivas mensais (MPM) — como está o mês')
+      + ' <small>todas as OS de MPM do mês, não só as da semana · situação de hoje no Fracttal</small></h2>'
+      + MPM_MESES.map(k => rexMpmBloco(k, MPM[k], modoCliente)).join('')
+      + '<div class="rex-nota">OS do mês = OS de MPM cuja data do plano (data calculada do Fracttal) cai no mês; '
+      + 'MPM reprogramada continua contando no mês de origem · realizada = tarefa finalizada · '
+      + 'vencida = pendente com a data do plano já passada · No prazo = pendente, ainda dentro da data do plano.</div></section>';
   }
 
   // confiabilidade por família de equipamento (base histórica — não recorta pelo período)
