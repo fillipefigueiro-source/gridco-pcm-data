@@ -703,7 +703,10 @@ async function rexGerar() {
   rexFecharModal();
 
   const ehCliente = (typeof S !== 'undefined' && S && S.isAdmin === false);
-  const modoCliente = ehCliente || REX.tipo === 'cliente';   // escolha explícita no modal
+  // 04/12/2026: o tipo 'Cliente' escolhido no modal passou a gerar o MESMO conteúdo do
+  // Interno Grid (pedido do Fabrício, base para as alterações seguintes). A versão
+  // protegida (sem dados internos) vale só para quem entra com login de cliente.
+  const modoCliente = ehCliente;
   const M = rexModelo();
   const SEM = rexSemanas(await rexBdCarregar());    // semanas do programador no período
   const CF = rexFamilias(await rexCfCarregar());    // confiabilidade por família
