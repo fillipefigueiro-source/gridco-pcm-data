@@ -661,23 +661,21 @@ function rexMpmBloco(k, r, modoCliente) {
     + lin('Pendentes vencidas', 'data do plano já passou', N ? Math.round(100 * V / N) : 0, V ? 'crit' : 'ok', rexN(V) + ' tarefa(s)')
     + '</div></div>';
   const ordem = { atr: 0, pz: 1, ok: 2 };
-  const abertas = L.filter(x => x.st !== 'ok').sort((a, b) => (ordem[a.st] - ordem[b.st]) || (a.p - b.p) || (b.pend - a.pend));
   const nome = x => modoCliente && REX.cliente ? rexUsiCurta(x.u) : rexUsiNome(x.u);
+  // todas as usinas na tabela (05/12/2026, Fabrício): atrasadas, no prazo e concluídas
+  const abertas = L.slice().sort((a, b) => (ordem[a.st] - ordem[b.st]) || (a.p - b.p) || (b.pend - a.pend)
+    || nome(a).localeCompare(nome(b), 'pt-BR'));
   if (abertas.length) {
-    const ST = { atr: '<b class="rex-red">Atrasada</b>', pz: '<b class="rex-amb">No prazo</b>' };
+    const ST = { atr: '<b class="rex-red">Atrasada</b>', pz: '<b class="rex-amb">No prazo</b>',
+                 ok: '<b class="rex-grn">Concluída</b>' };
     h += '<table class="rex-tbl"><tr><th>Usina</th><th>OS</th><th>Tarefas do mês</th><th>Realizadas</th>'
       + '<th>Pendentes</th><th>%</th><th>Situação</th></tr>'
       + abertas.map(x => '<tr><td class="rex-esq">' + rexEsc(nome(x)) + '</td>'
         + '<td>' + rexEsc(x.os.join(', ')) + '</td><td>' + rexN(x.n) + '</td><td>' + rexN(x.f) + '</td>'
-        + '<td>' + rexN(x.pend) + (x.venc ? ' <small class="rex-red">(' + x.venc + ' vencida' + (x.venc > 1 ? 's' : '') + ')</small>' : '') + '</td>'
+        + '<td>' + (x.pend ? rexN(x.pend) : '<span class="rex-mut">—</span>') + (x.venc ? ' <small class="rex-red">(' + x.venc + ' vencida' + (x.venc > 1 ? 's' : '') + ')</small>' : '') + '</td>'
         + '<td class="' + (x.p < 60 ? 'rex-red' : x.p >= 85 ? 'rex-grn' : '') + '"><b>' + x.p + '%</b> <small>('
         + rexN(x.f) + '/' + rexN(x.n) + ')</small></td><td>' + ST[x.st] + '</td></tr>').join('')
       + '</table>';
-  }
-  const ok = L.filter(x => x.st === 'ok').sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR'));
-  if (ok.length) {
-    h += '<div class="rex-nota"><b class="rex-grn">MPM concluída (100%) — ' + ok.length + ' usina(s):</b> '
-      + ok.map(x => rexEsc(nome(x)) + ' (' + x.f + '/' + x.n + ')').join(' · ') + '</div>';
   }
   if (!modoCliente && r.semOS.length) {
     h += '<div class="rex-nota"><b class="rex-red">Sem OS de MPM neste mês — ' + r.semOS.length + ' usina(s) que tiveram no mês anterior:</b> '
