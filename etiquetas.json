@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-05T14:09:02Z",
+  "geradoEm": "2026-12-05T15:14:43Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-11-30 .. 2026-12-06",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 6914,
-        "emAberto": 72,
+        "total": 6916,
+        "emAberto": 74,
         "atrasadas": 67,
         "concluidas30d": 942,
         "concluidas7d": 221,
-        "naSemanaCorrente": 184
+        "naSemanaCorrente": 186
       },
       "mttr": {
         "horas": 5.55,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W49",
-          "criadas": 185,
+          "criadas": 187,
           "finalizadas": 168
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 6914,
-            "emAberto": 72
+            "total": 6916,
+            "emAberto": 74
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 72,
+      "total": 74,
       "atrasadas": 67,
       "porStatus": {
-        "naoIniciada": 62,
-        "emProgresso": 1,
+        "naoIniciada": 63,
+        "emProgresso": 2,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 72
+        "(sem equipe)": 74
       },
       "oss": [
         {
@@ -1306,6 +1306,42 @@
           "atrasada": true
         },
         {
+          "osId": "21441",
+          "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+          "equipe": "",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Felipe  Lima",
+          "status": "Não Iniciada",
+          "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-05",
+          "dataCriacao": "2026-12-05",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21440",
+          "ativo": "Thopen - Vargem Grande 1 - ES  Vargem Grande  Espirito Santo Brasil { THPN-VRG100 }",
+          "equipe": "",
+          "responsavel": "Italo Oliveira ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Italo Oliveira ",
+          "status": "Não Iniciada",
+          "tarefa": "[Thopen - Vargem Grande 1 - ES] - Religamento do Thopen - Vargem Grande 1 - ES",
+          "criticidade": "",
+          "dataProgramada": "2026-12-05",
+          "dataCriacao": "2026-12-05",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "21438",
           "ativo": "Thopen - Vertentes 2 - PE Estrada Vertentes à Toritama, s/n Zona Rural Vertentes  Pernambuco Brasil { THPN-VRT200 }",
           "equipe": "",
@@ -1330,14 +1366,15 @@
           "responsavel": "Milton Ramos ",
           "criadoPor": "LuelySantos",
           "supervisor": "Milton Ramos ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "Religamento da usina",
           "criticidade": "",
           "dataProgramada": "2026-12-05",
           "dataCriacao": "2026-12-05",
-          "dataInicial": "",
+          "dataInicial": "2026-12-05",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -4402,9 +4439,9 @@
       "historicoTotal": 2704,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6154,
+        "local": 6156,
         "remotoEmAberto": 2,
-        "localEmAberto": 70,
+        "localEmAberto": 72,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -17112,6 +17149,40 @@
   },
   "ossPublicas": [
     {
+      "osId": "21441",
+      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+      "equipe": "",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Felipe  Lima",
+      "status": "Não Iniciada",
+      "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-05",
+      "dataCriacao": "2026-12-05",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "21440",
+      "ativo": "Thopen - Vargem Grande 1 - ES  Vargem Grande  Espirito Santo Brasil { THPN-VRG100 }",
+      "equipe": "",
+      "responsavel": "Italo Oliveira ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Italo Oliveira ",
+      "status": "Não Iniciada",
+      "tarefa": "[Thopen - Vargem Grande 1 - ES] - Religamento do Thopen - Vargem Grande 1 - ES",
+      "criticidade": "",
+      "dataProgramada": "2026-12-05",
+      "dataCriacao": "2026-12-05",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "21438",
       "ativo": "Thopen - Vertentes 2 - PE Estrada Vertentes à Toritama, s/n Zona Rural Vertentes  Pernambuco Brasil { THPN-VRT200 }",
       "equipe": "",
@@ -17135,14 +17206,15 @@
       "responsavel": "Milton Ramos ",
       "criadoPor": "LuelySantos",
       "supervisor": "Milton Ramos ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "Religamento da usina",
       "criticidade": "",
       "dataProgramada": "2026-12-05",
       "dataCriacao": "2026-12-05",
-      "dataInicial": "",
+      "dataInicial": "2026-12-05",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -24874,7 +24946,7 @@
     }
   ],
   "historicoTotal": 3761,
-  "totalGeral": 9737,
+  "totalGeral": 9739,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
