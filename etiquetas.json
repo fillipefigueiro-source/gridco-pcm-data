@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-07T08:49:47Z",
+  "geradoEm": "2026-12-07T10:13:20Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 6984,
-        "emAberto": 86,
+        "total": 6985,
+        "emAberto": 87,
         "atrasadas": 82,
         "concluidas30d": 931,
         "concluidas7d": 224,
-        "naSemanaCorrente": 4
+        "naSemanaCorrente": 5
       },
       "mttr": {
         "horas": 5.18,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W50",
-          "criadas": 4,
+          "criadas": 5,
           "finalizadas": 0
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 6984,
-            "emAberto": 86
+            "total": 6985,
+            "emAberto": 87
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 86,
+      "total": 87,
       "atrasadas": 82,
       "porStatus": {
         "naoIniciada": 73,
-        "emProgresso": 1,
+        "emProgresso": 2,
         "pausada": 12,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 86
+        "(sem equipe)": 87
       },
       "oss": [
         {
@@ -1580,12 +1580,30 @@
           "atrasada": true
         },
         {
+          "osId": "21536",
+          "ativo": "QGBT 1 FAZENDA SÃO SEBASTIÃO, ZONA RURAL, S/N, SÃO BENTO\nDO NORTE / RN São Bento do Norte  Rio Grande do Norte Brasil { THPN-RDR200-QGBT1 }",
+          "equipe": "",
+          "responsavel": "Cleiton  Farias",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Cleiton  Farias",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-RDR200-QGBT1] - Religamento do THPN-RDR200-QGBT1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-07",
+          "dataCriacao": "2026-12-07",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "21533",
           "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
           "equipe": "",
-          "responsavel": "Eduardo  Mendes",
+          "responsavel": "Milton Ramos ",
           "criadoPor": "GerdesonAraújo",
-          "supervisor": "Eduardo  Mendes",
+          "supervisor": "Milton Ramos ",
           "status": "Não Iniciada",
           "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
           "criticidade": "",
@@ -1604,14 +1622,15 @@
           "responsavel": "Cláudio  Silva",
           "criadoPor": "GerdesonAraújo",
           "supervisor": "Cláudio  Silva",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Thopen - Parelhas 1 - RN] - Religamento do Thopen - Parelhas 1 - RN",
           "criticidade": "",
           "dataProgramada": "2026-12-07",
           "dataCriacao": "2026-12-07",
-          "dataInicial": "",
+          "dataInicial": "2026-12-07",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -4657,9 +4676,9 @@
       "historicoTotal": 2721,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6224,
+        "local": 6225,
         "remotoEmAberto": 2,
-        "localEmAberto": 84,
+        "localEmAberto": 85,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -17298,12 +17317,29 @@
   },
   "ossPublicas": [
     {
+      "osId": "21536",
+      "ativo": "QGBT 1 FAZENDA SÃO SEBASTIÃO, ZONA RURAL, S/N, SÃO BENTO\nDO NORTE / RN São Bento do Norte  Rio Grande do Norte Brasil { THPN-RDR200-QGBT1 }",
+      "equipe": "",
+      "responsavel": "Cleiton  Farias",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Cleiton  Farias",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-RDR200-QGBT1] - Religamento do THPN-RDR200-QGBT1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-07",
+      "dataCriacao": "2026-12-07",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "21533",
       "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
       "equipe": "",
-      "responsavel": "Eduardo  Mendes",
+      "responsavel": "Milton Ramos ",
       "criadoPor": "GerdesonAraújo",
-      "supervisor": "Eduardo  Mendes",
+      "supervisor": "Milton Ramos ",
       "status": "Não Iniciada",
       "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
       "criticidade": "",
@@ -17321,14 +17357,15 @@
       "responsavel": "Cláudio  Silva",
       "criadoPor": "GerdesonAraújo",
       "supervisor": "Cláudio  Silva",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Thopen - Parelhas 1 - RN] - Religamento do Thopen - Parelhas 1 - RN",
       "criticidade": "",
       "dataProgramada": "2026-12-07",
       "dataCriacao": "2026-12-07",
-      "dataInicial": "",
+      "dataInicial": "2026-12-07",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -25256,7 +25293,7 @@
     }
   ],
   "historicoTotal": 3780,
-  "totalGeral": 9807,
+  "totalGeral": 9808,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
