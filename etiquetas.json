@@ -1,7 +1,7 @@
 {
-  "geradoEm": "2026-12-06T23:45:41Z",
+  "geradoEm": "2026-12-07T00:51:56Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
-  "semana": "2026-11-30 .. 2026-12-06",
+  "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
     "religamentos": {
       "label": "Religamentos",
@@ -10,22 +10,17 @@
       "kpis": {
         "total": 6980,
         "emAberto": 82,
-        "atrasadas": 73,
-        "concluidas30d": 967,
-        "concluidas7d": 245,
-        "naSemanaCorrente": 250
+        "atrasadas": 82,
+        "concluidas30d": 931,
+        "concluidas7d": 224,
+        "naSemanaCorrente": 0
       },
       "mttr": {
-        "horas": 5.23,
-        "label": "5h 14min",
-        "amostra": 967
+        "horas": 5.18,
+        "label": "5h 11min",
+        "amostra": 931
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W46",
-          "criadas": 227,
-          "finalizadas": 213
-        },
         {
           "semana": "W47",
           "criadas": 210,
@@ -40,6 +35,11 @@
           "semana": "W49",
           "criadas": 251,
           "finalizadas": 224
+        },
+        {
+          "semana": "W50",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -79,7 +79,7 @@
         ]
       },
       "total": 82,
-      "atrasadas": 73,
+      "atrasadas": 82,
       "porStatus": {
         "naoIniciada": 69,
         "emProgresso": 1,
@@ -1432,7 +1432,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21527",
@@ -1450,7 +1450,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21526",
@@ -1468,7 +1468,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21522",
@@ -1486,7 +1486,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21512",
@@ -1505,7 +1505,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21502",
@@ -1523,7 +1523,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21500",
@@ -1541,7 +1541,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21491",
@@ -1559,7 +1559,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "21483",
@@ -1577,7 +1577,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         }
       ],
       "ossHistorico": [
@@ -2422,26 +2422,6 @@
           "atrasada": false
         },
         {
-          "osId": "21022",
-          "ativo": "Cabine 1 Guararema, SP Guararema  São Paulo Brasil { E1EN-GRR100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Hélio Silva ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Hélio Silva ",
-          "status": "Finalizados",
-          "tarefa": "[Cabine 1] - Guararema - Religamento - 30/11/2026",
-          "criticidade": "",
-          "dataProgramada": "2026-12-01",
-          "dataCriacao": "2026-12-01",
-          "dataInicial": "2026-12-01",
-          "dataFinal": "2026-12-01",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "20998",
           "ativo": "Apolo - Rio do Peixe I e II - PB São João do Rio do Peixe, PB, 58910-000 São João do Rio do Peixe  Paraíba Brasil { APOL-RDP100 }",
           "equipe": "",
@@ -2455,6 +2435,26 @@
           "dataCriacao": "2026-12-01",
           "dataInicial": "2026-12-01",
           "dataFinal": "2026-12-01",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21022",
+          "ativo": "Cabine 1 Guararema, SP Guararema  São Paulo Brasil { E1EN-GRR100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Hélio Silva ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Hélio Silva ",
+          "status": "Finalizados",
+          "tarefa": "[Cabine 1] - Guararema - Religamento - 30/11/2026",
+          "criticidade": "",
+          "dataProgramada": "2026-12-01",
+          "dataCriacao": "2026-12-01",
+          "dataInicial": "2026-11-30",
+          "dataFinal": "2026-11-30",
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "horasAteFechar": 0,
@@ -4582,7 +4582,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2736,
+      "historicoTotal": 2721,
       "subClassificacao": {
         "remoto": 760,
         "local": 6220,
@@ -4812,21 +4812,16 @@
         "total": 1139,
         "emAberto": 108,
         "atrasadas": 62,
-        "concluidas30d": 138,
-        "concluidas7d": 46,
-        "naSemanaCorrente": 32
+        "concluidas30d": 136,
+        "concluidas7d": 45,
+        "naSemanaCorrente": 39
       },
       "mttr": {
-        "horas": 309.57,
-        "label": "12d 21h",
-        "amostra": 138
+        "horas": 307.59,
+        "label": "12d 19h",
+        "amostra": 136
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W46",
-          "criadas": 81,
-          "finalizadas": 38
-        },
         {
           "semana": "W47",
           "criadas": 10,
@@ -4841,6 +4836,11 @@
           "semana": "W49",
           "criadas": 25,
           "finalizadas": 45
+        },
+        {
+          "semana": "W50",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -9591,7 +9591,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 362
+      "historicoTotal": 361
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -9612,11 +9612,6 @@
       },
       "tendencia4Semanas": [
         {
-          "semana": "W46",
-          "criadas": 5,
-          "finalizadas": 7
-        },
-        {
           "semana": "W47",
           "criadas": 10,
           "finalizadas": 4
@@ -9630,6 +9625,11 @@
           "semana": "W49",
           "criadas": 9,
           "finalizadas": 9
+        },
+        {
+          "semana": "W50",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -11083,21 +11083,16 @@
         "total": 1245,
         "emAberto": 71,
         "atrasadas": 61,
-        "concluidas30d": 228,
+        "concluidas30d": 223,
         "concluidas7d": 46,
-        "naSemanaCorrente": 42
+        "naSemanaCorrente": 10
       },
       "mttr": {
-        "horas": 175.37,
-        "label": "7d 7h",
-        "amostra": 228
+        "horas": 174.78,
+        "label": "7d 6h",
+        "amostra": 223
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W46",
-          "criadas": 58,
-          "finalizadas": 76
-        },
         {
           "semana": "W47",
           "criadas": 24,
@@ -11112,6 +11107,11 @@
           "semana": "W49",
           "criadas": 49,
           "finalizadas": 46
+        },
+        {
+          "semana": "W50",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -15244,21 +15244,16 @@
         "total": 222,
         "emAberto": 23,
         "atrasadas": 23,
-        "concluidas30d": 36,
+        "concluidas30d": 29,
         "concluidas7d": 8,
         "naSemanaCorrente": 3
       },
       "mttr": {
-        "horas": 451.33,
-        "label": "18d 19h",
-        "amostra": 36
+        "horas": 435.31,
+        "label": "18d 3h",
+        "amostra": 29
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W46",
-          "criadas": 10,
-          "finalizadas": 4
-        },
         {
           "semana": "W47",
           "criadas": 8,
@@ -15273,6 +15268,11 @@
           "semana": "W49",
           "criadas": 5,
           "finalizadas": 8
+        },
+        {
+          "semana": "W50",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -17219,28 +17219,9 @@
           "horasAteAbrir": 192.0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "10892",
-          "ativo": "Estação Meteorológica Estrada Municipal Tanabi, Mangui Tanabi  São Paulo Brasil { THPN-TNB100-ESTM1 }",
-          "equipe": "",
-          "responsavel": "Paulo  Ribeiro",
-          "criadoPor": "Levi Maia",
-          "supervisor": "Paulo  Ribeiro",
-          "status": "Finalizada",
-          "tarefa": "[ETM] - Análise de sensores",
-          "criticidade": "",
-          "dataProgramada": "2026-08-10",
-          "dataCriacao": "2026-08-07",
-          "dataInicial": "2026-09-07",
-          "dataFinal": "2026-09-07",
-          "linkFracttal": "",
-          "horasAteAbrir": 744.0,
-          "horasAteFechar": 0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 80
+      "historicoTotal": 79
     }
   },
   "ossPublicas": [
@@ -24038,8 +24019,8 @@
       "criticidade": "",
       "dataProgramada": "2026-12-01",
       "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-01",
-      "dataFinal": "2026-12-01",
+      "dataInicial": "2026-11-30",
+      "dataFinal": "2026-11-30",
       "linkFracttal": "",
       "horasAteAbrir": 0,
       "horasAteFechar": 0,
@@ -25134,7 +25115,7 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3797,
+  "historicoTotal": 3780,
   "totalGeral": 9803,
   "verificacao": {
     "total": 0,
