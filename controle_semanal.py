@@ -129,24 +129,14 @@ def _carrega_sup():
 _carrega_sup()
 _SUP_CACHE = {}
 # nome no Fracttal -> nome na BD_Operacoes (03/12/2026: sem isto ficavam sem supervisor)
-_SUP_ALIAS = {
-    'thopen - guatambu 1': 'thopen - guatambu 1 a 4',
-    'thopen - corrego do sapucaia 1': 'thopen - corrego de sapucaia',
-    'thopen - ribeirao cascalheiras': 'thopen - ribeirao cascalheira',
-    'thopen - pharmas': 'thopen - pharmas 2',
-    'thopen - campos dos goytacazes 1': 'thopen - goytacazes 1',
-    'thopen - santo inacio 12': 'thopen - santo inacio 1 e 2',
-    'qair - aquiraz 1, 2 e 3': 'qair - aquiraz',
-    'e1 - boituva 18': 'e1 - boituva 1',
-    'sal energia - cascavel 1 (sunpower)': 'sal energia - cascavel (sunpower)',
-    '2c - uniao 1': '2c - uniao 1 e 2',
-}
+from gerar_gestao_pcm_json import SUP_ALIAS as _SUP_ALIAS, SUP_PREFIXO  # tabela única (07/12/2026)
 
 
 def _aux_de(usina):
     u = str(usina or '')
     if u not in _SUP_CACHE:
         ks = _variantes_usina(u.replace('Utragaz', 'Ultragaz'))
+        ks |= {v + k[len(p_):] for k in list(ks) for p_, v in SUP_PREFIXO.items() if k.startswith(p_)}
         ks |= {_SUP_ALIAS[k] for k in ks if k in _SUP_ALIAS}
         # chave mais específica primeiro ('x - usina 1' antes de 'x - usina')
         _SUP_CACHE[u] = next((SUP_IDX[k] for k in sorted(ks, key=len, reverse=True)

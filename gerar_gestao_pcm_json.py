@@ -169,6 +169,78 @@ def carregar_auxiliar(path: str):
     return usina_idx, cluster_major
 
 
+# nome no Fracttal -> nome na BD_Operacoes/AUXILIAR (03/12/2026). Usado pelo
+# mapa de supervisores daqui e pelo controle_semanal.py.
+SUP_ALIAS = {
+    'thopen - guatambu 1': 'thopen - guatambu 1 a 4',
+    'thopen - corrego do sapucaia 1': 'thopen - corrego de sapucaia',
+    'thopen - ribeirao cascalheiras': 'thopen - ribeirao cascalheira',
+    'thopen - pharmas': 'thopen - pharmas 2',
+    'thopen - campos dos goytacazes 1': 'thopen - goytacazes 1',
+    'thopen - santo inacio 12': 'thopen - santo inacio 1 e 2',
+    'qair - aquiraz 1, 2 e 3': 'qair - aquiraz',
+    'e1 - boituva 18': 'e1 - boituva 1',
+    'sal energia - cascavel 1 (sunpower)': 'sal energia - cascavel (sunpower)',
+    '2c - uniao 1': '2c - uniao 1 e 2',
+    # 07/12/2026: nomes do Fracttal que não casavam com a AUXILIAR
+    'faro - passe 3': 'faro energy - sao sebastiao do passe 3',
+    'faro - passe 4': 'faro energy - sao sebastiao do passe 4',
+    'e1 - brazlandia i': 'e1 - brazlandia 1',
+    'elis - bom jesus i, ii e iii': 'elis energia - bom jesus 1,2 e 3',
+    'elis - surubim': 'elis energia - surubim 1 a 3',
+}
+# cliente com nome curto no Fracttal e completo na AUXILIAR
+SUP_PREFIXO = {'faro - ': 'faro energy - ', 'elis - ': 'elis energia - '}
+
+
+def carregar_supervisores(path: str) -> dict:
+    """chave-usina normalizada -> supervisor (coluna RESPONSÁVEL O&M da AUXILIAR).
+
+    07/12/2026: o supervisor é da USINA (cadastro), não da tarefa. O
+    "responsavel" das tarefas continua sendo o Gestor de Contrato.
+    """
+    import openpyxl
+    if not os.path.exists(path):
+        return {}
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb["Operacoes_1"] if "Operacoes_1" in wb.sheetnames else wb[wb.sheetnames[0]]
+    it = ws.iter_rows(values_only=True)
+    cab = [_norm(c) for c in (next(it, None) or [])]
+    if "responsavel o&m" not in cab or "ufv" not in cab:
+        wb.close()
+        log("AUXILIAR sem RESPONSÁVEL O&M — mapa de supervisores vazio.", "WARN")
+        return {}
+    iu, ir = cab.index("ufv"), cab.index("responsavel o&m")
+    ic = cab.index("cliente") if "cliente" in cab else None
+    io_ = cab.index("operacao") if "operacao" in cab else None
+    idx: dict = {}
+    for r in it:
+        ufv = r[iu] if iu < len(r) else None
+        sup = " ".join(str(r[ir] or "").split()) if ir < len(r) else ""
+        if not ufv or not sup or sup.upper() == "TBD":
+            continue
+        ks = {_norm(ufv), _strip_uf(_norm(ufv))}
+        if ic is not None and io_ is not None and ic < len(r) and io_ < len(r) and r[ic] and r[io_]:
+            ks |= {_norm(f"{r[ic]} - {r[io_]}"), _strip_uf(_norm(f"{r[ic]} - {r[io_]}"))}
+        m = re.search(r"(.*?)(\d)00\s*$", _strip_uf(_norm(ufv)))
+        if m:
+            ks.add(f"{m.group(1).strip()} {m.group(2)}")
+        for k in ks:
+            if k:
+                idx.setdefault(k, sup)
+    wb.close()
+    log(f"AUXILIAR: {len(idx)} chaves de usina com supervisor.")
+    return idx
+
+
+def supervisor_de(usina_full: str, sup_idx: dict) -> str:
+    """Supervisor da usina; chave mais específica primeiro ('x - usina 1' antes de 'x - usina')."""
+    ks = _variantes_usina(str(usina_full or "").replace("Utragaz", "Ultragaz"))
+    ks |= {v + k[len(p):] for k in list(ks) for p, v in SUP_PREFIXO.items() if k.startswith(p)}
+    ks |= {SUP_ALIAS[k] for k in ks if k in SUP_ALIAS}
+    return next((sup_idx[k] for k in sorted(ks, key=len, reverse=True) if k in sup_idx), "")
+
+
 def resolver_responsavel(usina_full: str, cluster: str,
                          usina_idx: dict, cluster_major: dict) -> str:
     if usina_full:
@@ -415,7 +487,7 @@ def _opts(tarefas, campo):
     return sorted(vals, key=lambda x: _norm(x))
 
 
-def montar_json(tarefas):
+def montar_json(tarefas, supervisores=None):
     # Ordena de forma determinística (a paginação da API pode variar a ordem) —
     # garante que o arquivo e o hash só mudem quando o CONTEÚDO muda de fato.
     tarefas = sorted(tarefas, key=lambda t: json.dumps(t, ensure_ascii=False, sort_keys=True))
@@ -427,6 +499,8 @@ def montar_json(tarefas):
     h.update(f"{CORTE_DATA}|{DIAS_ALERTA}|".encode("utf-8"))
     for t in tarefas:
         h.update(json.dumps(t, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    supervisores = dict(sorted((supervisores or {}).items()))
+    h.update(json.dumps(supervisores, ensure_ascii=False).encode("utf-8"))
     data_hash = h.hexdigest()
     return {
         "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
@@ -445,6 +519,8 @@ def montar_json(tarefas):
             "etiquetas": _opts(tarefas, "etiquetas"),
             "estados": _opts(tarefas, "estado"),
         },
+        # usina -> supervisor da usina (RESPONSÁVEL O&M da AUXILIAR), 07/12/2026
+        "supervisores": supervisores,
         "tarefas": tarefas,
     }
 
@@ -482,7 +558,14 @@ def main():
         log(traceback.format_exc(), "ERROR")
         return 2
 
-    data = montar_json(tarefas)
+    sup_idx = carregar_supervisores(AUXILIAR_PATH)
+    supervisores = {}
+    for u in sorted({t["usina"] for t in tarefas}):
+        sp = supervisor_de(u, sup_idx)
+        if sp:
+            supervisores[u] = sp
+    log(f"supervisores: {len(supervisores)} de {len({t['usina'] for t in tarefas})} usinas")
+    data = montar_json(tarefas, supervisores)
     tmp = OUTPUT_JSON + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

@@ -1131,6 +1131,14 @@ async function rexGerar() {
   window.scrollTo(0, 0);
 }
 // ═════════ ABERTURA DA SEMANA (09/10) ═════════════════════════════════════════
+// Supervisor = supervisor da USINA (RESPONSÁVEL O&M da AUXILIAR, mapa
+// "supervisores" do gestao_pcm.json, 07/12/2026). Antes era o responsavel da
+// tarefa, que é o Gestor de Contrato. JSON antigo, sem o mapa: cai no antigo.
+function rexSupUsina(t) {
+  const m = (typeof GESTAO_DB !== 'undefined' && GESTAO_DB && GESTAO_DB.supervisores) || null;
+  if (!m) return String(t.responsavel || '').trim();
+  return m[t.usina] || '';
+}
 // Folha de 2 páginas A4 para abrir a semana com o time: mesma base do Interno
 // Grid, recortada na semana MAIS RECENTE do banco_dados (programador). Tudo
 // calculado dos dados — nenhum texto editorial escrito à mão.
@@ -1177,7 +1185,7 @@ function rexSwModelo(bd, Tall) {
     const k = String(t.os);
     const o = porOS.get(k) || { os: k, usina: t.usina, cliente: t.cliente, tot: 0, ab: [], dias: 0, etq: new Set(), obs: '', sup: '' };
     o.tot++;
-    if (rexAbertaViva(t)) { o.ab.push(t); if ((t.dias || 0) >= o.dias) { o.dias = t.dias || 0; o.sup = t.responsavel || o.sup; } }
+    if (rexAbertaViva(t)) { o.ab.push(t); if ((t.dias || 0) >= o.dias) { o.dias = t.dias || 0; o.sup = rexSupUsina(t) || o.sup; } }
     (t.etiquetas || []).forEach(e => o.etq.add(e));
     if (!o.obs && t.obs) o.obs = t.obs;
     porOS.set(k, o);
@@ -1208,7 +1216,7 @@ function rexSwModelo(bd, Tall) {
     const x = MU.get(t.usina) || { usina: t.usina, sig: new Set(), os: new Map(), n: 0, dias: 0, osVelha: '', sup: '' };
     x.n++; x.sig.add(/\bMP[AS]\b/.exec(t.tarefa)[0]);
     const k = String(t.os); x.os.set(k, Math.max(x.os.get(k) || 0, t.dias || 0));
-    if ((t.dias || 0) >= x.dias) { x.dias = t.dias || 0; x.osVelha = k; x.sup = t.responsavel || ''; }
+    if ((t.dias || 0) >= x.dias) { x.dias = t.dias || 0; x.osVelha = k; x.sup = rexSupUsina(t); }
     MU.set(t.usina, x);
   });
   const mpU = Array.from(MU.values()).sort((a, b) => b.dias - a.dias || b.n - a.n);
@@ -1302,7 +1310,7 @@ async function rexGerarSemana() {
     'Considera só religamentos cuja OS segue viva' + (nRelOS > 10 ? ' (10 mais antigos de ' + nRelOS + ')' : '') + '.'
     + (Z.relMortas.length ? ' ' + Z.relMortas.length + ' registro(s) têm a OS concluída com a tarefa aberta e são tratados como finalizados'
       + ' (OS ' + Z.relMortas.slice(0, 15).join(', ') + (Z.relMortas.length > 15 ? '…' : '') + ').' : '')
-    + ' Responsável = designado da OS na programação; Supervisor = responsável da tarefa no Fracttal.');
+    + ' Responsável = designado da OS na programação; Supervisor = supervisor da usina (Responsável O&M da AUXILIAR).');
   h += '<div class="rsw-row">' + s1 + s2 + '</div>' + s3 + s4
     + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · página 1</span><span>continua: MPAS atrasadas, usinas críticas, handovers e backlog atrasado por região</span></div>';
 
@@ -1318,7 +1326,7 @@ async function rexGerarSemana() {
         + '<td class="n">' + N(x.n) + '</td>' + dcel(x.dias)
         + '<td class="navy">' + E(Z.respOS.get(x.osVelha) || '—') + '</td><td>' + E(x.sup || '—') + '</td></tr>').join('') + '</table>' : '',
     'Carteira toda: ' + N(Z.mp.length) + ' tarefas de MPA/MPS atrasadas em ' + N(nMpU) + ' usinas (' + N(Z.nMpOS) + ' OS). '
-    + 'Idade = tarefa mais antiga da usina. Responsável = designado da OS mais antiga; Supervisor = responsável da tarefa no Fracttal.');
+    + 'Idade = tarefa mais antiga da usina. Responsável = designado da OS mais antiga; Supervisor = supervisor da usina (Responsável O&M da AUXILIAR).');
   const crit = Z.rank.slice(0, 4);
   h += card('6 · USINAS CRÍTICAS · O QUE ESTÁ EM ABERTO', 'Top ' + crit.length + ' do ranking, itens mais antigos',
     '<div class="rsw-crit">' + crit.map(x => {
@@ -1339,7 +1347,7 @@ async function rexGerarSemana() {
     const k = t.usina + '|' + t.os;
     const o = HO.get(k) || { usina: t.usina, cliente: t.cliente, os: String(t.os), n: 0, atr: 0, dias: 0, sup: '' };
     o.n++; if (t.atrasado) o.atr++;
-    if ((t.dias || 0) >= o.dias) { o.dias = t.dias || 0; o.sup = t.responsavel || o.sup; }
+    if ((t.dias || 0) >= o.dias) { o.dias = t.dias || 0; o.sup = rexSupUsina(t) || o.sup; }
     HO.set(k, o);
   });
   const hoL = Array.from(HO.values()).sort((a, b) => b.dias - a.dias || b.n - a.n);
@@ -1361,8 +1369,8 @@ async function rexGerarSemana() {
     + E(dtGestao) + ') + programação semanal (banco_dados.json)</span><span>tarefas de OS já concluída não contam como abertas · '
     + 'cadastros de Teste ficam fora</span></div></div>';
   // 8 · backlog atrasado por SUPERVISOR → região → cluster → usina (só OS vivas).
-  // Supervisor = responsavel da PRÓPRIA tarefa (Gestor de Contrato): a mesma
-  // usina pode aparecer sob dois supervisores. Dentro de cada supervisor, a usina
+  // Supervisor = supervisor da USINA (rexSupUsina, 07/12/2026): cada usina fica
+  // sob um supervisor só. Dentro de cada supervisor, a usina
   // com mais atrasadas puxa o cluster dela e depois a região (regra do one-page).
   const cluNome = new Map();
   Z.T.forEach(t => { const k = rexClu(t.cluster); if (!cluNome.has(k) && t.cluster) cluNome.set(k, String(t.cluster).trim()); });
@@ -1372,7 +1380,7 @@ async function rexGerarSemana() {
   const semSup = s => !s || /^(tbd|-+|—|sem supervisor)$/i.test(s);
   const SUP = new Map();
   Z.T.filter(rexAbertaViva).forEach(t => {
-    const s = String(t.responsavel || '').trim().replace(/\s+/g, ' ');
+    const s = String(rexSupUsina(t) || '').trim().replace(/\s+/g, ' ');
     const k = semSup(s) ? 'Sem supervisor' : s;
     (SUP.get(k) || SUP.set(k, []).get(k)).push(t);
   });
@@ -1441,7 +1449,7 @@ async function rexGerarSemana() {
   const b8 = sups.map(x => '<div class="rsw-sup">' + E(x.k) + ' · ' + N(x.atr) + ' tarefas atrasadas · ' + x.nReg + ' região(ões) · '
     + x.nUs + ' usina' + (x.nUs === 1 ? '' : 's') + ' · ' + N(x.osS) + ' na S' + Z.num + '</div>' + x.out).join('');
   h += '<div class="rsw-p2"><div class="rsw-mini"><div><div class="rsw-kicker">GRID CO. · OPERAÇÃO DE ATIVOS · PCM · SEMANA ' + Z.num + ' · CONTINUAÇÃO</div>'
-    + '<div class="t">8 · Backlog atrasado por supervisor, região, cluster e usina</div></div><div class="rsw-meta">Só tarefas atrasadas, de OS vivas · supervisor = responsável da tarefa (Gestor de Contrato) · '
+    + '<div class="t">8 · Backlog atrasado por supervisor, região, cluster e usina</div></div><div class="rsw-meta">Só tarefas atrasadas, de OS vivas · supervisor = supervisor da usina (Responsável O&M da AUXILIAR) · '
     + 'dentro de cada supervisor, a usina mais pendente puxa o cluster e a região · OS com várias tarefas viram uma linha · última coluna: responsável da OS · foto de ' + foto + '</div></div>'
     + (b8 || '<p class="rsw-nota">Nenhuma tarefa atrasada no recorte.</p>')
     + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · Backlog atrasado por supervisor</span>'
