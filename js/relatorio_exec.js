@@ -1253,7 +1253,7 @@ async function rexGerarSemana() {
   const nMpU = Z.mpU.length;
 
   let h = '<div class="rex-bar"><button class="rex-btn-2" onclick="rexFechar()">&#8592; Voltar ao painel</button>'
-    + '<span>Abertura da Semana — A4 (páginas 1–2 + backlog por região)</span>'
+    + '<span>Abertura da Semana — A4 (páginas 1–2 + programação e backlog por supervisor)</span>'
     + '<button class="rex-btn" onclick="window.print()">&#128424; Imprimir / PDF</button></div>'
     + '<div class="rex-a4 rsw">';
   // ── página 1 ──
@@ -1312,7 +1312,7 @@ async function rexGerarSemana() {
       + ' (OS ' + Z.relMortas.slice(0, 15).join(', ') + (Z.relMortas.length > 15 ? '…' : '') + ').' : '')
     + ' Responsável = designado da OS na programação; Supervisor = supervisor da usina (Responsável O&M da AUXILIAR).');
   h += '<div class="rsw-row">' + s1 + s2 + '</div>' + s3 + s4
-    + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · página 1</span><span>continua: MPAS atrasadas, usinas críticas, handovers e backlog atrasado por região</span></div>';
+    + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · página 1</span><span>continua: MPAS atrasadas, usinas críticas, handovers, programação e backlog atrasado por supervisor</span></div>';
 
   // ── página 2 ──
   h += '<div class="rsw-p2"><div class="rsw-mini"><div><div class="rsw-kicker">GRID CO. · OPERAÇÃO DE ATIVOS · PCM · SEMANA ' + Z.num + ' · CONTINUAÇÃO</div>'
@@ -1368,7 +1368,7 @@ async function rexGerarSemana() {
   h += '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · página 2 · Fonte: Fracttal via gestao_pcm.json ('
     + E(dtGestao) + ') + programação semanal (banco_dados.json)</span><span>tarefas de OS já concluída não contam como abertas · '
     + 'cadastros de Teste ficam fora</span></div></div>';
-  // 8 · backlog atrasado por SUPERVISOR → região → cluster → usina (só OS vivas).
+  // 9 · backlog atrasado por SUPERVISOR → região → cluster → usina (só OS vivas).
   // Supervisor = supervisor da USINA (rexSupUsina, 07/12/2026): cada usina fica
   // sob um supervisor só. Dentro de cada supervisor, a usina
   // com mais atrasadas puxa o cluster dela e depois a região (regra do one-page).
@@ -1378,6 +1378,84 @@ async function rexGerarSemana() {
   const trunc = (s, n) => { s = String(s || '').trim(); if (s.length <= n) return s;
     return s.slice(0, n).replace(/\s+\S*$/, '').replace(/[ ,;·-]+$/, '') + '…'; };
   const semSup = s => !s || /^(tbd|-+|—|sem supervisor)$/i.test(s);
+  // 8 · PROGRAMAÇÃO da semana por supervisor → região → cluster → usina (08/12/2026,
+  // Fabrício): só o que foi programado na planilha (encaixes "fora do plano" ficam
+  // fora). Uma linha por OS; situação pelo status da programação.
+  const DORD = { Seg: 1, Ter: 2, Qua: 3, Qui: 4, Sex: 5, 'Sáb': 6, Dom: 7 };
+  const dAb = r => REX_DIA[String(r.dia || '')] || '—';
+  const dSort = (a, b) => (DORD[a] || 9) - (DORD[b] || 9);
+  const progRows = Z.rows.filter(r => !r.foraDoPlano);
+  const nEnc = Z.rows.length - progRows.length;
+  const hh1 = x => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
+  const PSUP = new Map();
+  progRows.forEach(r => {
+    const s = String(rexSupUsina(r) || '').trim().replace(/\s+/g, ' ');
+    const k = semSup(s) ? 'Sem supervisor' : s;
+    (PSUP.get(k) || PSUP.set(k, []).get(k)).push(r);
+  });
+  const somaHH = rs => rs.reduce((a, r) => a + (+r.duracao || 0), 0);
+  const nFeit = rs => rs.filter(r => rexFinBd(r.status)).length;
+  const nOS = rs => new Set(rs.map(r => String(r.os_id))).size;
+  const blocoProg = rs => {
+    const US = new Map();
+    rs.forEach(r => { (US.get(r.usina) || US.set(r.usina, []).get(r.usina)).push(r); });
+    const CL = new Map(), RG = new Map();
+    US.forEach((ur, u) => {
+      const c = rexClu(ur[0].cluster);
+      (CL.get(c) || CL.set(c, []).get(c)).push(u);
+      const g = reg(c);
+      (RG.get(g) || RG.set(g, new Set()).get(g)).add(c);
+    });
+    const tCl = c => CL.get(c).reduce((a, u) => a + US.get(u).length, 0);
+    const tRg = g => [...RG.get(g)].reduce((x, c) => x + tCl(c), 0);
+    const regs = [...RG.keys()].sort((a, b) => tRg(b) - tRg(a) || a.localeCompare(b));
+    let out = '';
+    regs.forEach(g => {
+      const cls = [...RG.get(g)].sort((a, b) => tCl(b) - tCl(a) || a.localeCompare(b));
+      out += '<div class="rsw-reg">' + E(g) + ' · ' + N(tRg(g)) + ' tarefas programadas · ' + cls.length + ' cluster(s)</div>';
+      cls.forEach(c => {
+        const cr = CL.get(c).flatMap(u => US.get(u));
+        out += '<div class="rsw-cl"><div class="rsw-clh"><span>' + E(cluNome.get(c) || c) + '</span><span>' + N(cr.length) + ' tarefas · '
+          + N(nOS(cr)) + ' OS · ' + hh1(somaHH(cr)) + ' HH · ' + N(nFeit(cr)) + ' feitas</span></div>';
+        CL.get(c).sort((a, b) => US.get(b).length - US.get(a).length || a.localeCompare(b)).forEach(u => {
+          const ur = US.get(u);
+          const dias = [...new Set(ur.map(dAb))].sort(dSort);
+          const OSm = new Map();
+          ur.forEach(r => { const k = String(r.os_id); (OSm.get(k) || OSm.set(k, []).get(k)).push(r); });
+          const L = Array.from(OSm.entries()).map(([os, ts]) => ({ os, ts, d: [...new Set(ts.map(dAb))].sort(dSort) }))
+            .sort((a, b) => dSort(a.d[0], b.d[0]) || a.os.localeCompare(b.os));
+          out += '<div class="rsw-us"><span class="nm">' + E(rexUsiCurta(u)) + ' <span class="cli">(' + E(String(u).split(' - ')[0].trim()) + ')</span></span>'
+            + '<span>' + N(ur.length) + ' tarefas · ' + N(L.length) + ' OS · ' + hh1(somaHH(ur)) + ' HH · ' + dias.join(', ') + '</span></div>'
+            + '<table class="rsw-bk">' + L.map(o => {
+              const f = nFeit(o.ts), vz = Math.max(0, ...o.ts.map(r => +r.vezes || 0));
+              const sit = f === o.ts.length ? ' <span class="rsw-etq">FEITA</span>'
+                : f ? ' <span class="xmul">· ' + f + ' de ' + o.ts.length + ' feitas</span>' : '';
+              return '<tr><td class="dia">' + E(o.d.join('/')) + '</td>'
+                + '<td class="osn">OS ' + E(o.os) + '</td><td class="tp">' + E(trunc(o.ts[0].tipo, 20)) + '</td>'
+                + '<td>' + E(trunc(rexSwItens(o.ts, 70), 74)) + (o.ts.length > 1 ? ' <span class="xmul">· ' + o.ts.length + ' tarefas</span>' : '')
+                + (vz >= 2 ? ' <span class="rol">' + vz + 'ª sem.</span>' : '') + sit + '</td>'
+                + '<td class="hh">' + hh1(somaHH(o.ts)) + ' h</td>'
+                + '<td class="resp">' + E(trunc(o.ts[0].resp_os || Z.respOS.get(o.os) || '—', 22)) + '</td></tr>';
+            }).join('') + '</table>';
+        });
+        out += '</div>';
+      });
+    });
+    return { out, nReg: regs.length, nUs: US.size };
+  };
+  const psups = Array.from(PSUP.entries()).map(([k, rs]) => ({ k, rs, ...blocoProg(rs) }))
+    .sort((a, b) => (a.k === 'Sem supervisor') - (b.k === 'Sem supervisor') || b.rs.length - a.rs.length || a.k.localeCompare(b.k));
+  const b8p = psups.map(x => '<div class="rsw-sup">' + E(x.k) + ' · ' + N(x.rs.length) + ' tarefas programadas · ' + N(nOS(x.rs)) + ' OS · '
+    + hh1(somaHH(x.rs)) + ' HH · ' + x.nReg + ' região(ões) · ' + x.nUs + ' usina' + (x.nUs === 1 ? '' : 's')
+    + ' · ' + N(nFeit(x.rs)) + ' feitas até agora</div>' + x.out).join('');
+  h += '<div class="rsw-p2"><div class="rsw-mini"><div><div class="rsw-kicker">GRID CO. · OPERAÇÃO DE ATIVOS · PCM · SEMANA ' + Z.num + ' · CONTINUAÇÃO</div>'
+    + '<div class="t">8 · Programação da semana por supervisor, região, cluster e usina</div></div><div class="rsw-meta">Só o que foi programado para a S' + Z.num
+    + ' (' + N(progRows.length) + ' tarefas em ' + N(nOS(progRows)) + ' OS' + (nEnc ? '; ' + N(nEnc) + ' encaixes fora do plano não entram' : '') + ') · '
+    + 'supervisor = supervisor da usina (Responsável O&M da AUXILIAR) · OS com várias tarefas viram uma linha · 1ª coluna: dia(s) programado(s) · '
+    + '"Nª sem." = semanas em que a OS já entrou na programação · FEITA = concluída na programação · última coluna: responsável da OS · foto de ' + foto + '</div></div>'
+    + (b8p || '<p class="rsw-nota">Nenhuma tarefa programada no recorte.</p>')
+    + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · Programação por supervisor</span>'
+    + '<span>Fonte: programação semanal (banco_dados.json)</span></div></div>';
   const SUP = new Map();
   Z.T.filter(rexAbertaViva).forEach(t => {
     const s = String(rexSupUsina(t) || '').trim().replace(/\s+/g, ' ');
@@ -1449,7 +1527,7 @@ async function rexGerarSemana() {
   const b8 = sups.map(x => '<div class="rsw-sup">' + E(x.k) + ' · ' + N(x.atr) + ' tarefas atrasadas · ' + x.nReg + ' região(ões) · '
     + x.nUs + ' usina' + (x.nUs === 1 ? '' : 's') + ' · ' + N(x.osS) + ' na S' + Z.num + '</div>' + x.out).join('');
   h += '<div class="rsw-p2"><div class="rsw-mini"><div><div class="rsw-kicker">GRID CO. · OPERAÇÃO DE ATIVOS · PCM · SEMANA ' + Z.num + ' · CONTINUAÇÃO</div>'
-    + '<div class="t">8 · Backlog atrasado por supervisor, região, cluster e usina</div></div><div class="rsw-meta">Só tarefas atrasadas, de OS vivas · supervisor = supervisor da usina (Responsável O&M da AUXILIAR) · '
+    + '<div class="t">9 · Backlog atrasado por supervisor, região, cluster e usina</div></div><div class="rsw-meta">Só tarefas atrasadas, de OS vivas · supervisor = supervisor da usina (Responsável O&M da AUXILIAR) · '
     + 'dentro de cada supervisor, a usina mais pendente puxa o cluster e a região · OS com várias tarefas viram uma linha · última coluna: responsável da OS · foto de ' + foto + '</div></div>'
     + (b8 || '<p class="rsw-nota">Nenhuma tarefa atrasada no recorte.</p>')
     + '<div class="rsw-foot"><span>Grid Co. · PCM · Semana ' + Z.num + ' · Backlog atrasado por supervisor</span>'
