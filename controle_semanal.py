@@ -278,7 +278,7 @@ regras = [
     'usinas de teste fora.',
     'Responsável = designado da OS no Fracttal · Gestor de Contrato = gestor do contrato da usina · '
     'Supervisor = Responsável O&M da usina (cadastro da BD_Operacoes / AUXILIAR).',
-    'MPM mensal: mês fechado mostra o que foi CONCLUÍDO nele; tarefa não concluída é reprogramada e aparece no mês corrente (por isso meses fechados tendem a 100%).',
+    'MPM mensal: conta cada TAREFA. Se a OS foi fechada com tarefa não executada, a tarefa continua pendente no mês dela (histórico); OS com * = tem tarefa não executada.',
     'Preencham só a coluna amarela "%s"; o resto é regravado a cada atualização (diária, 6h, e sexta 12h).' % OBS_COL,
 ]
 for i, r in enumerate(regras, 11):
@@ -487,7 +487,19 @@ def mes_de(t):
 
 
 def concluida(t):
-    return (not t.get('aberta')) or str(t.get('osStatus', '')).strip().lower() in FECH
+    # 08/12/2026 (Fabrício): conta a TAREFA. OS fechada (Finalizados/Verificação) com
+    # tarefa não executada continua pendente no mês dela, para guardar o histórico.
+    return not t.get('aberta')
+
+
+def resps(oss, prim=()):
+    """Responsáveis distintos das OS (as de prim primeiro)."""
+    out = []
+    for o in sorted((o for o in oss if o), key=lambda o: (o not in prim, o)):
+        r_ = resp_de(o)
+        if r_ and r_ not in out:
+            out.append(r_)
+    return ', '.join(out)
 
 
 MPM = defaultdict(lambda: defaultdict(lambda: dict(n=0, ok=0, cli='', clu='', sup='', os=set(), os_ab=set())))
@@ -529,14 +541,15 @@ for m in sorted(MPM):
         _os = sorted(o for o in e['os'] if o)
         _os_txt = ', '.join(sorted(_os, key=lambda o: (o not in e['os_ab'], o)))
         _os_txt = ', '.join(o + ('*' if o in e['os_ab'] else '') for o in _os_txt.split(', ')) if _os_txt else ''
-        usi_rows.append([MESES_N[m - 1], m, curta(u), _os_txt, e['cli'], e['clu'], e['sup'], sup_de(u),
+        usi_rows.append([MESES_N[m - 1], m, curta(u), _os_txt, e['cli'], e['clu'],
+                         resps(e['os'], e['os_ab']), e['sup'], sup_de(u),
                          e['n'], e['ok'], e['n'] - e['ok'],
                          round(100.0 * e['ok'] / e['n']) if e['n'] else 0])
         usi_keys.append('%02d|%s' % (m, curta(u)))
 aba('MPM mensal (usina)',
-    ['Mês', 'Nº mês', 'Usina', 'OS (* = com pendência)', 'Cliente', 'Cluster', 'Gestor de Contrato',
-     'Supervisor', 'Tarefas', 'Concluídas', 'Pendentes', '%'],
-    usi_rows, [7, 7, 26, 18, 13, 13, 18, 18, 9, 11, 10, 7], chaves=usi_keys)
+    ['Mês', 'Nº mês', 'Usina', 'OS (* = com pendência)', 'Cliente', 'Cluster', 'Responsável',
+     'Gestor de Contrato', 'Supervisor', 'Tarefas', 'Concluídas', 'Pendentes', '%'],
+    usi_rows, [7, 7, 26, 18, 13, 13, 24, 18, 18, 9, 11, 10, 7], chaves=usi_keys)
 
 # ── MPM matriz usina x mes: % (feitas/total) ─────────────────────────
 meses_ativos = sorted(MPM)
@@ -548,7 +561,8 @@ mat_rows, mat_keys = [], []
 for u in sorted(POR_US, key=lambda u: (next(iter(POR_US[u].values()))['clu'], u)):
     ms = POR_US[u]
     qq = next(iter(ms.values()))
-    linha = [curta(u), qq['cli'], qq['clu'], qq['sup'], sup_de(u)]
+    ult = ms[max(ms)]  # Responsável = das OS do mês mais recente
+    linha = [curta(u), qq['cli'], qq['clu'], resps(ult['os'], ult['os_ab']), qq['sup'], sup_de(u)]
     for m in meses_ativos:
         e = ms.get(m)
         linha.append('%d%% (%d/%d)' % (round(100.0 * e['ok'] / e['n']), e['ok'], e['n'])
@@ -556,9 +570,9 @@ for u in sorted(POR_US, key=lambda u: (next(iter(POR_US[u].values()))['clu'], u)
     mat_rows.append(linha)
     mat_keys.append(curta(u))
 aba('MPM % usina x mês',
-    ['Usina', 'Cliente', 'Cluster', 'Gestor de Contrato', 'Supervisor']
+    ['Usina', 'Cliente', 'Cluster', 'Responsável (mês mais recente)', 'Gestor de Contrato', 'Supervisor']
     + [MESES_N[m - 1] for m in meses_ativos],
-    mat_rows, [26, 13, 13, 18, 18] + [12] * len(meses_ativos), chaves=mat_keys)
+    mat_rows, [26, 13, 13, 24, 18, 18] + [12] * len(meses_ativos), chaves=mat_keys)
 
 # ── Plano de Acao Drone (termografia pos-MPA; le planilhas locais) ───
 try:
