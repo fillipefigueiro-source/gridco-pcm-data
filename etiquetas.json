@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-10T09:40:43Z",
+  "geradoEm": "2026-12-10T10:37:01Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7083,
-        "emAberto": 31,
-        "atrasadas": 29,
-        "concluidas30d": 936,
-        "concluidas7d": 259,
-        "naSemanaCorrente": 102
+        "total": 7086,
+        "emAberto": 30,
+        "atrasadas": 28,
+        "concluidas30d": 940,
+        "concluidas7d": 263,
+        "naSemanaCorrente": 105
       },
       "mttr": {
-        "horas": 6.52,
+        "horas": 6.51,
         "label": "6h 31min",
-        "amostra": 936
+        "amostra": 940
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 103,
-          "finalizadas": 99
+          "criadas": 106,
+          "finalizadas": 103
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7083,
-            "emAberto": 31
+            "total": 7086,
+            "emAberto": 30
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 31,
-      "atrasadas": 29,
+      "total": 30,
+      "atrasadas": 28,
       "porStatus": {
-        "naoIniciada": 22,
-        "emProgresso": 0,
+        "naoIniciada": 20,
+        "emProgresso": 1,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 31
+        "(sem equipe)": 30
       },
       "oss": [
         {
@@ -532,24 +532,6 @@
           "atrasada": true
         },
         {
-          "osId": "21859",
-          "ativo": "Inversor 1.8 Huawei SUN2000-330KTL-H1    { APR300-INVR1.8 }",
-          "equipe": "",
-          "responsavel": "Henri Almeida ",
-          "criadoPor": "ItaloLustosa",
-          "supervisor": "Henri Almeida ",
-          "status": "Não Iniciada",
-          "tarefa": "[APR300-INVR1.8] - Religamento do APR300-INVR1.8",
-          "criticidade": "",
-          "dataProgramada": "2026-12-09",
-          "dataCriacao": "2026-12-09",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
           "osId": "21815",
           "ativo": "Inversor 5.10 SOLAREDGE SE100K    { CTS100-INVR5.10 }",
           "equipe": "",
@@ -646,19 +628,40 @@
           "responsavel": "Carlos Bruno  Pessanha Pereira",
           "criadoPor": "LucasNascimento",
           "supervisor": "Carlos Bruno  Pessanha Pereira",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
           "dataCriacao": "2026-12-10",
-          "dataInicial": "",
+          "dataInicial": "2026-12-10",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21859",
+          "ativo": "Inversor 1.8 Huawei SUN2000-330KTL-H1    { APR300-INVR1.8 }",
+          "equipe": "",
+          "responsavel": "Henri Almeida ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Henri Almeida ",
+          "status": "Finalizados",
+          "tarefa": "[APR300-INVR1.8] - Religamento do APR300-INVR1.8",
+          "criticidade": "",
+          "dataProgramada": "2026-12-09",
+          "dataCriacao": "2026-12-09",
+          "dataInicial": "2026-12-10",
+          "dataFinal": "2026-12-10",
+          "linkFracttal": "",
+          "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "21861",
           "ativo": "RenoGrid - Crateús 1 - CE  Crateús  Ceará Brasil { RNGD-CTS100 }",
@@ -3638,34 +3641,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "13786",
-          "ativo": "RenoGrid - Colíder 1 - MT Sítio Nossa Senhora Salete, Estrada Vicinal Rural, S/N. Colíder  Mato Grosso Brasil { RNGD-CLD100 }",
-          "equipe": "",
-          "responsavel": "Vitor Valadares ",
-          "criadoPor": "CíceroWillian",
-          "supervisor": "Vitor Valadares ",
-          "status": "Finalizados",
-          "tarefa": "[RNGD-CLD100] - Religamento do RNGD-CLD100",
-          "criticidade": "",
-          "dataProgramada": "2026-09-17",
-          "dataCriacao": "2026-09-17",
-          "dataInicial": "2026-09-17",
-          "dataFinal": "2026-09-17",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2769,
+      "historicoTotal": 2773,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6323,
+        "local": 6326,
         "remotoEmAberto": 2,
-        "localEmAberto": 29,
+        "localEmAberto": 28,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -10577,16 +10560,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1265,
-        "emAberto": 60,
-        "atrasadas": 52,
-        "concluidas30d": 240,
-        "concluidas7d": 49,
+        "emAberto": 59,
+        "atrasadas": 51,
+        "concluidas30d": 241,
+        "concluidas7d": 50,
         "naSemanaCorrente": 31
       },
       "mttr": {
-        "horas": 179.8,
+        "horas": 179.85,
         "label": "7d 11h",
-        "amostra": 240
+        "amostra": 241
       },
       "tendencia4Semanas": [
         {
@@ -10607,7 +10590,7 @@
         {
           "semana": "W50",
           "criadas": 21,
-          "finalizadas": 31
+          "finalizadas": 32
         }
       ],
       "topOfensores": {
@@ -10615,7 +10598,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1265,
-            "emAberto": 60
+            "emAberto": 59
           }
         ],
         "responsaveis": [
@@ -10627,7 +10610,7 @@
           {
             "nome": "Luiz  Silva",
             "total": 86,
-            "emAberto": 3
+            "emAberto": 2
           },
           {
             "nome": "Felipe Xavier",
@@ -10646,16 +10629,16 @@
           }
         ]
       },
-      "total": 60,
-      "atrasadas": 52,
+      "total": 59,
+      "atrasadas": 51,
       "porStatus": {
         "naoIniciada": 47,
         "emProgresso": 0,
-        "pausada": 13,
+        "pausada": 12,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 60
+        "(sem equipe)": 59
       },
       "oss": [
         {
@@ -11366,24 +11349,6 @@
           "atrasada": true
         },
         {
-          "osId": "21204",
-          "ativo": "Inversor 4.6 Huawei     { TIM100-INVR4.6 }",
-          "equipe": "",
-          "responsavel": "Luiz  Silva",
-          "criadoPor": "Gabriela Dias ",
-          "supervisor": "Luiz  Silva",
-          "status": "pausado",
-          "tarefa": "[Inversor 4.6] - Inspeção Geral do Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-12-04",
-          "dataCriacao": "2026-12-02",
-          "dataInicial": "2026-12-09",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 168.0,
-          "atrasada": true
-        },
-        {
           "osId": "21142",
           "ativo": "Estação Meteorológica Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ESTM1 }",
           "equipe": "",
@@ -11693,6 +11658,25 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21204",
+          "ativo": "Inversor 4.6 Huawei     { TIM100-INVR4.6 }",
+          "equipe": "",
+          "responsavel": "Luiz  Silva",
+          "criadoPor": "Gabriela Dias ",
+          "supervisor": "Luiz  Silva",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 4.6] - Inspeção Geral do Inversor",
+          "criticidade": "",
+          "dataProgramada": "2026-12-04",
+          "dataCriacao": "2026-12-02",
+          "dataInicial": "2026-12-09",
+          "dataFinal": "2026-12-10",
+          "linkFracttal": "",
+          "horasAteAbrir": 168.0,
+          "horasAteFechar": 24.0,
+          "atrasada": false
+        },
         {
           "osId": "21817",
           "ativo": "Estrutura Trackers BR 226/304, S/N, Zona Rural Macaíba  Rio Grande do Norte Brasil { MCB100-ETKR1 }",
@@ -14259,25 +14243,6 @@
           "atrasada": false
         },
         {
-          "osId": "18729",
-          "ativo": "Estação Meteorológica Sitio Santa Tereza, Marzagao KM 02 Diamantino  Mato Grosso Brasil { THPN-DMT100-ESTM1 }",
-          "equipe": "",
-          "responsavel": "Valmir  Júnior",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Valmir  Júnior",
-          "status": "Finalizados",
-          "tarefa": "[Estação Meteorológica] - [Diamantino] - Limpeza e inspeção dos sensores da ETM",
-          "criticidade": "",
-          "dataProgramada": "2026-11-11",
-          "dataCriacao": "2026-11-06",
-          "dataInicial": "2026-11-11",
-          "dataFinal": "2026-11-11",
-          "linkFracttal": "",
-          "horasAteAbrir": 120.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "19112",
           "ativo": "Inversor 7.2 Huawei SUN2000-250KTL-H1    { CPP100-INVR7.2 }",
           "equipe": "",
@@ -14544,7 +14509,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 568
+      "historicoTotal": 569
     },
     "engenharia": {
       "label": "Engenharia",
@@ -16485,14 +16450,15 @@
       "responsavel": "Carlos Bruno  Pessanha Pereira",
       "criadoPor": "LucasNascimento",
       "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
       "dataCriacao": "2026-12-10",
-      "dataInicial": "",
+      "dataInicial": "2026-12-10",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -16543,23 +16509,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "21859",
-      "ativo": "Inversor 1.8 Huawei SUN2000-330KTL-H1    { APR300-INVR1.8 }",
-      "equipe": "",
-      "responsavel": "Henri Almeida ",
-      "criadoPor": "ItaloLustosa",
-      "supervisor": "Henri Almeida ",
-      "status": "Não Iniciada",
-      "tarefa": "[APR300-INVR1.8] - Religamento do APR300-INVR1.8",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-09",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
     },
     {
       "osId": "21858",
@@ -17843,23 +17792,6 @@
       "dataFinal": "",
       "linkFracttal": "",
       "modalidade": "local"
-    },
-    {
-      "osId": "21204",
-      "ativo": "Inversor 4.6 Huawei     { TIM100-INVR4.6 }",
-      "equipe": "",
-      "responsavel": "Luiz  Silva",
-      "criadoPor": "Gabriela Dias ",
-      "supervisor": "Luiz  Silva",
-      "status": "pausado",
-      "tarefa": "[Inversor 4.6] - Inspeção Geral do Inversor",
-      "criticidade": "",
-      "dataProgramada": "2026-12-04",
-      "dataCriacao": "2026-12-02",
-      "dataInicial": "2026-12-09",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 168.0
     },
     {
       "osId": "21179",
@@ -21323,6 +21255,26 @@
       "atrasada": false
     },
     {
+      "osId": "21859",
+      "ativo": "Inversor 1.8 Huawei SUN2000-330KTL-H1    { APR300-INVR1.8 }",
+      "equipe": "",
+      "responsavel": "Henri Almeida ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Henri Almeida ",
+      "status": "Finalizados",
+      "tarefa": "[APR300-INVR1.8] - Religamento do APR300-INVR1.8",
+      "criticidade": "",
+      "dataProgramada": "2026-12-09",
+      "dataCriacao": "2026-12-09",
+      "dataInicial": "2026-12-10",
+      "dataFinal": "2026-12-10",
+      "linkFracttal": "",
+      "horasAteAbrir": 24.0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "21855",
       "ativo": "Inversor 5.7 Huawei SUN2000-100KTL-H1    { MAB200-INVR5.7 }",
       "equipe": "",
@@ -21997,6 +21949,25 @@
       "linkFracttal": "",
       "horasAteAbrir": 48.0,
       "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "21204",
+      "ativo": "Inversor 4.6 Huawei     { TIM100-INVR4.6 }",
+      "equipe": "",
+      "responsavel": "Luiz  Silva",
+      "criadoPor": "Gabriela Dias ",
+      "supervisor": "Luiz  Silva",
+      "status": "Finalizados",
+      "tarefa": "[Inversor 4.6] - Inspeção Geral do Inversor",
+      "criticidade": "",
+      "dataProgramada": "2026-12-04",
+      "dataCriacao": "2026-12-02",
+      "dataInicial": "2026-12-09",
+      "dataFinal": "2026-12-10",
+      "linkFracttal": "",
+      "horasAteAbrir": 168.0,
+      "horasAteFechar": 24.0,
       "atrasada": false
     },
     {
@@ -23549,48 +23520,10 @@
       "horasAteAbrir": 192.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20443",
-      "ativo": "QGBT 1 Avenida Alair Ferreira, S\\\\N Saturnino Braga  Rio de Janeiro Brasil { STN100-QGBT1 }",
-      "equipe": "",
-      "responsavel": "Carlos Bruno  Pessanha Pereira",
-      "criadoPor": "Milena Araújo",
-      "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - QGBT",
-      "criticidade": "",
-      "dataProgramada": "2026-12-08",
-      "dataCriacao": "2026-11-25",
-      "dataInicial": "2026-12-08",
-      "dataFinal": "2026-12-08",
-      "linkFracttal": "",
-      "horasAteAbrir": 312.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "20438",
-      "ativo": "QGBT 1 Estrada Sitio Beliza, km 6, Distrito de Assunção Cedro  Ceará Brasil { CDR200-QGBT1 }",
-      "equipe": "",
-      "responsavel": "Leonardo  Dias",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Leonardo  Dias",
-      "status": "Finalizados",
-      "tarefa": "[GreenYellow] - MPT - QGBT",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-11-25",
-      "dataInicial": "2026-12-09",
-      "dataFinal": "2026-12-09",
-      "linkFracttal": "",
-      "horasAteAbrir": 336.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3829,
-  "totalGeral": 9979,
+  "historicoTotal": 3834,
+  "totalGeral": 9982,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
