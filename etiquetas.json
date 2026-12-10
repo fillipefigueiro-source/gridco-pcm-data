@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-10T10:37:01Z",
+  "geradoEm": "2026-12-10T11:31:06Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7086,
+        "total": 7089,
         "emAberto": 30,
         "atrasadas": 28,
-        "concluidas30d": 940,
-        "concluidas7d": 263,
-        "naSemanaCorrente": 105
+        "concluidas30d": 943,
+        "concluidas7d": 266,
+        "naSemanaCorrente": 108
       },
       "mttr": {
-        "horas": 6.51,
-        "label": "6h 31min",
-        "amostra": 940
+        "horas": 6.49,
+        "label": "6h 30min",
+        "amostra": 943
       },
       "tendencia4Semanas": [
         {
@@ -38,15 +38,15 @@
         },
         {
           "semana": "W50",
-          "criadas": 106,
-          "finalizadas": 103
+          "criadas": 109,
+          "finalizadas": 106
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7086,
+            "total": 7089,
             "emAberto": 30
           }
         ],
@@ -81,8 +81,8 @@
       "total": 30,
       "atrasadas": 28,
       "porStatus": {
-        "naoIniciada": 20,
-        "emProgresso": 1,
+        "naoIniciada": 19,
+        "emProgresso": 2,
         "pausada": 9,
         "verificacao": 0
       },
@@ -520,14 +520,15 @@
           "responsavel": "Rogério Aparecido Paravani ",
           "criadoPor": "ItaloLustosa",
           "supervisor": "Rogério Aparecido Paravani ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
           "criticidade": "",
           "dataProgramada": "2026-12-09",
           "dataCriacao": "2026-12-09",
-          "dataInicial": "",
+          "dataInicial": "2026-12-10",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -604,14 +605,14 @@
           "atrasada": true
         },
         {
-          "osId": "21892",
-          "ativo": "Inversor 2.1 Sungrow SG250HX    { THPN-CDS100-INVR2.1 }",
+          "osId": "21905",
+          "ativo": "Inversor 1.33 Sungrow SG125HV    { BRS100-INVR1.33 }",
           "equipe": "",
-          "responsavel": "Marcos Duarte ",
+          "responsavel": "Anderson  Parente",
           "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Marcos Duarte ",
+          "supervisor": "Anderson  Parente",
           "status": "Não Iniciada",
-          "tarefa": "[THPN-CDS100-INVR2.1] - Religamento do THPN-CDS100-INVR2.1",
+          "tarefa": "[BRS100-INVR1.33] - Religamento do BRS100-INVR1.33",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
           "dataCriacao": "2026-12-10",
@@ -622,14 +623,14 @@
           "atrasada": false
         },
         {
-          "osId": "21883",
-          "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
+          "osId": "21892",
+          "ativo": "Inversor 2.1 Sungrow SG250HX    { THPN-CDS100-INVR2.1 }",
           "equipe": "",
-          "responsavel": "Carlos Bruno  Pessanha Pereira",
-          "criadoPor": "LucasNascimento",
-          "supervisor": "Carlos Bruno  Pessanha Pereira",
+          "responsavel": "Marcos Duarte ",
+          "criadoPor": "Maria Emanuella de Souza Mota ",
+          "supervisor": "Marcos Duarte ",
           "status": "Em progresso",
-          "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
+          "tarefa": "[THPN-CDS100-INVR2.1] - Religamento do THPN-CDS100-INVR2.1",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
           "dataCriacao": "2026-12-10",
@@ -642,6 +643,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21883",
+          "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
+          "equipe": "",
+          "responsavel": "Carlos Bruno  Pessanha Pereira",
+          "criadoPor": "LucasNascimento",
+          "supervisor": "Carlos Bruno  Pessanha Pereira",
+          "status": "Finalizados",
+          "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-10",
+          "dataCriacao": "2026-12-10",
+          "dataInicial": "2026-12-10",
+          "dataFinal": "2026-12-10",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "21859",
           "ativo": "Inversor 1.8 Huawei SUN2000-330KTL-H1    { APR300-INVR1.8 }",
@@ -3603,26 +3624,6 @@
           "atrasada": false
         },
         {
-          "osId": "13787",
-          "ativo": "RenoGrid - Colíder 2 - MT Sítio Nossa Senhora Salete, Estrada Vicinal Rural, S/N. Colíder  Mato Grosso Brasil { RNGD-CLD200 }",
-          "equipe": "",
-          "responsavel": "Vitor Valadares ",
-          "criadoPor": "CíceroWillian",
-          "supervisor": "Vitor Valadares ",
-          "status": "Finalizados",
-          "tarefa": "[RNGD-CLD200] - Religamento do RNGD-CLD200",
-          "criticidade": "",
-          "dataProgramada": "2026-09-17",
-          "dataCriacao": "2026-09-17",
-          "dataInicial": "2026-09-18",
-          "dataFinal": "2026-09-18",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "13793",
           "ativo": "Cabine 4  Capitão Poço  Pará Brasil { CPP100-CABN4 }",
           "equipe": "",
@@ -3643,10 +3644,10 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2773,
+      "historicoTotal": 2776,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6326,
+        "local": 6329,
         "remotoEmAberto": 2,
         "localEmAberto": 28,
         "pctRemoto": 11,
@@ -3943,8 +3944,8 @@
       "total": 131,
       "atrasadas": 76,
       "porStatus": {
-        "naoIniciada": 117,
-        "emProgresso": 1,
+        "naoIniciada": 116,
+        "emProgresso": 2,
         "pausada": 13,
         "verificacao": 0
       },
@@ -5094,14 +5095,15 @@
           "responsavel": "Henri Almeida ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Henri Almeida ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-08",
           "dataCriacao": "2026-11-25",
-          "dataInicial": "",
+          "dataInicial": "2026-12-10",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 360.0,
           "atrasada": true
         },
         {
@@ -16427,14 +16429,14 @@
   },
   "ossPublicas": [
     {
-      "osId": "21892",
-      "ativo": "Inversor 2.1 Sungrow SG250HX    { THPN-CDS100-INVR2.1 }",
+      "osId": "21905",
+      "ativo": "Inversor 1.33 Sungrow SG125HV    { BRS100-INVR1.33 }",
       "equipe": "",
-      "responsavel": "Marcos Duarte ",
+      "responsavel": "Anderson  Parente",
       "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Marcos Duarte ",
+      "supervisor": "Anderson  Parente",
       "status": "Não Iniciada",
-      "tarefa": "[THPN-CDS100-INVR2.1] - Religamento do THPN-CDS100-INVR2.1",
+      "tarefa": "[BRS100-INVR1.33] - Religamento do BRS100-INVR1.33",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
       "dataCriacao": "2026-12-10",
@@ -16444,14 +16446,14 @@
       "modalidade": "local"
     },
     {
-      "osId": "21883",
-      "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
+      "osId": "21892",
+      "ativo": "Inversor 2.1 Sungrow SG250HX    { THPN-CDS100-INVR2.1 }",
       "equipe": "",
-      "responsavel": "Carlos Bruno  Pessanha Pereira",
-      "criadoPor": "LucasNascimento",
-      "supervisor": "Carlos Bruno  Pessanha Pereira",
+      "responsavel": "Marcos Duarte ",
+      "criadoPor": "Maria Emanuella de Souza Mota ",
+      "supervisor": "Marcos Duarte ",
       "status": "Em progresso",
-      "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
+      "tarefa": "[THPN-CDS100-INVR2.1] - Religamento do THPN-CDS100-INVR2.1",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
       "dataCriacao": "2026-12-10",
@@ -16468,14 +16470,15 @@
       "responsavel": "Rogério Aparecido Paravani ",
       "criadoPor": "ItaloLustosa",
       "supervisor": "Rogério Aparecido Paravani ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
       "criticidade": "",
       "dataProgramada": "2026-12-09",
       "dataCriacao": "2026-12-09",
-      "dataInicial": "",
+      "dataInicial": "2026-12-10",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -18432,14 +18435,15 @@
       "responsavel": "Henri Almeida ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Henri Almeida ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPM - Transformador",
       "criticidade": "",
       "dataProgramada": "2026-12-08",
       "dataCriacao": "2026-11-25",
-      "dataInicial": "",
+      "dataInicial": "2026-12-10",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 360.0
     },
     {
       "osId": "20549",
@@ -21235,6 +21239,26 @@
       "atrasada": false
     },
     {
+      "osId": "21883",
+      "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
+      "equipe": "",
+      "responsavel": "Carlos Bruno  Pessanha Pereira",
+      "criadoPor": "LucasNascimento",
+      "supervisor": "Carlos Bruno  Pessanha Pereira",
+      "status": "Finalizados",
+      "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-10",
+      "dataCriacao": "2026-12-10",
+      "dataInicial": "2026-12-10",
+      "dataFinal": "2026-12-10",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "21861",
       "ativo": "RenoGrid - Crateús 1 - CE  Crateús  Ceará Brasil { RNGD-CTS100 }",
       "equipe": "",
@@ -23501,29 +23525,10 @@
       "horasAteAbrir": 0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20445",
-      "ativo": "Transformador 1 WEG     { THPN-TPZ100-TRFR1 }",
-      "equipe": "",
-      "responsavel": "Eduardo Souza",
-      "criadoPor": "Milena Araújo",
-      "supervisor": "Eduardo Souza",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-11-25",
-      "dataInicial": "2026-12-03",
-      "dataFinal": "2026-12-03",
-      "linkFracttal": "",
-      "horasAteAbrir": 192.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3834,
-  "totalGeral": 9982,
+  "historicoTotal": 3837,
+  "totalGeral": 9985,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
