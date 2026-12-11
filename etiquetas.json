@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T14:09:31Z",
+  "geradoEm": "2026-12-11T15:07:31Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7112,
-        "emAberto": 24,
-        "atrasadas": 21,
-        "concluidas30d": 942,
-        "concluidas7d": 241,
-        "naSemanaCorrente": 131
+        "total": 7113,
+        "emAberto": 22,
+        "atrasadas": 20,
+        "concluidas30d": 945,
+        "concluidas7d": 244,
+        "naSemanaCorrente": 132
       },
       "mttr": {
-        "horas": 8.26,
-        "label": "8h 15min",
-        "amostra": 942
+        "horas": 8.28,
+        "label": "8h 17min",
+        "amostra": 945
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 132,
-          "finalizadas": 132
+          "criadas": 133,
+          "finalizadas": 135
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7112,
-            "emAberto": 24
+            "total": 7113,
+            "emAberto": 22
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 24,
-      "atrasadas": 21,
+      "total": 22,
+      "atrasadas": 20,
       "porStatus": {
-        "naoIniciada": 15,
+        "naoIniciada": 14,
         "emProgresso": 1,
-        "pausada": 8,
+        "pausada": 7,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 24
+        "(sem equipe)": 22
       },
       "oss": [
         {
@@ -385,25 +385,6 @@
           "atrasada": true
         },
         {
-          "osId": "21869",
-          "ativo": "Inversor 1.6 Huawei SUN2000-215KTL-H0    { IBT200-INVR1.6 }",
-          "equipe": "",
-          "responsavel": "Rogério Aparecido Paravani ",
-          "criadoPor": "ItaloLustosa",
-          "supervisor": "Rogério Aparecido Paravani ",
-          "status": "pausado",
-          "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
-          "criticidade": "",
-          "dataProgramada": "2026-12-09",
-          "dataCriacao": "2026-12-09",
-          "dataInicial": "2026-12-10",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
           "osId": "21815",
           "ativo": "Inversor 5.10 SOLAREDGE SE100K    { CTS100-INVR5.10 }",
           "equipe": "",
@@ -495,24 +476,6 @@
           "atrasada": false
         },
         {
-          "osId": "21997",
-          "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
-          "equipe": "",
-          "responsavel": "Ronaldo  Silva",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Ronaldo  Silva",
-          "status": "Não Iniciada",
-          "tarefa": "[Thopen - Nova Londrina 1 - PR] - Religamento do Thopen - Nova Londrina 1 - PR",
-          "criticidade": "",
-          "dataProgramada": "2026-12-11",
-          "dataCriacao": "2026-12-11",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "21991",
           "ativo": "Thopen - Córrego do Sapucaia 1 - ES Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100 }",
           "equipe": "",
@@ -533,6 +496,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "21997",
+          "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
+          "equipe": "",
+          "responsavel": "Ronaldo  Silva",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Ronaldo  Silva",
+          "status": "Finalizados",
+          "tarefa": "[Thopen - Nova Londrina 1 - PR] - Religamento do Thopen - Nova Londrina 1 - PR",
+          "criticidade": "",
+          "dataProgramada": "2026-12-11",
+          "dataCriacao": "2026-12-11",
+          "dataInicial": "2026-12-11",
+          "dataFinal": "2026-12-11",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "21988",
           "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
@@ -589,6 +572,26 @@
           "dataFinal": "2026-12-11",
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21869",
+          "ativo": "Inversor 1.6 Huawei SUN2000-215KTL-H0    { IBT200-INVR1.6 }",
+          "equipe": "",
+          "responsavel": "Rogério Aparecido Paravani ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Rogério Aparecido Paravani ",
+          "status": "Finalizados",
+          "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
+          "criticidade": "",
+          "dataProgramada": "2026-12-09",
+          "dataCriacao": "2026-12-09",
+          "dataInicial": "2026-12-11",
+          "dataFinal": "2026-12-11",
+          "linkFracttal": "",
+          "horasAteAbrir": 48.0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -3474,26 +3477,6 @@
           "atrasada": false
         },
         {
-          "osId": "14574",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Ronaldo  Silva",
-          "criadoPor": "Raphael Vitoriano",
-          "supervisor": "Ronaldo  Silva",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-24",
-          "dataCriacao": "2026-09-24",
-          "dataInicial": "2026-09-26",
-          "dataFinal": "2026-09-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 48.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "14579",
           "ativo": "2C - Araputanga 1 - MT  Araputanga  Mato Grosso Brasil { 2C-APG100 }",
           "equipe": "",
@@ -3512,34 +3495,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "14578",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Marcos  Camargo",
-          "criadoPor": "David  Nascimento",
-          "supervisor": "Marcos  Camargo",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-24",
-          "dataCriacao": "2026-09-24",
-          "dataInicial": "2026-09-25",
-          "dataFinal": "2026-09-25",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2782,
+      "historicoTotal": 2785,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6352,
+        "local": 6353,
         "remotoEmAberto": 2,
-        "localEmAberto": 22,
+        "localEmAberto": 20,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -3762,16 +3725,16 @@
       "cor": "#10b981",
       "kpis": {
         "total": 1190,
-        "emAberto": 122,
-        "atrasadas": 78,
-        "concluidas30d": 162,
-        "concluidas7d": 45,
+        "emAberto": 121,
+        "atrasadas": 77,
+        "concluidas30d": 163,
+        "concluidas7d": 46,
         "naSemanaCorrente": 59
       },
       "mttr": {
-        "horas": 284.15,
-        "label": "11d 20h",
-        "amostra": 162
+        "horas": 282.99,
+        "label": "11d 18h",
+        "amostra": 163
       },
       "tendencia4Semanas": [
         {
@@ -3792,7 +3755,7 @@
         {
           "semana": "W50",
           "criadas": 53,
-          "finalizadas": 36
+          "finalizadas": 37
         }
       ],
       "topOfensores": {
@@ -3800,7 +3763,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1190,
-            "emAberto": 122
+            "emAberto": 121
           }
         ],
         "responsaveis": [
@@ -3831,16 +3794,16 @@
           }
         ]
       },
-      "total": 122,
-      "atrasadas": 78,
+      "total": 121,
+      "atrasadas": 77,
       "porStatus": {
         "naoIniciada": 106,
         "emProgresso": 2,
-        "pausada": 14,
+        "pausada": 13,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 122
+        "(sem equipe)": 121
       },
       "oss": [
         {
@@ -4865,15 +4828,14 @@
           "responsavel": "Ricardo Silva ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Ricardo Silva ",
-          "status": "pausado",
+          "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPM - Infraestrutura",
           "criticidade": "",
           "dataProgramada": "2026-12-08",
           "dataCriacao": "2026-12-01",
-          "dataInicial": "2026-12-09",
+          "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "horasAteAbrir": 192.0,
           "atrasada": true
         },
         {
@@ -4943,23 +4905,6 @@
           "dataFinal": "",
           "linkFracttal": "",
           "horasAteAbrir": 360.0,
-          "atrasada": true
-        },
-        {
-          "osId": "21647",
-          "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
-          "equipe": "",
-          "responsavel": "Igor Menezes ",
-          "criadoPor": "Milena Araújo",
-          "supervisor": "Igor Menezes ",
-          "status": "Não Iniciada",
-          "tarefa": "[Grid Co.] - MPM - Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-12-09",
-          "dataCriacao": "2026-12-07",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
           "atrasada": true
         },
         {
@@ -5936,6 +5881,25 @@
       ],
       "ossHistorico": [
         {
+          "osId": "21647",
+          "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
+          "equipe": "",
+          "responsavel": "Igor Menezes ",
+          "criadoPor": "Milena Araújo",
+          "supervisor": "Igor Menezes ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Inversor",
+          "criticidade": "",
+          "dataProgramada": "2026-12-09",
+          "dataCriacao": "2026-12-07",
+          "dataInicial": "2026-12-11",
+          "dataFinal": "2026-12-11",
+          "linkFracttal": "",
+          "horasAteAbrir": 96.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
           "osId": "21626",
           "ativo": "Transformador 2      { THPN-CAI100-TRFR2 }",
           "equipe": "",
@@ -5974,25 +5938,6 @@
           "atrasada": false
         },
         {
-          "osId": "21716",
-          "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
-          "equipe": "",
-          "responsavel": "Heitor Vidal ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Heitor Vidal ",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Transformador",
-          "criticidade": "",
-          "dataProgramada": "2026-12-09",
-          "dataCriacao": "2026-12-08",
-          "dataInicial": "2026-12-10",
-          "dataFinal": "2026-12-10",
-          "linkFracttal": "",
-          "horasAteAbrir": 48.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "21637",
           "ativo": "Transformador 1      { THPN-CNN100-TRFR1 }",
           "equipe": "",
@@ -6027,6 +5972,25 @@
           "dataFinal": "2026-12-10",
           "linkFracttal": "",
           "horasAteAbrir": 384.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "21716",
+          "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Heitor Vidal ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Heitor Vidal ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2026-12-09",
+          "dataCriacao": "2026-12-08",
+          "dataInicial": "2026-12-10",
+          "dataFinal": "2026-12-10",
+          "linkFracttal": "",
+          "horasAteAbrir": 48.0,
           "horasAteFechar": 0,
           "atrasada": false
         },
@@ -8558,25 +8522,6 @@
           "atrasada": false
         },
         {
-          "osId": "17975",
-          "ativo": "Transformador 1      { ALLM-MRN100-TRFR1 }",
-          "equipe": "",
-          "responsavel": "Cláudio  Ferreira",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Cláudio  Ferreira",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Transformador",
-          "criticidade": "",
-          "dataProgramada": "2026-11-05",
-          "dataCriacao": "2026-10-29",
-          "dataInicial": "2026-11-09",
-          "dataFinal": "2026-11-09",
-          "linkFracttal": "",
-          "horasAteAbrir": 264.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "18065",
           "ativo": "Caixa d'água      { SNE100-CXDA1 }",
           "equipe": "",
@@ -8786,7 +8731,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 364
+      "historicoTotal": 365
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -8867,8 +8812,8 @@
       "atrasadas": 13,
       "porStatus": {
         "naoIniciada": 10,
-        "emProgresso": 1,
-        "pausada": 2,
+        "emProgresso": 2,
+        "pausada": 1,
         "verificacao": 0
       },
       "porEquipe": {
@@ -9054,7 +8999,7 @@
           "responsavel": "Luiz  Silva",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Luiz  Silva",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[Timon 2][Inversor 4.1 Huawei] - Abertura de chamado de garantia",
           "criticidade": "",
           "dataProgramada": "2026-11-25",
@@ -10325,8 +10270,8 @@
       "icone": "ti-chart-line",
       "cor": "#8b5cf6",
       "kpis": {
-        "total": 1268,
-        "emAberto": 48,
+        "total": 1269,
+        "emAberto": 49,
         "atrasadas": 46,
         "concluidas30d": 240,
         "concluidas7d": 56,
@@ -10355,7 +10300,7 @@
         },
         {
           "semana": "W50",
-          "criadas": 24,
+          "criadas": 25,
           "finalizadas": 46
         }
       ],
@@ -10363,8 +10308,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 1268,
-            "emAberto": 48
+            "total": 1269,
+            "emAberto": 49
           }
         ],
         "responsaveis": [
@@ -10395,16 +10340,16 @@
           }
         ]
       },
-      "total": 48,
+      "total": 49,
       "atrasadas": 46,
       "porStatus": {
-        "naoIniciada": 38,
+        "naoIniciada": 39,
         "emProgresso": 0,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 48
+        "(sem equipe)": 49
       },
       "oss": [
         {
@@ -11228,6 +11173,23 @@
           "criticidade": "",
           "dataProgramada": "2026-12-15",
           "dataCriacao": "2026-12-10",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "22018",
+          "ativo": "Estação Meteorológica Estrada Municipal Tanabi, Mangui Tanabi  São Paulo Brasil { THPN-TNB100-ESTM1 }",
+          "equipe": "",
+          "responsavel": "Paulo  Ribeiro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Paulo  Ribeiro",
+          "status": "Não Iniciada",
+          "tarefa": "[Estação Meteorológica] - Limpeza e Inspeção nos sensores",
+          "criticidade": "",
+          "dataProgramada": "2026-12-16",
+          "dataCriacao": "2026-12-11",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
@@ -16022,6 +15984,22 @@
   },
   "ossPublicas": [
     {
+      "osId": "22018",
+      "ativo": "Estação Meteorológica Estrada Municipal Tanabi, Mangui Tanabi  São Paulo Brasil { THPN-TNB100-ESTM1 }",
+      "equipe": "",
+      "responsavel": "Paulo  Ribeiro",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Paulo  Ribeiro",
+      "status": "Não Iniciada",
+      "tarefa": "[Estação Meteorológica] - Limpeza e Inspeção nos sensores",
+      "criticidade": "",
+      "dataProgramada": "2026-12-16",
+      "dataCriacao": "2026-12-11",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
       "osId": "22011",
       "ativo": "Transformador 1 Romagnoli     { ELF100-TRFR1 }",
       "equipe": "",
@@ -16046,23 +16024,6 @@
       "supervisor": "Ronaldo  Silva",
       "status": "Não Iniciada",
       "tarefa": "[Inversor 1.10] - Religamento do Inversor 1.10",
-      "criticidade": "",
-      "dataProgramada": "2026-12-11",
-      "dataCriacao": "2026-12-11",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
-      "osId": "21997",
-      "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
-      "equipe": "",
-      "responsavel": "Ronaldo  Silva",
-      "criadoPor": "LuelySantos",
-      "supervisor": "Ronaldo  Silva",
-      "status": "Não Iniciada",
-      "tarefa": "[Thopen - Nova Londrina 1 - PR] - Religamento do Thopen - Nova Londrina 1 - PR",
       "criticidade": "",
       "dataProgramada": "2026-12-11",
       "dataCriacao": "2026-12-11",
@@ -16154,24 +16115,6 @@
       "dataFinal": "",
       "linkFracttal": "",
       "horasAteAbrir": 0,
-      "modalidade": "local"
-    },
-    {
-      "osId": "21869",
-      "ativo": "Inversor 1.6 Huawei SUN2000-215KTL-H0    { IBT200-INVR1.6 }",
-      "equipe": "",
-      "responsavel": "Rogério Aparecido Paravani ",
-      "criadoPor": "ItaloLustosa",
-      "supervisor": "Rogério Aparecido Paravani ",
-      "status": "pausado",
-      "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-09",
-      "dataInicial": "2026-12-10",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -16495,22 +16438,6 @@
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
       "dataProgramada": "2026-12-15",
-      "dataCriacao": "2026-12-07",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": ""
-    },
-    {
-      "osId": "21647",
-      "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
-      "equipe": "",
-      "responsavel": "Igor Menezes ",
-      "criadoPor": "Milena Araújo",
-      "supervisor": "Igor Menezes ",
-      "status": "Não Iniciada",
-      "tarefa": "[Grid Co.] - MPM - Inversor",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
       "dataCriacao": "2026-12-07",
       "dataInicial": "",
       "dataFinal": "",
@@ -17249,15 +17176,14 @@
       "responsavel": "Ricardo Silva ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Ricardo Silva ",
-      "status": "pausado",
+      "status": "Não Iniciada",
       "tarefa": "[Grid Co.] - MPM - Infraestrutura",
       "criticidade": "",
       "dataProgramada": "2026-12-08",
       "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-09",
+      "dataInicial": "",
       "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 192.0
+      "linkFracttal": ""
     },
     {
       "osId": "21068",
@@ -17982,7 +17908,7 @@
       "responsavel": "Luiz  Silva",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Luiz  Silva",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[Timon 2][Inversor 4.1 Huawei] - Abertura de chamado de garantia",
       "criticidade": "",
       "dataProgramada": "2026-11-25",
@@ -19770,21 +19696,21 @@
   ],
   "ossHistorico": [
     {
-      "osId": "21716",
-      "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
+      "osId": "21647",
+      "ativo": "Preventiva Grupo de Inversores      { THPN-MNG100-PGINVR1 }",
       "equipe": "",
-      "responsavel": "Heitor Vidal ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Heitor Vidal ",
+      "responsavel": "Igor Menezes ",
+      "criadoPor": "Milena Araújo",
+      "supervisor": "Igor Menezes ",
       "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
       "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-08",
-      "dataInicial": "2026-12-10",
-      "dataFinal": "2026-12-10",
+      "dataCriacao": "2026-12-07",
+      "dataInicial": "2026-12-11",
+      "dataFinal": "2026-12-11",
       "linkFracttal": "",
-      "horasAteAbrir": 48.0,
+      "horasAteAbrir": 96.0,
       "horasAteFechar": 0,
       "atrasada": false
     },
@@ -20397,6 +20323,26 @@
       "atrasada": false
     },
     {
+      "osId": "21997",
+      "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
+      "equipe": "",
+      "responsavel": "Ronaldo  Silva",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Ronaldo  Silva",
+      "status": "Finalizados",
+      "tarefa": "[Thopen - Nova Londrina 1 - PR] - Religamento do Thopen - Nova Londrina 1 - PR",
+      "criticidade": "",
+      "dataProgramada": "2026-12-11",
+      "dataCriacao": "2026-12-11",
+      "dataInicial": "2026-12-11",
+      "dataFinal": "2026-12-11",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "21988",
       "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
       "equipe": "",
@@ -20650,6 +20596,26 @@
       "dataFinal": "2026-12-10",
       "linkFracttal": "",
       "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
+      "osId": "21869",
+      "ativo": "Inversor 1.6 Huawei SUN2000-215KTL-H0    { IBT200-INVR1.6 }",
+      "equipe": "",
+      "responsavel": "Rogério Aparecido Paravani ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Rogério Aparecido Paravani ",
+      "status": "Finalizados",
+      "tarefa": "[IBT200-INVR1.6] - Religamento do IBT200-INVR1.6",
+      "criticidade": "",
+      "dataProgramada": "2026-12-09",
+      "dataCriacao": "2026-12-09",
+      "dataInicial": "2026-12-11",
+      "dataFinal": "2026-12-11",
+      "linkFracttal": "",
+      "horasAteAbrir": 48.0,
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
@@ -21000,6 +20966,25 @@
       "horasAteAbrir": 0,
       "horasAteFechar": 48.0,
       "modalidade": "local",
+      "atrasada": false
+    },
+    {
+      "osId": "21716",
+      "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Heitor Vidal ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Heitor Vidal ",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2026-12-09",
+      "dataCriacao": "2026-12-08",
+      "dataInicial": "2026-12-10",
+      "dataFinal": "2026-12-10",
+      "linkFracttal": "",
+      "horasAteAbrir": 48.0,
+      "horasAteFechar": 0,
       "atrasada": false
     },
     {
@@ -22603,67 +22588,10 @@
       "horasAteAbrir": 24.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20759",
-      "ativo": "Tracker 38.100 Brametal     { STB100-ETKR38.100 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Felipe  Lima",
-      "status": "Finalizados",
-      "tarefa": "[Tracker 38.100] - [Santa Bárbara] - Instalação da TCU 38",
-      "criticidade": "",
-      "dataProgramada": "2026-11-27",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-12-07",
-      "dataFinal": "2026-12-07",
-      "linkFracttal": "",
-      "horasAteAbrir": 240.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "20758",
-      "ativo": "Estação Meteorológica  Ipixuna  Pará Brasil { IPX100-ESTM1 }",
-      "equipe": "",
-      "responsavel": "Wesllen  Castro",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Wesllen  Castro",
-      "status": "Finalizados",
-      "tarefa": "[Estação Meteorológica] - Troca de sensores - POA e POARI",
-      "criticidade": "",
-      "dataProgramada": "2026-11-30",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-11-30",
-      "dataFinal": "2026-11-30",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "20757",
-      "ativo": "Inversor 1 Solaredge     { NBS100-INVR1 }",
-      "equipe": "",
-      "responsavel": "Valmir  Júnior",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Valmir  Júnior",
-      "status": "Finalizados",
-      "tarefa": "[Nobres I] - Complementação de Registros da MPA no Inversor 01 (Pendências MPA)",
-      "criticidade": "",
-      "dataProgramada": "2026-12-01",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-12-02",
-      "dataFinal": "2026-12-02",
-      "linkFracttal": "",
-      "horasAteAbrir": 120.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3866,
-  "totalGeral": 10014,
+  "historicoTotal": 3870,
+  "totalGeral": 10016,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
