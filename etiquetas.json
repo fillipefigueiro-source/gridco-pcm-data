@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T17:15:41Z",
+  "geradoEm": "2026-12-11T18:10:16Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7115,
-        "emAberto": 23,
+        "total": 7117,
+        "emAberto": 24,
         "atrasadas": 20,
-        "concluidas30d": 946,
-        "concluidas7d": 245,
-        "naSemanaCorrente": 134
+        "concluidas30d": 947,
+        "concluidas7d": 246,
+        "naSemanaCorrente": 136
       },
       "mttr": {
-        "horas": 8.27,
+        "horas": 8.26,
         "label": "8h 16min",
-        "amostra": 946
+        "amostra": 947
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 135,
-          "finalizadas": 136
+          "criadas": 137,
+          "finalizadas": 137
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7115,
-            "emAberto": 23
+            "total": 7117,
+            "emAberto": 24
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 23,
+      "total": 24,
       "atrasadas": 20,
       "porStatus": {
-        "naoIniciada": 14,
-        "emProgresso": 2,
-        "pausada": 7,
+        "naoIniciada": 15,
+        "emProgresso": 1,
+        "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 23
+        "(sem equipe)": 24
       },
       "oss": [
         {
@@ -458,14 +458,32 @@
           "atrasada": true
         },
         {
-          "osId": "22027",
-          "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+          "osId": "22031",
+          "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
           "equipe": "",
-          "responsavel": "Felipe  Lima",
-          "criadoPor": "ItaloLustosa",
-          "supervisor": "Felipe  Lima",
+          "responsavel": "Ricardo Silva ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Ricardo Silva ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-11",
+          "dataCriacao": "2026-12-11",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22029",
+          "ativo": "RenoGrid - Crateús 1 - CE  Crateús  Ceará Brasil { RNGD-CTS100 }",
+          "equipe": "",
+          "responsavel": "Railson Gomes ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Railson Gomes ",
           "status": "Em progresso",
-          "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+          "tarefa": "[RNGD-CTS100] - Religamento do RNGD-CTS100",
           "criticidade": "",
           "dataProgramada": "2026-12-11",
           "dataCriacao": "2026-12-11",
@@ -501,7 +519,7 @@
           "responsavel": "Marcos Duarte ",
           "criadoPor": "GerdesonAraújo",
           "supervisor": "Marcos Duarte ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Thopen - Córrego do Sapucaia 1 - ES] - Religamento do Thopen - Córrego do Sapucaia 1 - ES",
           "criticidade": "",
           "dataProgramada": "2026-12-11",
@@ -515,6 +533,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "22027",
+          "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+          "equipe": "",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Felipe  Lima",
+          "status": "Finalizados",
+          "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-11",
+          "dataCriacao": "2026-12-11",
+          "dataInicial": "2026-12-11",
+          "dataFinal": "2026-12-11",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "22024",
           "ativo": "Thopen - Ipixuna 1 e 2 - PA  Ipixuna  Pará Brasil { THPN-IPX100 }",
@@ -3236,26 +3274,6 @@
           "atrasada": false
         },
         {
-          "osId": "14605",
-          "ativo": "Cabine 3 HGR5+5M9 Assis Chateaubriand, PR Assis Chateaubriand  Paraná Brasil { THPN-ACB100-CABN3 }",
-          "equipe": "",
-          "responsavel": "Gilson  Milhomem",
-          "criadoPor": "Cícero  Willian",
-          "supervisor": "Gilson  Milhomem",
-          "status": "Finalizados",
-          "tarefa": "[Cabine 3] - Religamento da Cabine 3",
-          "criticidade": "",
-          "dataProgramada": "2026-09-25",
-          "dataCriacao": "2026-09-25",
-          "dataInicial": "2026-09-29",
-          "dataFinal": "2026-09-29",
-          "linkFracttal": "",
-          "horasAteAbrir": 96.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "14804",
           "ativo": "Utragaz - Ibirapuã 2 - BA  Ibirapuã  Bahia Brasil { ULTG-IBI200 }",
           "equipe": "",
@@ -3516,12 +3534,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2786,
+      "historicoTotal": 2787,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6355,
+        "local": 6357,
         "remotoEmAberto": 2,
-        "localEmAberto": 21,
+        "localEmAberto": 22,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -3793,8 +3811,8 @@
           },
           {
             "nome": "Felipe  Lima",
-            "total": 40,
-            "emAberto": 6
+            "total": 42,
+            "emAberto": 8
           },
           {
             "nome": "Francisco  Santos",
@@ -3816,8 +3834,8 @@
       "total": 120,
       "atrasadas": 76,
       "porStatus": {
-        "naoIniciada": 106,
-        "emProgresso": 2,
+        "naoIniciada": 105,
+        "emProgresso": 3,
         "pausada": 12,
         "verificacao": 0
       },
@@ -3829,9 +3847,9 @@
           "osId": "8466",
           "ativo": "Cabine 1 Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-CABN1 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "Juliana Cândido",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPA - Cabine de Medição",
           "criticidade": "",
@@ -5051,14 +5069,15 @@
           "responsavel": "Milton Ramos ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Milton Ramos ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
           "dataCriacao": "2026-12-07",
-          "dataInicial": "",
+          "dataInicial": "2026-12-11",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 96.0,
           "atrasada": true
         },
         {
@@ -5560,9 +5579,9 @@
           "osId": "20625",
           "ativo": "Preventiva Grupo de Inversores      { THPN-IND100-PGINVR1 }",
           "equipe": "",
-          "responsavel": "Igor Silva ",
+          "responsavel": "Felipe  Lima",
           "criadoPor": "Milena Araújo",
-          "supervisor": "Igor Silva ",
+          "supervisor": "Felipe  Lima",
           "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPM - Inversor",
           "criticidade": "",
@@ -5645,9 +5664,9 @@
           "osId": "21711",
           "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
           "equipe": "",
-          "responsavel": "Igor Silva ",
+          "responsavel": "Felipe  Lima",
           "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Igor Silva ",
+          "supervisor": "Felipe  Lima",
           "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPM - Inversor",
           "criticidade": "",
@@ -8784,8 +8803,8 @@
         "responsaveis": [
           {
             "nome": "Marcos  Camargo",
-            "total": 31,
-            "emAberto": 1
+            "total": 30,
+            "emAberto": 0
           },
           {
             "nome": "James Chaves",
@@ -8813,8 +8832,8 @@
       "atrasadas": 13,
       "porStatus": {
         "naoIniciada": 10,
-        "emProgresso": 2,
-        "pausada": 1,
+        "emProgresso": 1,
+        "pausada": 2,
         "verificacao": 0
       },
       "porEquipe": {
@@ -8825,9 +8844,9 @@
           "osId": "9602",
           "ativo": "Estrutura Trackers Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ETKR1 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "Juliana Cândido",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "pausado",
           "tarefa": "Abertura de chamado para garantia [Envio de equipamento para STI]",
           "criticidade": "",
@@ -9000,7 +9019,7 @@
           "responsavel": "Luiz  Silva",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Luiz  Silva",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Timon 2][Inversor 4.1 Huawei] - Abertura de chamado de garantia",
           "criticidade": "",
           "dataProgramada": "2026-11-25",
@@ -10272,16 +10291,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1269,
-        "emAberto": 49,
-        "atrasadas": 46,
-        "concluidas30d": 240,
-        "concluidas7d": 56,
+        "emAberto": 48,
+        "atrasadas": 45,
+        "concluidas30d": 241,
+        "concluidas7d": 57,
         "naSemanaCorrente": 31
       },
       "mttr": {
-        "horas": 183.6,
-        "label": "7d 15h",
-        "amostra": 240
+        "horas": 191.3,
+        "label": "7d 23h",
+        "amostra": 241
       },
       "tendencia4Semanas": [
         {
@@ -10302,7 +10321,7 @@
         {
           "semana": "W50",
           "criadas": 25,
-          "finalizadas": 46
+          "finalizadas": 47
         }
       ],
       "topOfensores": {
@@ -10310,7 +10329,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1269,
-            "emAberto": 49
+            "emAberto": 48
           }
         ],
         "responsaveis": [
@@ -10341,16 +10360,16 @@
           }
         ]
       },
-      "total": 49,
-      "atrasadas": 46,
+      "total": 48,
+      "atrasadas": 45,
       "porStatus": {
         "naoIniciada": 39,
-        "emProgresso": 1,
+        "emProgresso": 0,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 49
+        "(sem equipe)": 48
       },
       "oss": [
         {
@@ -10371,30 +10390,12 @@
           "atrasada": true
         },
         {
-          "osId": "13766",
-          "ativo": "Inversor 2.2  SUN2000-250KTL-H1    { THPN-TGI100-INVR2.2 }",
-          "equipe": "",
-          "responsavel": "Rafael Zocarato ",
-          "criadoPor": "Levi Maia",
-          "supervisor": "Rafael Zocarato ",
-          "status": "Em progresso",
-          "tarefa": "Inspeção Geral do Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-09-18",
-          "dataCriacao": "2026-09-17",
-          "dataInicial": "2026-11-10",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 1296.0,
-          "atrasada": true
-        },
-        {
           "osId": "16235",
           "ativo": "Estrutura Trackers Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ETKR1 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "Não Iniciada",
           "tarefa": "[Mandaguaçu 1][Estrutura Trackers Estrada Jussara S/N Mandaguaçu Paraná Br] - Chamado de tracker",
           "criticidade": "",
@@ -10444,9 +10445,9 @@
           "osId": "17550",
           "ativo": "Inversor 1.7 Sungrow SG125-20-1500VDC    { MNG100-INVR1.7 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "Levi Maia ",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "Não Iniciada",
           "tarefa": "[Inversor 1.7] - Recomposição de String",
           "criticidade": "",
@@ -10994,9 +10995,9 @@
           "osId": "21142",
           "ativo": "Estação Meteorológica Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ESTM1 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "Não Iniciada",
           "tarefa": "[Estação Meteorológica] - Testes e Limpeza na Estação Solarimétrica",
           "criticidade": "",
@@ -14049,7 +14050,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 580
+      "historicoTotal": 581
     },
     "engenharia": {
       "label": "Engenharia",
@@ -15985,14 +15986,31 @@
   },
   "ossPublicas": [
     {
-      "osId": "22027",
-      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+      "osId": "22031",
+      "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
       "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "ItaloLustosa",
-      "supervisor": "Felipe  Lima",
+      "responsavel": "Ricardo Silva ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Ricardo Silva ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-11",
+      "dataCriacao": "2026-12-11",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22029",
+      "ativo": "RenoGrid - Crateús 1 - CE  Crateús  Ceará Brasil { RNGD-CTS100 }",
+      "equipe": "",
+      "responsavel": "Railson Gomes ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Railson Gomes ",
       "status": "Em progresso",
-      "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+      "tarefa": "[RNGD-CTS100] - Religamento do RNGD-CTS100",
       "criticidade": "",
       "dataProgramada": "2026-12-11",
       "dataCriacao": "2026-12-11",
@@ -16058,7 +16076,7 @@
       "responsavel": "Marcos Duarte ",
       "criadoPor": "GerdesonAraújo",
       "supervisor": "Marcos Duarte ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Thopen - Córrego do Sapucaia 1 - ES] - Religamento do Thopen - Córrego do Sapucaia 1 - ES",
       "criticidade": "",
       "dataProgramada": "2026-12-11",
@@ -16352,9 +16370,9 @@
       "osId": "21711",
       "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
       "equipe": "",
-      "responsavel": "Igor Silva ",
+      "responsavel": "Felipe  Lima",
       "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Igor Silva ",
+      "supervisor": "Felipe  Lima",
       "status": "Não Iniciada",
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
@@ -16693,14 +16711,15 @@
       "responsavel": "Milton Ramos ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Milton Ramos ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
       "dataCriacao": "2026-12-07",
-      "dataInicial": "",
+      "dataInicial": "2026-12-11",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 96.0
     },
     {
       "osId": "21599",
@@ -17111,9 +17130,9 @@
       "osId": "21142",
       "ativo": "Estação Meteorológica Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ESTM1 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "Não Iniciada",
       "tarefa": "[Estação Meteorológica] - Testes e Limpeza na Estação Solarimétrica",
       "criticidade": "",
@@ -17612,9 +17631,9 @@
       "osId": "20625",
       "ativo": "Preventiva Grupo de Inversores      { THPN-IND100-PGINVR1 }",
       "equipe": "",
-      "responsavel": "Igor Silva ",
+      "responsavel": "Felipe  Lima",
       "criadoPor": "Milena Araújo",
-      "supervisor": "Igor Silva ",
+      "supervisor": "Felipe  Lima",
       "status": "Não Iniciada",
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
@@ -17927,7 +17946,7 @@
       "responsavel": "Luiz  Silva",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Luiz  Silva",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Timon 2][Inversor 4.1 Huawei] - Abertura de chamado de garantia",
       "criticidade": "",
       "dataProgramada": "2026-11-25",
@@ -18836,9 +18855,9 @@
       "osId": "17550",
       "ativo": "Inversor 1.7 Sungrow SG125-20-1500VDC    { MNG100-INVR1.7 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "Levi Maia ",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "Não Iniciada",
       "tarefa": "[Inversor 1.7] - Recomposição de String",
       "criticidade": "",
@@ -19031,9 +19050,9 @@
       "osId": "16235",
       "ativo": "Estrutura Trackers Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ETKR1 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "Não Iniciada",
       "tarefa": "[Mandaguaçu 1][Estrutura Trackers Estrada Jussara S/N Mandaguaçu Paraná Br] - Chamado de tracker",
       "criticidade": "",
@@ -19205,23 +19224,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "13766",
-      "ativo": "Inversor 2.2  SUN2000-250KTL-H1    { THPN-TGI100-INVR2.2 }",
-      "equipe": "",
-      "responsavel": "Rafael Zocarato ",
-      "criadoPor": "Levi Maia",
-      "supervisor": "Rafael Zocarato ",
-      "status": "Em progresso",
-      "tarefa": "Inspeção Geral do Inversor",
-      "criticidade": "",
-      "dataProgramada": "2026-09-18",
-      "dataCriacao": "2026-09-17",
-      "dataInicial": "2026-11-10",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 1296.0
-    },
-    {
       "osId": "13714",
       "ativo": "Inversor 1.4 SOLAREDGE     { CLD100-INVR1.4 }",
       "equipe": "",
@@ -19389,9 +19391,9 @@
       "osId": "9602",
       "ativo": "Estrutura Trackers Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-ETKR1 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "Juliana Cândido",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "pausado",
       "tarefa": "Abertura de chamado para garantia [Envio de equipamento para STI]",
       "criticidade": "",
@@ -19406,9 +19408,9 @@
       "osId": "8466",
       "ativo": "Cabine 1 Estrada Jussara S/N Mandaguaçu  Paraná Brasil { MNG100-CABN1 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "Juliana Cândido",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "Não Iniciada",
       "tarefa": "[Grid Co.] - MPA - Cabine de Medição",
       "criticidade": "",
@@ -20284,6 +20286,26 @@
       "linkFracttal": "",
       "horasAteAbrir": 3144.0,
       "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "22027",
+      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
+      "equipe": "",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Felipe  Lima",
+      "status": "Finalizados",
+      "tarefa": "[IND100-INVR2.1] - Religamento do IND100-INVR2.1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-11",
+      "dataCriacao": "2026-12-11",
+      "dataInicial": "2026-12-11",
+      "dataFinal": "2026-12-11",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
       "atrasada": false
     },
     {
@@ -22572,29 +22594,10 @@
       "horasAteAbrir": 96.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20775",
-      "ativo": "Tracker 6.100 STI     { IND100-ETKR6.100 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Gabriela Dias ",
-      "supervisor": "Felipe  Lima",
-      "status": "Finalizados",
-      "tarefa": "[Tracker 6.100] - Verificação de Tracker Parado",
-      "criticidade": "",
-      "dataProgramada": "2026-11-17",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-12-01",
-      "dataFinal": "2026-12-02",
-      "linkFracttal": "",
-      "horasAteAbrir": 96.0,
-      "horasAteFechar": 24.0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3872,
-  "totalGeral": 10018,
+  "historicoTotal": 3874,
+  "totalGeral": 10020,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
