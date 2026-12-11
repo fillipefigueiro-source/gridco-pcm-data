@@ -26,9 +26,10 @@ function rexTipo(t) {
   REX.tipo = t;
   document.querySelectorAll('#rex-modal .rex-chip-t').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   // Abertura da Semana: a semana vem do banco_dados (programador) — período não se aplica
-  const sem = t === 'semana';
-  ['rex-per', 'rex-per2'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = sem ? 'none' : ''; });
+  const sem = t === 'semana', cli = t === 'cliente';
+  ['rex-per', 'rex-per2'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = sem || cli ? 'none' : ''; });
   const n = document.getElementById('rex-semnota'); if (n) n.style.display = sem ? '' : 'none';
+  const c = document.getElementById('rex-clisem'); if (c) c.style.display = cli ? '' : 'none';
 }
 
 const rexEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
@@ -71,7 +72,12 @@ function rexAbrirModal() {
       + '</div>')
     + '<div id="rex-semnota" class="rex-m-op"' + (REX.tipo === 'semana' && !ehCliente ? '' : ' style="display:none"')
     + '>Abertura da Semana usa a semana mais recente da programação (banco de dados); o período é ignorado. O escopo abaixo vale.</div>'
-    + '<div id="rex-per"' + (REX.tipo === 'semana' && !ehCliente ? ' style="display:none"' : '') + '>'
+    + (ehCliente ? '' : '<div id="rex-clisem"' + (REX.tipo === 'cliente' ? '' : ' style="display:none"') + '><div class="rex-m-sec">Semana <small>(sábado a sexta)</small></div>'
+      + '<select id="rex-sem" style="width:100%;padding:7px;border-radius:8px;border:1px solid #c9c6d8">'
+      + rexCliSemanas().map((w, i) => '<option value="' + w[0] + '|' + w[1] + '"' + (i === 1 ? ' selected' : '') + '>Semana ' + rexIsoWeek(w[1])
+        + ' · ' + rexDdMm(w[0]) + ' a ' + rexDdMm(w[1]) + (w[1] >= rexHoje() ? ' (em andamento)' : '') + '</option>').join('')
+      + '</select><div class="rex-m-op">Visão para o cliente, em camadas (cluster → usina → OS), sem nomes internos. Escolha o cliente abaixo.</div></div>')
+    + '<div id="rex-per"' + ((REX.tipo === 'semana' || REX.tipo === 'cliente') && !ehCliente ? ' style="display:none"' : '') + '>'
     + '<div class="rex-m-sec">Período</div>'
     + '<div class="rex-chips">'
     + [['sem', 'Esta semana'], ['semp', 'Semana passada'], ['mes', 'Este mês'], ['mesp', 'Mês passado'], ['30d', 'Últimos 30 dias']]
@@ -85,7 +91,7 @@ function rexAbrirModal() {
       + '<label>Equipe Cluster <select id="rex-clu"><option value="">Todos</option>' + opt(F.clusters || []) + '</select></label></div>')
     + '<label class="rex-m-usinas">Usinas <small>(ctrl+clique para várias; vazio = todas do escopo)</small>'
     + '<select id="rex-usi" multiple size="7">' + opt(F.usinas || []) + '</select></label>'
-    + '<label class="rex-m-op" id="rex-per2"' + (REX.tipo === 'semana' && !ehCliente ? ' style="display:none"' : '') + '><input type="checkbox" id="rex-semprev"' + (REX.semPrevNovas ? ' checked' : '') + '> '
+    + '<label class="rex-m-op" id="rex-per2"' + ((REX.tipo === 'semana' || REX.tipo === 'cliente') && !ehCliente ? ' style="display:none"' : '') + '><input type="checkbox" id="rex-semprev"' + (REX.semPrevNovas ? ' checked' : '') + '> '
     + 'Desconsiderar preventivas <b>criadas no período</b> <small>(ex.: MPMs do mês seguinte já lançadas)</small></label>'
     + '<div class="rex-m-acoes"><button type="button" class="rex-btn-2" onclick="rexFecharModal()">Cancelar</button>'
     + '<button type="button" class="rex-btn" onclick="rexGerar()">Gerar relatório</button></div>'
@@ -699,6 +705,13 @@ async function rexGerar() {
     rexFecharModal();
     return rexGerarSemana();
   }
+  if (REX.tipo === 'cliente' && !(typeof S !== 'undefined' && S && S.isAdmin === false)) {
+    REX.semPrevNovas = false;
+    REX.semana = (document.getElementById('rex-sem') || {}).value || '';
+    if (!REX.cliente) { alert('Escolha o cliente (piloto: Athon e Thopen).'); return; }
+    rexFecharModal();
+    return rexGerarCliente();
+  }
   if (!REX.de || !REX.ate || REX.de > REX.ate) { alert('Confira o período.'); return; }
   rexFecharModal();
 
@@ -1130,6 +1143,303 @@ async function rexGerar() {
   document.body.classList.add('rex-on');
   window.scrollTo(0, 0);
 }
+// ═════════ CLIENTE · VISÃO EM CAMADAS (mockup do relatório unificado, 11/12/2026) ═════════
+// Pedido do Fabrício após a reunião "[Interna] Alinhamento Relatórios no Nexus"
+// (08/12, Ana e Levi): visão de PCM PARA O CLIENTE, que abre por cliques
+// cliente → cluster → usina → OS, com previsto × feito, justificativa do que
+// ficou para trás (observação da OS) e "Salvar visão" (HTML fixo da semana).
+// Semana = SÁBADO a SEXTA (o programador oficial roda na sexta). Usina com pior
+// aderência de PCM primeiro. Sem nomes internos (responsável, supervisor,
+// gestor). Pilotos: Athon e Thopen; vale para qualquer cliente escolhido.
+// Base para o Levi levar ao Nexus: as regras de cálculo saem no rodapé.
+//
+// REGRAS (as mesmas do rodapé):
+// · feita = tarefa no estado Finalizada. Tarefa não executada em OS fechada
+//   continua PENDENTE (regra de 08/12: guardar o histórico).
+// · plano da semana = tarefas com data programada (Fracttal) de sáb a sex;
+//   religamento remoto e zeladoria ficam fora; OS de backoffice também.
+// · MPM = mês da sexta da semana (data calculada da OS); MPT/MPS/MPA =
+//   acumulado do ano até a sexta (data programada).
+// · corretivas e religamentos contam OS distinta: abertas (criadas) e
+//   resolvidas (finalizadas) dentro da semana.
+const rexIsoWeek = iso => {
+  const d = new Date(iso + 'T12:00:00Z'), dia = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dia + 3);
+  const j = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  return 1 + Math.round(((d - j) / 86400000 - 3 + ((j.getUTCDay() + 6) % 7)) / 7);
+};
+function rexSabSex(iso) {                       // janela sábado→sexta que contém a data
+  const d = new Date(iso + 'T12:00:00');
+  const ini = new Date(d); ini.setDate(d.getDate() - ((d.getDay() + 1) % 7));
+  const fim = new Date(ini); fim.setDate(ini.getDate() + 6);
+  return [rexIso(ini), rexIso(fim)];
+}
+function rexCliSemanas() {                      // semana corrente + 11 anteriores
+  const out = [];
+  let w = rexSabSex(rexHoje());
+  for (let k = 0; k < 12; k++) {
+    out.push(w);
+    const d = new Date(w[0] + 'T12:00:00'); d.setDate(d.getDate() - 1);
+    w = rexSabSex(rexIso(d));
+  }
+  return out;
+}
+const rexDdMm = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+let REX_CLI = { doc: '', nome: '' };
+
+const REX_CLI_CSS = `
+*{box-sizing:border-box}body{margin:0;background:#EEF0F4;color:#191528;font:15px/1.45 Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+header{background:#191528;color:#fff;padding:24px 0 20px}header .wrap{padding-bottom:0}
+.kick{color:#A9DB21;font-weight:700;letter-spacing:1.6px;font-size:12px}
+h1{margin:4px 0 6px;font-size:30px;line-height:1.1}.meta{color:#C9C6D8;font-size:14px}.meta b{color:#E0A21B}
+.sint{background:#fff;border-left:6px solid #A9DB21;border-radius:10px;padding:14px 18px;margin:20px 0 16px;font-size:16.5px}
+.farois{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.farol{background:#fff;border-radius:12px;padding:12px 14px;border-top:5px solid #C9C6D8;display:flex;flex-direction:column;gap:1px}
+.farol b{font-size:32px;line-height:1.05}.farol small{color:#6B6880;font-size:12.5px;min-height:30px}.farol em{font-style:normal;font-weight:700;font-size:14px;margin-top:4px}
+.farol.ok{border-color:#6BA81E}.farol.med{border-color:#E0A21B}.farol.crit{border-color:#C8372D}.farol.neu,.farol.nd{border-color:#191528}
+.farol.ok b{color:#4E7D12}.farol.med b{color:#B9770E}.farol.crit b{color:#C8372D}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13.5px;color:#504C63}
+.ctrl button{font:inherit;font-weight:700;border:1.5px solid #191528;background:#fff;color:#191528;border-radius:999px;padding:5px 14px;cursor:pointer}
+.ctrl button.on{background:#191528;color:#fff}.ctrl button:hover{background:#A9DB21;border-color:#A9DB21;color:#191528}
+details{border-radius:12px}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.lista{background:#fff;border-radius:12px;padding:8px 10px 10px;box-shadow:0 1px 2px rgba(25,21,40,.08)}
+.r{display:grid;gap:12px;align-items:center;padding:7px 10px}.r.cab{background:#191528;color:#fff;font-weight:700;font-size:12.5px;border-radius:6px;margin-bottom:4px}
+.r.cab small{font-weight:400;color:#C9C6D8}
+.c{min-width:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.n1{border:1px solid #E4E4EC;margin-top:6px;border-radius:10px}.n1>summary .r>.c:first-child{font-weight:800;font-size:15.5px}
+.n1[open]{border-color:#191528}.n1[open]>summary{background:#F3F2F6;border-radius:10px 10px 0 0}.n1>.corpo{padding:4px 10px 10px 18px}
+.n2{border-bottom:1px solid #ECECF2;border-radius:0}.n2>summary .r>.c:first-child{font-weight:700}
+.n2[open]>summary{background:#F2F7E0}.n2>.corpo{padding:6px 6px 14px 22px}
+.n1>summary .r>.c:first-child::before,.n2>summary .r>.c:first-child::before,.n3>summary::before{content:"▸";color:#9a97a8;font-weight:400}
+.n1[open]>summary .r>.c:first-child::before,.n2[open]>summary .r>.c:first-child::before,.n3[open]>summary::before{content:"▾"}
+summary:hover .r{background:#F6F6FA;border-radius:8px}
+.lista>.n2{border:1px solid #E4E4EC;border-radius:10px;margin-top:6px}
+.cli{color:#9a97a8;font-weight:400;font-size:12.5px}
+.bar{flex:0 0 80px;height:9px;background:#E8E8EE;border-radius:5px;overflow:hidden;display:inline-block}
+.bar i{display:block;height:100%}.bar i.ok{background:#6BA81E}.bar i.med{background:#E0A21B}.bar i.crit{background:#C8372D}
+.pc{font-weight:700;min-width:36px}.pc.ok{color:#4E7D12}.pc.med{color:#B9770E}.pc.crit{color:#C8372D}.pc.nd{color:#9a97a8;font-weight:400}
+.fr{color:#6B6880;font-size:12.5px}
+.home{display:grid;grid-template-columns:1.05fr 1.6fr;gap:14px}
+.box{border:1px solid #E4E4EC;border-radius:10px;padding:10px 12px;background:#fff}
+.box h5{margin:0 0 6px;font-size:11px;letter-spacing:1.3px;color:#7A9A2E}
+table.pf{width:100%;border-collapse:collapse;font-size:13.5px}table.pf td{padding:4px 6px;border-bottom:1px solid #F0F0F5}
+table.pf td.n{text-align:right;white-space:nowrap}
+ul.why{margin:0;padding:0;list-style:none;font-size:13.5px}ul.why li{padding:5px 0;border-bottom:1px solid #F0F0F5}
+ul.why .os{font-weight:800}ul.why .tp{color:#7A9A2E;font-weight:700}ul.why .mot{display:block;color:#504C63;margin-top:2px}
+ul.why .mot.sem{color:#B9770E;font-style:italic}
+.outras{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.outras span{border:1.5px dashed #C9C6D8;border-radius:999px;padding:3px 10px;font-size:12px;color:#7C7790}
+.n3{margin-top:10px}.n3>summary{font-weight:700;font-size:13.5px;color:#191528;padding:4px 0}
+table.op{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:4px}
+table.op th{text-align:left;background:#E9EEF8;font-size:12px;padding:5px 8px}
+table.op td{padding:4px 8px;border-bottom:1px solid #ECECF2;vertical-align:top;overflow-wrap:anywhere}
+.etq{display:inline-block;border-radius:4px;padding:0 5px;font-size:11px;font-weight:800}.etq.ok{background:#E3F1CF;color:#4E7D12}.etq.med{background:#FFF0CC;color:#B9770E}.etq.crit{background:#F9DCDA;color:#C8372D}
+.vazio{color:#7C7790;font-style:italic;margin:6px 0}
+.regras{font-size:12.5px;color:#6B6880;margin-top:22px;background:#fff;border-radius:10px;padding:12px 16px}
+.regras h4{margin:0 0 6px;font-size:13px;color:#191528}.regras li{margin:2px 0}
+footer{color:#7C7790;font-size:12.5px;margin-top:14px}
+@media print{body{background:#fff}.ctrl{display:none}.lista{box-shadow:none}}
+@media (max-width:760px){.r{grid-template-columns:1fr 1fr!important}.home{grid-template-columns:1fr}}
+`;
+const REX_CLI_JS = `
+const todos = n => Array.from(document.querySelectorAll('details.n' + n));
+function nivel(k, btn) {
+  todos(1).forEach(d => d.open = k >= 1); todos(2).forEach(d => d.open = k >= 2); todos(3).forEach(d => d.open = k >= 3);
+  document.querySelectorAll('.ctrl button').forEach(b => b.classList.toggle('on', b === btn));
+}
+`;
+
+async function rexGerarCliente() {
+  const [ini, fim] = String(REX.semana || '').split('|');
+  if (!ini || !fim) { alert('Escolha a semana.'); return; }
+  const E = rexEsc, N = rexN, hoje = rexHoje();
+  const num = rexIsoWeek(fim), parcial = fim >= hoje;
+  const mesK = fim.slice(0, 7), anoK = fim.slice(0, 4), mesNome = REX_MES_NOME[+fim.slice(5, 7) - 1];
+  const pct = (f, n) => n ? Math.round(100 * f / n) : null;
+  const cls = p => p == null ? 'nd' : p >= 85 ? 'ok' : p >= 60 ? 'med' : 'crit';
+  const T = gpScopedTarefas().filter(rexEscopoFiltro).filter(t => {
+    const g = rexGrupoBd(t.tipo); return g !== 'Remoto' && g !== 'Zeladoria'; });
+  if (!T.length) { alert('Nenhuma tarefa no escopo escolhido.'); return; }
+  const cliente = REX.cliente || T[0].cliente;
+  const sigla = t => { const m = GPV_RX.exec(String(t.tarefa || '')); return m ? m[1] : ''; };
+
+  // ── modelo por usina ──
+  const U = new Map();
+  T.forEach(t => {
+    let u = U.get(t.usina);
+    if (!u) {
+      u = { usina: t.usina, clu: rexClu(t.cluster), cluNome: String(t.cluster || '—').trim(),
+            sem: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
+            cCri: new Set(), cRes: new Set(), rCri: new Set(), rRes: new Set(), cAb: new Set(), velhas: new Set(), osSem: new Map() };
+      U.set(t.usina, u);
+    }
+    const fin = rexFin(t), dp = String(t.dataProg || '').slice(0, 10), os = String(t.os);
+    if (dp >= ini && dp <= fim) {                        // plano da semana (sáb→sex)
+      u.sem.n++; if (fin) u.sem.f++;
+      const o = u.osSem.get(os) || { os, tipo: t.tipo || '', ts: [], f: 0, obs: '', dp, idWO: t.idWO, url: t.url };
+      o.ts.push(t); if (fin) o.f++; if (!o.obs && t.obs) o.obs = String(t.obs); if (dp < o.dp) o.dp = dp;
+      u.osSem.set(os, o);
+    }
+    const s = rexEhMpm(t) ? 'MPM' : sigla(t);
+    if (s === 'MPM') { if (rexMpmData(t).slice(0, 7) === mesK) { u.MPM.n++; if (fin) u.MPM.f++; } }
+    else if (u[s] && dp.slice(0, 4) === anoK && dp <= fim) { u[s].n++; if (fin) u[s].f++; }
+    const cri = rexRange(t.criacao, ini, fim), res = fin && rexRange(t.dataFinal, ini, fim);
+    if (rexRelig(t)) { if (cri) u.rCri.add(os); if (res) u.rRes.add(os); }
+    else if (rexCorretiva(t)) { if (cri) u.cCri.add(os); if (res) u.cRes.add(os); if (rexAbertaViva(t)) u.cAb.add(os); }
+    if (rexAbertaViva(t) && (t.dias || 0) > 30) u.velhas.add(os);
+  });
+  const agg = us => {
+    const z = { sem: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
+                cCri: 0, cRes: 0, rCri: 0, rRes: 0, cAb: 0, velhas: 0 };
+    us.forEach(u => {
+      ['sem', 'MPM', 'MPT', 'MPS', 'MPA'].forEach(k => { z[k].n += u[k].n; z[k].f += u[k].f; });
+      ['cCri', 'cRes', 'rCri', 'rRes', 'cAb', 'velhas'].forEach(k => { z[k] += u[k].size; });
+    });
+    return z;
+  };
+  // pior aderência de PCM primeiro; sem nada programado vai para o fim
+  const ordem = (a, b) => {
+    const pa = pct(a.sem.f, a.sem.n), pb = pct(b.sem.f, b.sem.n);
+    if ((pa == null) !== (pb == null)) return pa == null ? 1 : -1;
+    return (pa || 0) - (pb || 0) || (b.sem.n - b.sem.f) - (a.sem.n - a.sem.f);
+  };
+  const usinas = Array.from(U.values());
+  const TOT = agg(usinas);
+  const CL = new Map();
+  usinas.forEach(u => { (CL.get(u.clu) || CL.set(u.clu, []).get(u.clu)).push(u); });
+  const clusterizado = CL.size >= 2;
+  const clusters = Array.from(CL.entries()).map(([k, us]) => ({ k, nome: us[0].cluNome, us: us.sort(ordem), ...agg(us) }))
+    .sort(ordem);
+
+  // ── peças de HTML ──
+  const barra = p => '<span class="bar"><i class="' + cls(p) + '" style="width:' + (p == null ? 0 : p) + '%"></i></span>';
+  const cPlano = o => { const p = pct(o.f, o.n);
+    return o.n ? barra(p) + '<span class="pc ' + cls(p) + '">' + p + '%</span><span class="fr">' + N(o.f) + '/' + N(o.n) + '</span>'
+               : '<span class="pc nd">nada programado</span>'; };
+  const cFr = o => o.n ? '<span class="pc ' + cls(pct(o.f, o.n)) + '">' + pct(o.f, o.n) + '%</span><span class="fr">' + N(o.f) + '/' + N(o.n) + '</span>'
+                       : '<span class="pc nd">—</span>';
+  const TPL = '2.1fr 1.7fr 1fr 1fr 1.1fr .7fr';
+  const linha = (cols, extra) => '<div class="r ' + (extra || '') + '" style="grid-template-columns:' + TPL + '">'
+    + cols.map(c => '<span class="c">' + c + '</span>').join('') + '</div>';
+  const cols = (nome, z) => [nome, cPlano(z.sem), cFr(z.MPM), cFr(z.MPA),
+    N(z.cCri) + ' abertas · ' + N(z.cRes) + ' resolvidas', z.velhas ? '<b class="pc crit">' + N(z.velhas) + '</b>' : '<span class="pc nd">0</span>'];
+  const cab = linha([clusterizado ? 'Cluster › usina' : 'Usina', 'Plano da semana <small>feitas/programadas</small>',
+    'MPM ' + mesNome, 'MPA ' + anoK + ' <small>até a semana</small>', 'Corretivas na semana', 'OS +30 d'], 'cab');
+  const etq = (f, n) => f === n ? '<span class="etq ok">FEITA</span>' : f ? '<span class="etq med">' + f + ' de ' + n + ' feitas</span>'
+                                                                         : '<span class="etq crit">NÃO FEITA</span>';
+  const linhaPf = (rot, o, sufixo) => o.n ? '<tr><td>' + rot + '</td><td class="n">' + N(o.f) + ' de ' + N(o.n) + (sufixo || '')
+    + '</td><td class="n"><span class="pc ' + cls(pct(o.f, o.n)) + '">' + pct(o.f, o.n) + '%</span></td></tr>' : '';
+  const homeUsina = u => {
+    const oss = Array.from(u.osSem.values()).sort((a, b) => a.dp.localeCompare(b.dp) || a.os.localeCompare(b.os));
+    const atras = oss.filter(o => o.f < o.ts.length).sort((a, b) => (a.f / a.ts.length) - (b.f / b.ts.length) || a.dp.localeCompare(b.dp));
+    const pf = '<table class="pf">'
+      + linhaPf('Plano da semana (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')', u.sem)
+      + linhaPf('MPM de ' + mesNome, u.MPM)
+      + ['MPT', 'MPS', 'MPA'].map(s => linhaPf(s + ' em ' + anoK, u[s], ' previstas até a semana')).join('')
+      + '<tr><td>Corretivas na semana</td><td class="n">' + N(u.cCri.size) + ' abertas · ' + N(u.cRes.size) + ' resolvidas</td><td></td></tr>'
+      + (u.rCri.size || u.rRes.size ? '<tr><td>Religamentos na semana</td><td class="n">' + N(u.rCri.size) + ' abertos · ' + N(u.rRes.size) + ' resolvidos</td><td></td></tr>' : '')
+      + '<tr><td>Corretivas em aberto hoje</td><td class="n">' + N(u.cAb.size) + ' OS</td><td></td></tr>'
+      + '<tr><td>OS abertas há mais de 30 dias</td><td class="n">' + N(u.velhas.size) + '</td><td></td></tr></table>';
+    const why = atras.length
+      ? '<ul class="why">' + atras.slice(0, 8).map(o => {
+          const mot = ' ' + String(o.obs || '').replace(/\s+/g, ' ').trim();
+          return '<li><span class="os">OS ' + E(o.os) + '</span> · <span class="tp">' + E(o.tipo) + '</span> · '
+            + E(rexSwItens(o.ts, 80)) + ' ' + etq(o.f, o.ts.length)
+            + (mot.trim() ? '<span class="mot">' + E(mot.trim().slice(0, 180)) + (mot.trim().length > 180 ? '…' : '') + '</span>'
+                          : '<span class="mot sem">sem justificativa registrada na OS</span>') + '</li>';
+        }).join('') + (atras.length > 8 ? '<li class="fr">+ ' + (atras.length - 8) + ' OS pendentes da semana</li>' : '') + '</ul>'
+      : '<p class="vazio">' + (u.sem.n ? 'Tudo o que estava programado na semana foi feito.' : 'Nada programado nesta semana.') + '</p>';
+    const tabOS = oss.length
+      ? '<details class="n3"><summary>OS programadas na semana (' + oss.length + ')</summary><table class="op"><colgroup>'
+        + '<col style="width:11%"><col style="width:9%"><col style="width:16%"><col><col style="width:15%"></colgroup>'
+        + '<tr><th>OS</th><th>Data</th><th>Tipo</th><th>Tarefas</th><th>Situação</th></tr>'
+        + oss.map(o => '<tr><td><b>' + E(o.os) + '</b></td><td>' + rexDdMm(o.dp) + '</td><td>' + E(o.tipo) + '</td><td>'
+          + E(rexSwItens(o.ts, 90)) + (o.ts.length > 1 ? ' <span class="fr">· ' + o.ts.length + ' tarefas</span>' : '') + '</td><td>'
+          + etq(o.f, o.ts.length) + '</td></tr>').join('') + '</table></details>' : '';
+    return '<div class="home"><div class="box"><h5>PREVISTO × FEITO</h5>' + pf + '</div>'
+      + '<div class="box"><h5>O QUE FICOU PARA TRÁS NA SEMANA E POR QUÊ</h5>' + why + '</div></div>'
+      + '<div class="outras"><span>Performance</span><span>Chamados</span><span>Zeladoria</span><span>Segurança do Trabalho</span>'
+      + '<span>espaços reservados para as outras áreas do relatório unificado</span></div>' + tabOS;
+  };
+  const nomeU = u => E(rexUsiCurta(u.usina));
+  const blocoUsina = u => '<details class="n2"><summary>' + linha(cols(nomeU(u), { ...u, cCri: u.cCri.size, cRes: u.cRes.size, velhas: u.velhas.size })) + '</summary>'
+    + '<div class="corpo">' + homeUsina(u) + '</div></details>';
+  const corpoLista = clusterizado
+    ? clusters.map(c => '<details class="n1"><summary>' + linha(cols(E(c.nome) + ' <span class="cli">' + c.us.length + ' usina' + (c.us.length > 1 ? 's' : '') + '</span>', c)) + '</summary>'
+        + '<div class="corpo">' + c.us.map(blocoUsina).join('') + '</div></details>').join('')
+    : usinas.sort(ordem).map(blocoUsina).join('');
+
+  // ── faróis + síntese ──
+  const pSem = pct(TOT.sem.f, TOT.sem.n), pMpm = pct(TOT.MPM.f, TOT.MPM.n);
+  const farol = (v, sub, tit, c) => '<div class="farol ' + c + '"><b>' + v + '</b><small>' + sub + '</small><em>' + tit + '</em></div>';
+  const farois = farol(pSem == null ? '—' : pSem + '%', N(TOT.sem.f) + ' de ' + N(TOT.sem.n) + ' tarefas programadas', 'Plano da semana', cls(pSem))
+    + farol(pMpm == null ? '—' : pMpm + '%', N(TOT.MPM.f) + ' de ' + N(TOT.MPM.n) + ' tarefas do mês', 'MPM de ' + mesNome, cls(pMpm))
+    + ['MPA', 'MPS'].filter(s => TOT[s].n).map(s => farol(pct(TOT[s].f, TOT[s].n) + '%', N(TOT[s].f) + ' de ' + N(TOT[s].n) + ' previstas até a semana', s + ' em ' + anoK, cls(pct(TOT[s].f, TOT[s].n)))).join('')
+    + farol(N(TOT.cRes), N(TOT.cCri) + ' abertas na semana · ' + N(TOT.cAb) + ' em aberto hoje', 'Corretivas resolvidas', 'neu')
+    + (TOT.rCri || TOT.rRes ? farol(N(TOT.rRes), N(TOT.rCri) + ' abertos na semana', 'Religamentos resolvidos', 'neu') : '')
+    + farol(N(TOT.velhas), 'OS abertas há mais de 30 dias', 'Backlog antigo', TOT.velhas ? 'med' : 'ok');
+  const piores = (clusterizado ? clusters : usinas).filter(x => x.sem.n && pct(x.sem.f, x.sem.n) < 85).slice(0, 3);
+  const sint = 'Na semana ' + num + ' (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')' + (parcial ? ', ainda em andamento,' : '')
+    + ' a ' + E(cliente) + (pSem == null ? ' não teve tarefas programadas' : ' executou <b>' + pSem + '%</b> do plano (' + N(TOT.sem.f) + ' de ' + N(TOT.sem.n) + ' tarefas)')
+    + (pMpm != null ? '; a MPM de ' + mesNome + ' está em <b>' + pMpm + '%</b>' : '')
+    + '; ' + N(TOT.cCri) + ' corretivas abertas e <b>' + N(TOT.cRes) + ' resolvidas</b> na semana'
+    + (piores.length ? '; pedem atenção: ' + piores.map(x => '<b>' + E(clusterizado ? x.nome : rexUsiCurta(x.usina)) + '</b> (' + pct(x.sem.f, x.sem.n) + '%)').join(', ') : '') + '.';
+
+  const btn = (k, r, on) => '<button onclick="nivel(' + k + ',this)"' + (on ? ' class="on"' : '') + '>' + r + '</button>';
+  const doc = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>' + E(cliente) + ' · PCM · Semana ' + num + '</title><style>' + REX_CLI_CSS + '</style></head><body>'
+    + '<header><div class="wrap"><div class="kick">GRID CO. · OPERAÇÃO DE ATIVOS · PCM</div>'
+    + '<h1>' + E(cliente) + ' · Semana ' + num + '</h1><div class="meta">Sábado ' + rexDdMm(ini) + ' a sexta ' + rexDdMm(fim) + '/' + fim.slice(0, 4)
+    + (parcial ? ' · <b>semana em andamento</b>' : '') + ' · emitido em ' + new Date().toLocaleString('pt-BR').slice(0, 17).replace(',', '') + '</div></div></header>'
+    + '<div class="wrap"><div class="sint">' + sint + '</div><div class="farois">' + farois + '</div>'
+    + '<div class="ctrl"><span>Abrir até:</span>' + btn(0, 'Resumo', true) + (clusterizado ? btn(1, 'Cluster') : '') + btn(2, 'Usina') + btn(3, 'OS')
+    + '<span>ou clique em cada linha. Ordem: pior aderência ao plano primeiro.</span></div>'
+    + '<div class="lista">' + cab + corpoLista + '</div>'
+    + '<div class="regras"><h4>Como os números são calculados</h4><ul>'
+    + '<li><b>Semana</b> = sábado a sexta. <b>Plano da semana</b> = tarefas com data programada no período; feita = tarefa finalizada no Fracttal.</li>'
+    + '<li>Tarefa não executada em OS já fechada continua <b>pendente</b>: o histórico do que não foi feito é mantido.</li>'
+    + '<li><b>MPM</b> = preventivas mensais do mês da semana. <b>MPT, MPS e MPA</b> = acumulado do ano até a sexta da semana.</li>'
+    + '<li><b>Corretivas e religamentos</b>: ordens distintas abertas e resolvidas dentro da semana. Religamento remoto e zeladoria não entram nas contas.</li>'
+    + '<li><b>Por quê</b> = observação registrada na OS pela equipe de campo.</li>'
+    + '<li>Cores: verde a partir de 85%, âmbar de 60% a 84%, vermelho abaixo de 60%.</li></ul></div>'
+    + '<footer>Fonte: Fracttal (Grid Co. · Gestão PCM, dados de ' + E(String((GESTAO_DB && GESTAO_DB.geradoEm) || '').slice(0, 16).replace('T', ' ')) + ').'
+    + ' Visão salva = retrato da semana no momento da emissão.</footer></div><script>' + REX_CLI_JS + '</' + 'script></body></html>';
+
+  REX_CLI.doc = doc;
+  REX_CLI.nome = String(cliente).replace(/[^\w-]+/g, '_') + '_PCM_Semana_' + num + '_' + ini + '_a_' + fim + '.html';
+  let v = document.getElementById('rex-view');
+  if (!v) { v = document.createElement('div'); v.id = 'rex-view'; document.body.appendChild(v); }
+  v.innerHTML = '<div class="rex-bar"><button class="rex-btn-2" onclick="rexFechar()">&#8592; Voltar ao painel</button>'
+    + '<span>Cliente · ' + E(cliente) + ' · Semana ' + num + ' (sáb ' + rexDdMm(ini) + ' a sex ' + rexDdMm(fim) + ')'
+    + ' · <label style="font-weight:400"><input type="checkbox" id="rex-cli-os" checked> salvar com o nível OS</label></span>'
+    + '<span><button class="rex-btn-2" onclick="rexCliSalvar()">&#128190; Salvar visão (HTML)</button> '
+    + '<button class="rex-btn" onclick="rexCliImprimir()">&#128424; Imprimir / PDF</button></span></div>'
+    + '<iframe id="rex-cli-frame" title="Relatório do cliente" style="display:block;width:100%;height:calc(100vh - 52px);border:0;background:#EEF0F4"></iframe>';
+  document.getElementById('rex-cli-frame').srcdoc = doc;
+  document.body.classList.add('rex-on');
+  window.scrollTo(0, 0);
+}
+// "Salvar visão": baixa o HTML como está na tela (o que estiver aberto vai aberto)
+function rexCliSalvar() {
+  const f = document.getElementById('rex-cli-frame');
+  let html = REX_CLI.doc;
+  try {
+    const d = f.contentDocument;
+    const cl = d.documentElement.cloneNode(true);
+    if (!(document.getElementById('rex-cli-os') || {}).checked) cl.querySelectorAll('details.n3').forEach(x => x.remove());
+    html = '<!DOCTYPE html>' + cl.outerHTML;
+  } catch (e) { /* sem acesso ao iframe: salva o original */ }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+  a.download = REX_CLI.nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function rexCliImprimir() {
+  const f = document.getElementById('rex-cli-frame');
+  try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); }
+}
+
 // ═════════ ABERTURA DA SEMANA (09/10) ═════════════════════════════════════════
 // Supervisor = supervisor da USINA (RESPONSÁVEL O&M da AUXILIAR, mapa
 // "supervisores" do gestao_pcm.json, 07/12/2026). Antes era o responsavel da
