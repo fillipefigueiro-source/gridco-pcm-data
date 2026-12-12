@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-12T18:44:13Z",
+  "geradoEm": "2026-12-12T19:41:44Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7140,
-        "emAberto": 23,
+        "total": 7143,
+        "emAberto": 24,
         "atrasadas": 21,
-        "concluidas30d": 935,
-        "concluidas7d": 228,
-        "naSemanaCorrente": 159
+        "concluidas30d": 937,
+        "concluidas7d": 230,
+        "naSemanaCorrente": 162
       },
       "mttr": {
-        "horas": 8.37,
-        "label": "8h 22min",
-        "amostra": 935
+        "horas": 8.4,
+        "label": "8h 24min",
+        "amostra": 937
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 160,
-          "finalizadas": 161
+          "criadas": 163,
+          "finalizadas": 163
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7140,
-            "emAberto": 23
+            "total": 7143,
+            "emAberto": 24
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 23,
+      "total": 24,
       "atrasadas": 21,
       "porStatus": {
         "naoIniciada": 14,
         "emProgresso": 1,
-        "pausada": 8,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 23
+        "(sem equipe)": 24
       },
       "oss": [
         {
@@ -464,7 +464,7 @@
           "responsavel": "Marcos Duarte ",
           "criadoPor": "GerdesonAraújo",
           "supervisor": "Marcos Duarte ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Thopen - Córrego do Sapucaia 1 - ES] - Religamento do Thopen - Córrego do Sapucaia 1 - ES",
           "criticidade": "",
           "dataProgramada": "2026-12-11",
@@ -477,20 +477,39 @@
           "atrasada": true
         },
         {
-          "osId": "22081",
-          "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
+          "osId": "22084",
+          "ativo": "Thopen - Piracicaba 1 - SP Estrada Mun. Norimar Aparecida Brieda Piracicaba  São Paulo Brasil { THPN-PRB100 }",
           "equipe": "",
-          "responsavel": "Ricardo Silva ",
-          "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Ricardo Silva ",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Felipe  Lima",
           "status": "Não Iniciada",
-          "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+          "tarefa": "[Thopen - Piracicaba 1 - SP] - Religamento do Thopen - Piracicaba 1 - SP",
           "criticidade": "",
           "dataProgramada": "2026-12-12",
           "dataCriacao": "2026-12-12",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22081",
+          "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
+          "equipe": "",
+          "responsavel": "Ricardo Silva ",
+          "criadoPor": "Maria Emanuella de Souza Mota ",
+          "supervisor": "Ricardo Silva ",
+          "status": "Em progresso",
+          "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-12",
+          "dataCriacao": "2026-12-12",
+          "dataInicial": "2026-12-12",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -692,6 +711,26 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "horasAteFechar": 24.0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "21985",
+          "ativo": "RenoGrid - Nova Xavantina 1 - MT Estrada Vicinal Rural, 0 - Rural Nova Xavantina  Mato Grosso  { RNGD-NVX100 }",
+          "equipe": "",
+          "responsavel": "Gabriel Oliveira ",
+          "criadoPor": "GerdesonAraújo",
+          "supervisor": "Gabriel Oliveira ",
+          "status": "Finalizados",
+          "tarefa": "[RenoGrid - Nova Xavantina 1 - MT] - Religamento do RenoGrid - Nova Xavantina 1 - MT",
+          "criticidade": "",
+          "dataProgramada": "2026-12-10",
+          "dataCriacao": "2026-12-10",
+          "dataInicial": "2026-12-10",
+          "dataFinal": "2026-12-12",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 48.0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -912,26 +951,6 @@
           "linkFracttal": "",
           "horasAteAbrir": 144.0,
           "horasAteFechar": 1416.0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "21985",
-          "ativo": "RenoGrid - Nova Xavantina 1 - MT Estrada Vicinal Rural, 0 - Rural Nova Xavantina  Mato Grosso  { RNGD-NVX100 }",
-          "equipe": "",
-          "responsavel": "Gabriel Oliveira ",
-          "criadoPor": "GerdesonAraújo",
-          "supervisor": "Gabriel Oliveira ",
-          "status": "Finalizados",
-          "tarefa": "[RenoGrid - Nova Xavantina 1 - MT] - Religamento do RenoGrid - Nova Xavantina 1 - MT",
-          "criticidade": "",
-          "dataProgramada": "2026-12-10",
-          "dataCriacao": "2026-12-10",
-          "dataInicial": "2026-12-10",
-          "dataFinal": "2026-12-10",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3516,12 +3535,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2778,
+      "historicoTotal": 2780,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6380,
+        "local": 6383,
         "remotoEmAberto": 2,
-        "localEmAberto": 21,
+        "localEmAberto": 22,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -15864,20 +15883,38 @@
   },
   "ossPublicas": [
     {
-      "osId": "22081",
-      "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
+      "osId": "22084",
+      "ativo": "Thopen - Piracicaba 1 - SP Estrada Mun. Norimar Aparecida Brieda Piracicaba  São Paulo Brasil { THPN-PRB100 }",
       "equipe": "",
-      "responsavel": "Ricardo Silva ",
-      "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Ricardo Silva ",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Felipe  Lima",
       "status": "Não Iniciada",
-      "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+      "tarefa": "[Thopen - Piracicaba 1 - SP] - Religamento do Thopen - Piracicaba 1 - SP",
       "criticidade": "",
       "dataProgramada": "2026-12-12",
       "dataCriacao": "2026-12-12",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22081",
+      "ativo": "Cabine 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-CABN2 }",
+      "equipe": "",
+      "responsavel": "Ricardo Silva ",
+      "criadoPor": "Maria Emanuella de Souza Mota ",
+      "supervisor": "Ricardo Silva ",
+      "status": "Em progresso",
+      "tarefa": "[THPN-INP100-CABN2] - Religamento do THPN-INP100-CABN2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-12",
+      "dataCriacao": "2026-12-12",
+      "dataInicial": "2026-12-12",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -15937,7 +15974,7 @@
       "responsavel": "Marcos Duarte ",
       "criadoPor": "GerdesonAraújo",
       "supervisor": "Marcos Duarte ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Thopen - Córrego do Sapucaia 1 - ES] - Religamento do Thopen - Córrego do Sapucaia 1 - ES",
       "criticidade": "",
       "dataProgramada": "2026-12-11",
@@ -20499,10 +20536,10 @@
       "dataProgramada": "2026-12-10",
       "dataCriacao": "2026-12-10",
       "dataInicial": "2026-12-10",
-      "dataFinal": "2026-12-10",
+      "dataFinal": "2026-12-12",
       "linkFracttal": "",
       "horasAteAbrir": 0,
-      "horasAteFechar": 0,
+      "horasAteFechar": 48.0,
       "modalidade": "local",
       "atrasada": false
     },
@@ -22369,8 +22406,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3871,
-  "totalGeral": 10044,
+  "historicoTotal": 3873,
+  "totalGeral": 10047,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
