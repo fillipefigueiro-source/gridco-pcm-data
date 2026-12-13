@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-13T08:32:44Z",
+  "geradoEm": "2026-12-13T10:12:04Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7151,
-        "emAberto": 29,
+        "total": 7153,
+        "emAberto": 31,
         "atrasadas": 29,
         "concluidas30d": 913,
         "concluidas7d": 199,
-        "naSemanaCorrente": 170
+        "naSemanaCorrente": 172
       },
       "mttr": {
         "horas": 8.02,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W50",
-          "criadas": 171,
+          "criadas": 173,
           "finalizadas": 166
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7151,
-            "emAberto": 29
+            "total": 7153,
+            "emAberto": 31
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 29,
+      "total": 31,
       "atrasadas": 29,
       "porStatus": {
-        "naoIniciada": 19,
-        "emProgresso": 0,
+        "naoIniciada": 20,
+        "emProgresso": 1,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 29
+        "(sem equipe)": 31
       },
       "oss": [
         {
@@ -537,14 +537,15 @@
           "responsavel": "Olimpio Lima ",
           "criadoPor": "Rúben Nunes da Silva ",
           "supervisor": "Olimpio Lima ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[GY-IRC100] - Religamento do GY-IRC100",
           "criticidade": "",
           "dataProgramada": "2026-12-12",
           "dataCriacao": "2026-12-12",
-          "dataInicial": "",
+          "dataInicial": "2026-12-13",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -621,6 +622,42 @@
           "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "22100",
+          "ativo": "Inversor 1.9 Huawei     { THPN-NVL200-INVR1.9 }",
+          "equipe": "",
+          "responsavel": "Ronaldo  Silva",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Ronaldo  Silva",
+          "status": "Não Iniciada",
+          "tarefa": "[Inversor 1.9] - Religamento do Inversor 1.9",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22099",
+          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
+          "equipe": "",
+          "responsavel": "Ronaldo  Silva",
+          "criadoPor": " Narcélio Vieira de Sousa ",
+          "supervisor": "Ronaldo  Silva",
+          "status": "Não Iniciada",
+          "tarefa": "[AXIS-MRV100] - Religamento do AXIS-MRV100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         }
       ],
       "ossHistorico": [
@@ -3628,9 +3665,9 @@
       "historicoTotal": 2763,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6391,
+        "local": 6393,
         "remotoEmAberto": 2,
-        "localEmAberto": 27,
+        "localEmAberto": 29,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -15974,6 +16011,40 @@
   },
   "ossPublicas": [
     {
+      "osId": "22100",
+      "ativo": "Inversor 1.9 Huawei     { THPN-NVL200-INVR1.9 }",
+      "equipe": "",
+      "responsavel": "Ronaldo  Silva",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Ronaldo  Silva",
+      "status": "Não Iniciada",
+      "tarefa": "[Inversor 1.9] - Religamento do Inversor 1.9",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22099",
+      "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
+      "equipe": "",
+      "responsavel": "Ronaldo  Silva",
+      "criadoPor": " Narcélio Vieira de Sousa ",
+      "supervisor": "Ronaldo  Silva",
+      "status": "Não Iniciada",
+      "tarefa": "[AXIS-MRV100] - Religamento do AXIS-MRV100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "22098",
       "ativo": "Thopen - Ribeirão Cascalheiras - MT Estrada Municipal, S/N (UFV), Rural, Ribeirão Cascalheira/MT Ribeirão Cascalheira  Mato Grosso Brasil { THPN-RCS100 }",
       "equipe": "",
@@ -16031,14 +16102,15 @@
       "responsavel": "Olimpio Lima ",
       "criadoPor": "Rúben Nunes da Silva ",
       "supervisor": "Olimpio Lima ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[GY-IRC100] - Religamento do GY-IRC100",
       "criticidade": "",
       "dataProgramada": "2026-12-12",
       "dataCriacao": "2026-12-12",
-      "dataInicial": "",
+      "dataInicial": "2026-12-13",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -22567,7 +22639,7 @@
     }
   ],
   "historicoTotal": 3857,
-  "totalGeral": 10055,
+  "totalGeral": 10057,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
