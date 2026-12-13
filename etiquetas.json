@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-13T19:35:10Z",
+  "geradoEm": "2026-12-13T20:24:19Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7170,
-        "emAberto": 30,
+        "total": 7172,
+        "emAberto": 31,
         "atrasadas": 23,
-        "concluidas30d": 931,
-        "concluidas7d": 217,
-        "naSemanaCorrente": 189
+        "concluidas30d": 932,
+        "concluidas7d": 218,
+        "naSemanaCorrente": 191
       },
       "mttr": {
-        "horas": 8.02,
+        "horas": 8.01,
         "label": "8h 1min",
-        "amostra": 931
+        "amostra": 932
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 190,
-          "finalizadas": 184
+          "criadas": 192,
+          "finalizadas": 185
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7170,
-            "emAberto": 30
+            "total": 7172,
+            "emAberto": 31
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 30,
+      "total": 31,
       "atrasadas": 23,
       "porStatus": {
         "naoIniciada": 19,
-        "emProgresso": 1,
+        "emProgresso": 2,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 30
+        "(sem equipe)": 31
       },
       "oss": [
         {
@@ -514,14 +514,14 @@
           "atrasada": true
         },
         {
-          "osId": "22122",
-          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+          "osId": "22125",
+          "ativo": "Thopen - Canarana 2 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN200 }",
           "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Carlos  Godoi",
+          "responsavel": "Marcelo Lino de Souza ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Marcelo Lino de Souza ",
           "status": "Não Iniciada",
-          "tarefa": "[Cabine 1] - Religamento da Cabine 1",
+          "tarefa": "[Thopen - Canarana 2 - MT] - Religamento do Thopen - Canarana 2 - MT",
           "criticidade": "",
           "dataProgramada": "2026-12-13",
           "dataCriacao": "2026-12-13",
@@ -532,20 +532,39 @@
           "atrasada": false
         },
         {
-          "osId": "22121",
-          "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
+          "osId": "22124",
+          "ativo": "Thopen - Canarana 1 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN100 }",
           "equipe": "",
-          "responsavel": "Ricardo Silva ",
+          "responsavel": "Marcelo Lino de Souza ",
           "criadoPor": "LuelySantos",
-          "supervisor": "Ricardo Silva ",
+          "supervisor": "Marcelo Lino de Souza ",
           "status": "Não Iniciada",
-          "tarefa": "[QGBT 2] - Religamento do QGBT 2",
+          "tarefa": "[Thopen - Canarana 1 - MT] - Religamento do Thopen - Canarana 1 - MT",
           "criticidade": "",
           "dataProgramada": "2026-12-13",
           "dataCriacao": "2026-12-13",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22122",
+          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Em progresso",
+          "tarefa": "[Cabine 1] - Religamento da Cabine 1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "2026-12-13",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -659,6 +678,26 @@
           "dataFinal": "2026-12-13",
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22121",
+          "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
+          "equipe": "",
+          "responsavel": "Ricardo Silva ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Ricardo Silva ",
+          "status": "Finalizados",
+          "tarefa": "[QGBT 2] - Religamento do QGBT 2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "2026-12-13",
+          "dataFinal": "2026-12-13",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -3484,26 +3523,6 @@
           "atrasada": false
         },
         {
-          "osId": "14972",
-          "ativo": "Athon - Jacundá 1 - PA Estrada da Areia Branca, s/n Jacundá  Pará Brasil { ATHN-JCD100 }",
-          "equipe": "",
-          "responsavel": "James Chaves ",
-          "criadoPor": "Raphael Vitoriano",
-          "supervisor": "James Chaves ",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-30",
-          "dataCriacao": "2026-09-30",
-          "dataInicial": "2026-10-02",
-          "dataFinal": "2026-10-02",
-          "linkFracttal": "",
-          "horasAteAbrir": 48.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "15044",
           "ativo": "2C - Araputanga 1 - MT  Araputanga  Mato Grosso Brasil { 2C-APG100 }",
           "equipe": "",
@@ -3644,12 +3663,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2781,
+      "historicoTotal": 2782,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6410,
+        "local": 6412,
         "remotoEmAberto": 2,
-        "localEmAberto": 28,
+        "localEmAberto": 29,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -15993,14 +16012,14 @@
   },
   "ossPublicas": [
     {
-      "osId": "22122",
-      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+      "osId": "22125",
+      "ativo": "Thopen - Canarana 2 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN200 }",
       "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Carlos  Godoi",
+      "responsavel": "Marcelo Lino de Souza ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Marcelo Lino de Souza ",
       "status": "Não Iniciada",
-      "tarefa": "[Cabine 1] - Religamento da Cabine 1",
+      "tarefa": "[Thopen - Canarana 2 - MT] - Religamento do Thopen - Canarana 2 - MT",
       "criticidade": "",
       "dataProgramada": "2026-12-13",
       "dataCriacao": "2026-12-13",
@@ -16010,20 +16029,38 @@
       "modalidade": "local"
     },
     {
-      "osId": "22121",
-      "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
+      "osId": "22124",
+      "ativo": "Thopen - Canarana 1 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN100 }",
       "equipe": "",
-      "responsavel": "Ricardo Silva ",
+      "responsavel": "Marcelo Lino de Souza ",
       "criadoPor": "LuelySantos",
-      "supervisor": "Ricardo Silva ",
+      "supervisor": "Marcelo Lino de Souza ",
       "status": "Não Iniciada",
-      "tarefa": "[QGBT 2] - Religamento do QGBT 2",
+      "tarefa": "[Thopen - Canarana 1 - MT] - Religamento do Thopen - Canarana 1 - MT",
       "criticidade": "",
       "dataProgramada": "2026-12-13",
       "dataCriacao": "2026-12-13",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22122",
+      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Em progresso",
+      "tarefa": "[Cabine 1] - Religamento da Cabine 1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "2026-12-13",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -20381,6 +20418,26 @@
       "atrasada": false
     },
     {
+      "osId": "22121",
+      "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
+      "equipe": "",
+      "responsavel": "Ricardo Silva ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Ricardo Silva ",
+      "status": "Finalizados",
+      "tarefa": "[QGBT 2] - Religamento do QGBT 2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "2026-12-13",
+      "dataFinal": "2026-12-13",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22118",
       "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
       "equipe": "",
@@ -22592,30 +22649,10 @@
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
-    },
-    {
-      "osId": "21056",
-      "ativo": "Cabine 1 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN1 }",
-      "equipe": "",
-      "responsavel": "Milton Ramos ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Milton Ramos ",
-      "status": "Finalizados",
-      "tarefa": "[Cabine 1] - UFV: Boituva 18.1 e 18.2 - Religamento de usina",
-      "criticidade": "",
-      "dataProgramada": "2026-12-01",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-01",
-      "dataFinal": "2026-12-01",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3875,
-  "totalGeral": 10074,
+  "historicoTotal": 3876,
+  "totalGeral": 10076,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
