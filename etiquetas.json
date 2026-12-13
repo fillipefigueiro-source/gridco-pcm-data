@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-13T15:26:01Z",
+  "geradoEm": "2026-12-13T16:28:43Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-07 .. 2026-12-13",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7161,
-        "emAberto": 30,
+        "total": 7163,
+        "emAberto": 31,
         "atrasadas": 23,
-        "concluidas30d": 922,
-        "concluidas7d": 208,
-        "naSemanaCorrente": 180
+        "concluidas30d": 923,
+        "concluidas7d": 209,
+        "naSemanaCorrente": 182
       },
       "mttr": {
-        "horas": 8.1,
-        "label": "8h 6min",
-        "amostra": 922
+        "horas": 8.09,
+        "label": "8h 5min",
+        "amostra": 923
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W50",
-          "criadas": 181,
-          "finalizadas": 175
+          "criadas": 183,
+          "finalizadas": 176
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7161,
-            "emAberto": 30
+            "total": 7163,
+            "emAberto": 31
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 30,
+      "total": 31,
       "atrasadas": 23,
       "porStatus": {
-        "naoIniciada": 20,
-        "emProgresso": 0,
+        "naoIniciada": 19,
+        "emProgresso": 2,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 30
+        "(sem equipe)": 31
       },
       "oss": [
         {
@@ -514,14 +514,32 @@
           "atrasada": true
         },
         {
-          "osId": "22108",
-          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+          "osId": "22115",
+          "ativo": "QGBT 1 Sítio Batinga – Distrito de Água Fria Belo Jardim  Pernambuco Brasil { THPN-BJD100-QGBT1 }",
           "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Carlos  Godoi",
+          "responsavel": "Matheus Leite ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Matheus Leite ",
           "status": "Não Iniciada",
-          "tarefa": "[Disjuntor QGBT 1] - Religamento do Disjuntor QGBT 1",
+          "tarefa": "[THPN-BJD100-QGBT1] - Religamento do THPN-BJD100-QGBT1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22113",
+          "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
+          "equipe": "",
+          "responsavel": "Matheus Gois ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Matheus Gois ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-APR100] - Religamento do THPN-APR100",
           "criticidade": "",
           "dataProgramada": "2026-12-13",
           "dataCriacao": "2026-12-13",
@@ -556,14 +574,15 @@
           "responsavel": "Gilson Souza ",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Gilson Souza ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Inversor 1.1] - Religamento do Inversor 1.1",
           "criticidade": "",
           "dataProgramada": "2026-12-13",
           "dataCriacao": "2026-12-13",
-          "dataInicial": "",
+          "dataInicial": "2026-12-13",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -574,14 +593,15 @@
           "responsavel": "Gilson Souza ",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Gilson Souza ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[CPP100-INVR1.2] - Religamento do CPP100-INVR1.2",
           "criticidade": "",
           "dataProgramada": "2026-12-13",
           "dataCriacao": "2026-12-13",
-          "dataInicial": "",
+          "dataInicial": "2026-12-13",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -658,6 +678,26 @@
           "dataFinal": "2026-12-13",
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22108",
+          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[Disjuntor QGBT 1] - Religamento do Disjuntor QGBT 1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-13",
+          "dataCriacao": "2026-12-13",
+          "dataInicial": "2026-12-13",
+          "dataFinal": "2026-12-13",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -2503,26 +2543,6 @@
           "atrasada": false
         },
         {
-          "osId": "14924",
-          "ativo": "Thopen - Canarana 1 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN100 }",
-          "equipe": "",
-          "responsavel": "Marcelo Lino de Souza ",
-          "criadoPor": "GerdesonAraújo",
-          "supervisor": "Marcelo Lino de Souza ",
-          "status": "Finalizados",
-          "tarefa": "[Thopen - Canarana 1 - MT] - Religamento do Thopen - Canarana 1 - MT",
-          "criticidade": "",
-          "dataProgramada": "2026-09-29",
-          "dataCriacao": "2026-09-29",
-          "dataInicial": "2026-10-13",
-          "dataFinal": "2026-10-13",
-          "linkFracttal": "",
-          "horasAteAbrir": 336.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "16129",
           "ativo": "2C - Araputanga 1 - MT  Araputanga  Mato Grosso Brasil { 2C-APG100 }",
           "equipe": "",
@@ -3643,12 +3663,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2772,
+      "historicoTotal": 2773,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6401,
+        "local": 6403,
         "remotoEmAberto": 2,
-        "localEmAberto": 28,
+        "localEmAberto": 29,
         "pctRemoto": 11,
         "alerta": true
       },
@@ -15992,14 +16012,31 @@
   },
   "ossPublicas": [
     {
-      "osId": "22108",
-      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+      "osId": "22115",
+      "ativo": "QGBT 1 Sítio Batinga – Distrito de Água Fria Belo Jardim  Pernambuco Brasil { THPN-BJD100-QGBT1 }",
       "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Carlos  Godoi",
+      "responsavel": "Matheus Leite ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Matheus Leite ",
       "status": "Não Iniciada",
-      "tarefa": "[Disjuntor QGBT 1] - Religamento do Disjuntor QGBT 1",
+      "tarefa": "[THPN-BJD100-QGBT1] - Religamento do THPN-BJD100-QGBT1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22113",
+      "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
+      "equipe": "",
+      "responsavel": "Matheus Gois ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Matheus Gois ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-APR100] - Religamento do THPN-APR100",
       "criticidade": "",
       "dataProgramada": "2026-12-13",
       "dataCriacao": "2026-12-13",
@@ -16032,14 +16069,15 @@
       "responsavel": "Gilson Souza ",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Gilson Souza ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Inversor 1.1] - Religamento do Inversor 1.1",
       "criticidade": "",
       "dataProgramada": "2026-12-13",
       "dataCriacao": "2026-12-13",
-      "dataInicial": "",
+      "dataInicial": "2026-12-13",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -16049,14 +16087,15 @@
       "responsavel": "Gilson Souza ",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Gilson Souza ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[CPP100-INVR1.2] - Religamento do CPP100-INVR1.2",
       "criticidade": "",
       "dataProgramada": "2026-12-13",
       "dataCriacao": "2026-12-13",
-      "dataInicial": "",
+      "dataInicial": "2026-12-13",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -20379,6 +20418,26 @@
       "atrasada": false
     },
     {
+      "osId": "22108",
+      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[Disjuntor QGBT 1] - Religamento do Disjuntor QGBT 1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-13",
+      "dataCriacao": "2026-12-13",
+      "dataInicial": "2026-12-13",
+      "dataFinal": "2026-12-13",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22105",
       "ativo": "SKID 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-SKID2 }",
       "equipe": "",
@@ -22587,29 +22646,10 @@
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
-    },
-    {
-      "osId": "21002",
-      "ativo": "Estrutura Trackers Sítio Serrote, s/n - Setor C, Zona Rural Trairi  Ceará Brasil { GDEN-GJR100-ETKR1 }",
-      "equipe": "",
-      "responsavel": "Felipe Xavier ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Felipe Xavier ",
-      "status": "Finalizados",
-      "tarefa": "[Estrutura Trackers] - Efetuar registros dos Tracker parados devido a alarme STI/parametrização",
-      "criticidade": "",
-      "dataProgramada": "2026-12-02",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-04",
-      "dataFinal": "2026-12-04",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3866,
-  "totalGeral": 10065,
+  "historicoTotal": 3867,
+  "totalGeral": 10067,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
