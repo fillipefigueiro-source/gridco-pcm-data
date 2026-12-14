@@ -278,6 +278,7 @@ regras = [
     'usinas de teste fora.',
     'Responsável = designado da OS no Fracttal · Gestor de Contrato = gestor do contrato da usina · '
     'Supervisor = Responsável O&M da usina (cadastro da BD_Operacoes / AUXILIAR).',
+    'Handovers: mesma régua da MPM (todas as tarefas da OS de handover, histórico inclusive; em andamento primeiro, depois fechadas com pendência, concluídos por último).',
     'MPM mensal: conta cada TAREFA. Se a OS foi fechada com tarefa não executada, a tarefa continua pendente no mês dela (histórico); OS com * = tem tarefa não executada.',
     'Preencham só a coluna amarela "%s"; o resto é regravado a cada atualização (diária, 6h, e sexta 12h).' % OBS_COL,
 ]
@@ -432,25 +433,76 @@ aba('MPAS atrasadas (usina)',
      for u, e in mus],
     [28, 14, 10, 20, 13, 13, 22, 18, 18], chaves=[curta(u) for u, _ in mus])
 
+def resps(oss, prim=()):
+    """Responsáveis distintos das OS (as de prim primeiro)."""
+    out = []
+    for o in sorted((o for o in oss if o), key=lambda o: (o not in prim, o)):
+        r_ = resp_de(o)
+        if r_ and r_ not in out:
+            out.append(r_)
+    return ', '.join(out)
+
+
 # ── Handovers ────────────────────────────────────────────────────────
-HU = defaultdict(lambda: dict(n=0, atr=0, dias=0, oss=defaultdict(int), sup=''))
-for t in AB:
-    if is_ho(t):
-        e = HU[t['usina']]
-        e['n'] += 1
-        if t.get('atrasado'):
-            e['atr'] += 1
-        e['dias'] = max(e['dias'], t.get('dias') or 0)
-        e['oss'][t['os']] += 1
-        e['sup'] = t.get('responsavel') or ''
-hus = sorted(HU.items(), key=lambda kv: -kv[1]['dias'])
+# 14/12/2026 (Fabrício): igual à MPM mensal. Conta TODAS as tarefas das OS de handover
+# (histórico inclusive); tarefa não executada em OS fechada continua pendente.
+HU = defaultdict(lambda: dict(n=0, ok=0, atr=0, dias=0, oss=set(), os_ab=set(), os_viva=set(),
+                              st=set(), cri='', sup=''))
+for t in T:
+    if not is_ho(t):
+        continue
+    e = HU[t['usina']]
+    o = str(t.get('os') or '').strip()
+    e['n'] += 1
+    e['oss'].add(o)
+    st = str(t.get('osStatus', '')).strip()
+    e['st'].add(st)
+    if st.lower() not in FECH:
+        e['os_viva'].add(o)
+    if not t.get('aberta'):
+        e['ok'] += 1
+    else:
+        e['os_ab'].add(o)
+        if st.lower() not in FECH:
+            if t.get('atrasado'):
+                e['atr'] += 1
+            e['dias'] = max(e['dias'], t.get('dias') or 0)
+    c = str(t.get('criacao') or '')[:10]
+    if c and (not e['cri'] or c < e['cri']):
+        e['cri'] = c
+    e['sup'] = t.get('responsavel') or e['sup']
+
+
+def ho_sit(e):
+    if e['os_viva']:
+        return 'Em andamento'
+    return 'Fechada com pendência' if e['ok'] < e['n'] else 'Concluído'
+
+
+ORD_SIT = {'Em andamento': 0, 'Fechada com pendência': 1, 'Concluído': 2}
+hus = sorted(HU.items(), key=lambda kv: (ORD_SIT[ho_sit(kv[1])],
+                                         kv[1]['ok'] / kv[1]['n'] if kv[1]['n'] else 1,
+                                         -kv[1]['dias']))
+
+
+def ho_os(e):
+    _os = sorted((o for o in e['oss'] if o), key=lambda o: (o not in e['os_ab'], o))
+    return ', '.join(o + ('*' if o in e['os_ab'] else '') for o in _os)
+
+
+def ddmm(d):
+    return '%s/%s/%s' % (d[8:10], d[5:7], d[:4]) if len(d) == 10 else ''
+
+
 aba('Handovers',
-    ['Usina', 'Cliente', 'OS', 'Tarefas', 'Atrasadas', 'Mais antiga (d)', 'Responsável',
-     'Gestor de Contrato', 'Supervisor'],
-    [[curta(u), cli(u), ' / '.join(sorted(e['oss'])), e['n'], e['atr'], e['dias'],
-      resp_de(max(e['oss'], key=e['oss'].get)), e['sup'], sup_de(u)]
+    ['Usina', 'Cliente', 'OS (* = com pendência)', 'Situação', 'Aberta em', 'Tarefas',
+     'Concluídas', 'Pendentes', '% cumprimento', 'Atrasadas', 'Mais antiga (d)',
+     'Responsável', 'Gestor de Contrato', 'Supervisor'],
+    [[curta(u), cli(u), ho_os(e), ho_sit(e), ddmm(e['cri']), e['n'], e['ok'], e['n'] - e['ok'],
+      round(100.0 * e['ok'] / e['n']) if e['n'] else 0, e['atr'], e['dias'],
+      resps(e['oss'], e['os_ab']), e['sup'], sup_de(u)]
      for u, e in hus],
-    [30, 13, 14, 9, 10, 13, 22, 18, 18], chaves=[curta(u) for u, _ in hus])
+    [30, 13, 16, 20, 11, 9, 11, 10, 13, 10, 13, 22, 18, 18], chaves=[curta(u) for u, _ in hus])
 
 # ── Backlog detalhado ────────────────────────────────────────────────
 det, chaves = [], []
@@ -491,15 +543,6 @@ def concluida(t):
     # tarefa não executada continua pendente no mês dela, para guardar o histórico.
     return not t.get('aberta')
 
-
-def resps(oss, prim=()):
-    """Responsáveis distintos das OS (as de prim primeiro)."""
-    out = []
-    for o in sorted((o for o in oss if o), key=lambda o: (o not in prim, o)):
-        r_ = resp_de(o)
-        if r_ and r_ not in out:
-            out.append(r_)
-    return ', '.join(out)
 
 
 MPM = defaultdict(lambda: defaultdict(lambda: dict(n=0, ok=0, cli='', clu='', sup='', os=set(), os_ab=set())))
