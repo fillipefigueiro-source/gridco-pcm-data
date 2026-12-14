@@ -1,31 +1,26 @@
 {
-  "geradoEm": "2026-12-13T22:33:02Z",
+  "geradoEm": "2026-12-14T00:04:41Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
-  "semana": "2026-12-07 .. 2026-12-13",
+  "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
     "religamentos": {
       "label": "Religamentos",
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7176,
+        "total": 7177,
         "emAberto": 32,
-        "atrasadas": 23,
-        "concluidas30d": 935,
-        "concluidas7d": 221,
-        "naSemanaCorrente": 195
+        "atrasadas": 32,
+        "concluidas30d": 909,
+        "concluidas7d": 189,
+        "naSemanaCorrente": 0
       },
       "mttr": {
-        "horas": 8.16,
-        "label": "8h 10min",
-        "amostra": 935
+        "horas": 8.32,
+        "label": "8h 19min",
+        "amostra": 909
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W47",
-          "criadas": 210,
-          "finalizadas": 202
-        },
         {
           "semana": "W48",
           "criadas": 232,
@@ -38,15 +33,20 @@
         },
         {
           "semana": "W50",
-          "criadas": 196,
-          "finalizadas": 187
+          "criadas": 197,
+          "finalizadas": 188
+        },
+        {
+          "semana": "W51",
+          "criadas": 0,
+          "finalizadas": 1
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7176,
+            "total": 7177,
             "emAberto": 32
           }
         ],
@@ -79,7 +79,7 @@
         ]
       },
       "total": 32,
-      "atrasadas": 23,
+      "atrasadas": 32,
       "porStatus": {
         "naoIniciada": 19,
         "emProgresso": 3,
@@ -529,7 +529,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22125",
@@ -547,7 +547,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22124",
@@ -565,7 +565,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22122",
@@ -584,7 +584,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22120",
@@ -603,7 +603,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22115",
@@ -621,7 +621,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22103",
@@ -639,7 +639,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22102",
@@ -658,7 +658,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22100",
@@ -677,7 +677,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         }
       ],
       "ossHistorico": [
@@ -3682,10 +3682,10 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2785,
+      "historicoTotal": 2762,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6416,
+        "local": 6417,
         "remotoEmAberto": 2,
         "localEmAberto": 30,
         "pctRemoto": 11,
@@ -3912,21 +3912,16 @@
         "total": 1190,
         "emAberto": 113,
         "atrasadas": 75,
-        "concluidas30d": 151,
-        "concluidas7d": 46,
-        "naSemanaCorrente": 59
+        "concluidas30d": 143,
+        "concluidas7d": 45,
+        "naSemanaCorrente": 46
       },
       "mttr": {
-        "horas": 309.62,
-        "label": "12d 21h",
-        "amostra": 151
+        "horas": 321.23,
+        "label": "13d 9h",
+        "amostra": 143
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W47",
-          "criadas": 10,
-          "finalizadas": 19
-        },
         {
           "semana": "W48",
           "criadas": 64,
@@ -3941,6 +3936,11 @@
           "semana": "W50",
           "criadas": 53,
           "finalizadas": 45
+        },
+        {
+          "semana": "W51",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -8778,7 +8778,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 372
+      "historicoTotal": 368
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -8788,21 +8788,16 @@
         "total": 221,
         "emAberto": 12,
         "atrasadas": 12,
-        "concluidas30d": 34,
+        "concluidas30d": 33,
         "concluidas7d": 12,
-        "naSemanaCorrente": 9
+        "naSemanaCorrente": 0
       },
       "mttr": {
-        "horas": 269.65,
-        "label": "11d 5h",
-        "amostra": 34
+        "horas": 275.64,
+        "label": "11d 11h",
+        "amostra": 33
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W47",
-          "criadas": 10,
-          "finalizadas": 4
-        },
         {
           "semana": "W48",
           "criadas": 6,
@@ -8817,6 +8812,11 @@
           "semana": "W50",
           "criadas": 4,
           "finalizadas": 12
+        },
+        {
+          "semana": "W51",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -10290,28 +10290,9 @@
           "horasAteAbrir": 48.0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "13321",
-          "ativo": "Axis - Petrolina 3 - PE  Petrolina  Pernambuco Brasil { AXIS-PTL300 }",
-          "equipe": "",
-          "responsavel": "Rodrigo  Silva",
-          "criadoPor": "Davi Damasceno",
-          "supervisor": "Rodrigo  Silva",
-          "status": "Finalizada",
-          "tarefa": "Abertura de chamado para garantia [Testes em Campo]",
-          "criticidade": "",
-          "dataProgramada": "2026-09-09",
-          "dataCriacao": "2026-09-09",
-          "dataInicial": "2026-09-11",
-          "dataFinal": "2026-09-14",
-          "linkFracttal": "",
-          "horasAteAbrir": 48.0,
-          "horasAteFechar": 72.0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 65
+      "historicoTotal": 64
     },
     "performance": {
       "label": "Performance",
@@ -10321,21 +10302,16 @@
         "total": 1270,
         "emAberto": 49,
         "atrasadas": 45,
-        "concluidas30d": 211,
+        "concluidas30d": 195,
         "concluidas7d": 47,
-        "naSemanaCorrente": 31
+        "naSemanaCorrente": 5
       },
       "mttr": {
-        "horas": 204.63,
-        "label": "8d 12h",
-        "amostra": 211
+        "horas": 202.58,
+        "label": "8d 10h",
+        "amostra": 195
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W47",
-          "criadas": 24,
-          "finalizadas": 35
-        },
         {
           "semana": "W48",
           "criadas": 72,
@@ -10350,6 +10326,11 @@
           "semana": "W50",
           "criadas": 26,
           "finalizadas": 47
+        },
+        {
+          "semana": "W51",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -14095,7 +14076,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 581
+      "historicoTotal": 573
     },
     "engenharia": {
       "label": "Engenharia",
@@ -14105,21 +14086,16 @@
         "total": 223,
         "emAberto": 23,
         "atrasadas": 23,
-        "concluidas30d": 27,
+        "concluidas30d": 26,
         "concluidas7d": 1,
-        "naSemanaCorrente": 4
+        "naSemanaCorrente": 0
       },
       "mttr": {
-        "horas": 431.11,
-        "label": "17d 23h",
-        "amostra": 27
+        "horas": 447.69,
+        "label": "18d 15h",
+        "amostra": 26
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W47",
-          "criadas": 8,
-          "finalizadas": 6
-        },
         {
           "semana": "W48",
           "criadas": 4,
@@ -14134,6 +14110,11 @@
           "semana": "W50",
           "criadas": 0,
           "finalizadas": 1
+        },
+        {
+          "semana": "W51",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -22688,8 +22669,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3879,
-  "totalGeral": 10080,
+  "historicoTotal": 3843,
+  "totalGeral": 10081,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
