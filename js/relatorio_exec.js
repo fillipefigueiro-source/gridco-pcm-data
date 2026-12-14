@@ -1198,6 +1198,10 @@ h1{margin:4px 0 6px;font-size:30px;line-height:1.1}.meta{color:#C9C6D8;font-size
 .farol{background:#fff;border-radius:12px;padding:12px 14px;border-top:5px solid #C9C6D8;display:flex;flex-direction:column;gap:1px}
 .farol b{font-size:32px;line-height:1.05}.farol small{color:#6B6880;font-size:12.5px;min-height:30px}.farol em{font-style:normal;font-weight:700;font-size:14px;margin-top:4px}
 .farol.ok{border-color:#6BA81E}.farol.med{border-color:#E0A21B}.farol.crit{border-color:#C8372D}.farol.neu,.farol.nd{border-color:#191528}
+.farol.tri{grid-column:span 2;min-width:0}.farol.tri .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.farol.tri .tr div{display:flex;flex-direction:column;gap:1px;padding-right:8px;border-right:1px solid #E6E4EE}.farol.tri .tr div:last-child{border-right:0}
+.farol.tri b.ok{color:#4E7D12}.farol.tri b.med{color:#B9770E}.farol.tri b.crit{color:#C8372D}.farol.tri b.nd{color:#6B6880}
+.farol.tri em{margin-top:0}.etq.fp{background:#E9E6F5;color:#4A3F8C}
 .farol.ok b{color:#4E7D12}.farol.med b{color:#B9770E}.farol.crit b{color:#C8372D}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13.5px;color:#504C63}
 .ctrl button{font:inherit;font-weight:700;border:1.5px solid #191528;background:#fff;color:#191528;border-radius:999px;padding:5px 14px;cursor:pointer}
@@ -1269,15 +1273,27 @@ async function rexGerarCliente() {
     let u = U.get(t.usina);
     if (!u) {
       u = { usina: t.usina, clu: rexClu(t.cluster), cluNome: String(t.cluster || '—').trim(),
-            sem: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
+            sem: { n: 0, f: 0 }, fora: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
             cCri: new Set(), cRes: new Set(), rCri: new Set(), rRes: new Set(), cAb: new Set(), velhas: new Set(), osSem: new Map() };
       U.set(t.usina, u);
     }
     const fin = rexFin(t), dp = String(t.dataProg || '').slice(0, 10), os = String(t.os);
-    if (dp >= ini && dp <= fim) {                        // plano da semana (sáb→sex)
-      u.sem.n++; if (fin) u.sem.f++;
-      const o = u.osSem.get(os) || { os, tipo: t.tipo || '', ts: [], f: 0, obs: '', dp, idWO: t.idWO, url: t.url };
+    // DENTRO x FORA do plano (14/12/2026, Fabrício). Mesma régua do relatório interno,
+    // com o corte no início da janela (sábado): dentro = programada na semana e criada
+    // antes dela (preventiva é sempre plano). Fora = surgiu na semana (criada nela e
+    // programada para ela) ou foi executada na semana sem estar programada; feita =
+    // finalizada dentro da semana. Geral = dentro + fora.
+    const noSem = dp >= ini && dp <= fim;
+    const finSem = fin && rexRange(t.dataFinal, ini, fim);
+    const fimAntes = fin && String(t.dataFinal || '').slice(0, 10) < ini;
+    const fora = rexGrupoBd(t.tipo) !== 'Preventivas'
+      && ((noSem && rexRange(t.criacao, ini, fim) && !fimAntes) || (!noSem && finSem));
+    if (fora) { u.fora.n++; if (finSem) u.fora.f++; }
+    else if (noSem) { u.sem.n++; if (fin) u.sem.f++; }
+    if (noSem) {                                         // OS programadas na semana (sáb→sex)
+      const o = u.osSem.get(os) || { os, tipo: t.tipo || '', ts: [], f: 0, obs: '', dp, idWO: t.idWO, url: t.url, fp: fora };
       o.ts.push(t); if (fin) o.f++; if (!o.obs && t.obs) o.obs = String(t.obs); if (dp < o.dp) o.dp = dp;
+      if (!fora) o.fp = false;
       u.osSem.set(os, o);
     }
     const s = rexEhMpm(t) ? 'MPM' : sigla(t);
@@ -1289,10 +1305,10 @@ async function rexGerarCliente() {
     if (rexAbertaViva(t) && (t.dias || 0) > 30) u.velhas.add(os);
   });
   const agg = us => {
-    const z = { sem: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
+    const z = { sem: { n: 0, f: 0 }, fora: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
                 cCri: 0, cRes: 0, rCri: 0, rRes: 0, cAb: 0, velhas: 0 };
     us.forEach(u => {
-      ['sem', 'MPM', 'MPT', 'MPS', 'MPA'].forEach(k => { z[k].n += u[k].n; z[k].f += u[k].f; });
+      ['sem', 'fora', 'MPM', 'MPT', 'MPS', 'MPA'].forEach(k => { z[k].n += u[k].n; z[k].f += u[k].f; });
       ['cCri', 'cRes', 'rCri', 'rRes', 'cAb', 'velhas'].forEach(k => { z[k] += u[k].size; });
     });
     return z;
@@ -1323,7 +1339,7 @@ async function rexGerarCliente() {
     + cols.map(c => '<span class="c">' + c + '</span>').join('') + '</div>';
   const cols = (nome, z) => [nome, cPlano(z.sem), cFr(z.MPM), cFr(z.MPA),
     N(z.cCri) + ' abertas · ' + N(z.cRes) + ' resolvidas', z.velhas ? '<b class="pc crit">' + N(z.velhas) + '</b>' : '<span class="pc nd">0</span>'];
-  const cab = linha([clusterizado ? 'Cluster › usina' : 'Usina', 'Plano da semana <small>feitas/programadas</small>',
+  const cab = linha([clusterizado ? 'Cluster › usina' : 'Usina', 'Dentro do plano <small>feitas/programadas</small>',
     'MPM ' + mesNome, 'MPA ' + anoK + ' <small>até a semana</small>', 'Corretivas na semana', 'OS +30 d'], 'cab');
   const etq = (f, n) => f === n ? '<span class="etq ok">FEITA</span>' : f ? '<span class="etq med">' + f + ' de ' + n + ' feitas</span>'
                                                                          : '<span class="etq crit">NÃO FEITA</span>';
@@ -1331,9 +1347,11 @@ async function rexGerarCliente() {
     + '</td><td class="n"><span class="pc ' + cls(pct(o.f, o.n)) + '">' + pct(o.f, o.n) + '%</span></td></tr>' : '';
   const homeUsina = u => {
     const oss = Array.from(u.osSem.values()).sort((a, b) => a.dp.localeCompare(b.dp) || a.os.localeCompare(b.os));
-    const atras = oss.filter(o => o.f < o.ts.length).sort((a, b) => (a.f / a.ts.length) - (b.f / b.ts.length) || a.dp.localeCompare(b.dp));
+    const atras = oss.filter(o => !o.fp && o.f < o.ts.length).sort((a, b) => (a.f / a.ts.length) - (b.f / b.ts.length) || a.dp.localeCompare(b.dp));
     const pf = '<table class="pf">'
-      + linhaPf('Plano da semana (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')', u.sem)
+      + linhaPf('Dentro do plano (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')', u.sem)
+      + linhaPf('Fora do plano <small>surgiu ou foi feito na semana sem estar programado</small>', u.fora)
+      + (u.fora.n ? linhaPf('<b>Semana geral</b> <small>dentro + fora do plano</small>', { n: u.sem.n + u.fora.n, f: u.sem.f + u.fora.f }) : '')
       + linhaPf('MPM de ' + mesNome, u.MPM)
       + ['MPT', 'MPS', 'MPA'].map(s => linhaPf(s + ' em ' + anoK, u[s], ' previstas até a semana')).join('')
       + '<tr><td>Corretivas na semana</td><td class="n">' + N(u.cCri.size) + ' abertas · ' + N(u.cRes.size) + ' resolvidas</td><td></td></tr>'
@@ -1354,7 +1372,8 @@ async function rexGerarCliente() {
         + '<col style="width:11%"><col style="width:9%"><col style="width:16%"><col><col style="width:15%"></colgroup>'
         + '<tr><th>OS</th><th>Data</th><th>Tipo</th><th>Tarefas</th><th>Situação</th></tr>'
         + oss.map(o => '<tr><td><b>' + E(o.os) + '</b></td><td>' + rexDdMm(o.dp) + '</td><td>' + E(o.tipo) + '</td><td>'
-          + E(rexSwItens(o.ts, 90)) + (o.ts.length > 1 ? ' <span class="fr">· ' + o.ts.length + ' tarefas</span>' : '') + '</td><td>'
+          + E(rexSwItens(o.ts, 90)) + (o.ts.length > 1 ? ' <span class="fr">· ' + o.ts.length + ' tarefas</span>' : '')
+          + (o.fp ? ' <span class="etq fp">fora do plano</span>' : '') + '</td><td>'
           + etq(o.f, o.ts.length) + '</td></tr>').join('') + '</table></details>' : '';
     return '<div class="home"><div class="box"><h5>PREVISTO × FEITO</h5>' + pf + '</div>'
       + '<div class="box"><h5>O QUE FICOU PARA TRÁS NA SEMANA E POR QUÊ</h5>' + why + '</div></div>'
@@ -1372,7 +1391,14 @@ async function rexGerarCliente() {
   // ── faróis + síntese ──
   const pSem = pct(TOT.sem.f, TOT.sem.n), pMpm = pct(TOT.MPM.f, TOT.MPM.n);
   const farol = (v, sub, tit, c) => '<div class="farol ' + c + '"><b>' + v + '</b><small>' + sub + '</small><em>' + tit + '</em></div>';
-  const farois = farol(pSem == null ? '—' : pSem + '%', N(TOT.sem.f) + ' de ' + N(TOT.sem.n) + ' tarefas programadas', 'Plano da semana', cls(pSem))
+  const GER = { n: TOT.sem.n + TOT.fora.n, f: TOT.sem.f + TOT.fora.f };
+  const pFora = pct(TOT.fora.f, TOT.fora.n), pGer = pct(GER.f, GER.n);
+  const sub3 = (p, o, rot, leg) => '<div><b class="' + cls(p) + '">' + (p == null ? '—' : p + '%') + '</b><em>' + rot + '</em>'
+    + '<small>' + N(o.f) + ' de ' + N(o.n) + ' ' + leg + '</small></div>';
+  const farois = '<div class="farol tri ' + cls(pGer) + '"><div class="tr">'
+    + sub3(pSem, TOT.sem, 'Dentro do plano', 'tarefas programadas')
+    + sub3(pFora, TOT.fora, 'Fora do plano', 'surgidas ou feitas sem programação')
+    + sub3(pGer, GER, 'Semana geral', 'dentro + fora do plano') + '</div></div>'
     + farol(pMpm == null ? '—' : pMpm + '%', N(TOT.MPM.f) + ' de ' + N(TOT.MPM.n) + ' tarefas do mês', 'MPM de ' + mesNome, cls(pMpm))
     + ['MPA', 'MPS'].filter(s => TOT[s].n).map(s => farol(pct(TOT[s].f, TOT[s].n) + '%', N(TOT[s].f) + ' de ' + N(TOT[s].n) + ' previstas até a semana', s + ' em ' + anoK, cls(pct(TOT[s].f, TOT[s].n)))).join('')
     + farol(N(TOT.cRes), N(TOT.cCri) + ' abertas na semana · ' + N(TOT.cAb) + ' em aberto hoje', 'Corretivas resolvidas', 'neu')
@@ -1381,6 +1407,7 @@ async function rexGerarCliente() {
   const piores = (clusterizado ? clusters : usinas).filter(x => x.sem.n && pct(x.sem.f, x.sem.n) < 85).slice(0, 3);
   const sint = 'Na semana ' + num + ' (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')' + (parcial ? ', ainda em andamento,' : '')
     + ' a ' + E(cliente) + (pSem == null ? ' não teve tarefas programadas' : ' executou <b>' + pSem + '%</b> do plano (' + N(TOT.sem.f) + ' de ' + N(TOT.sem.n) + ' tarefas)')
+    + (pFora != null ? ', resolveu <b>' + pFora + '%</b> do que surgiu fora do plano (' + N(TOT.fora.f) + ' de ' + N(TOT.fora.n) + ') e fechou com <b>' + pGer + '%</b> na semana geral' : '')
     + (pMpm != null ? '; a MPM de ' + mesNome + ' está em <b>' + pMpm + '%</b>' : '')
     + '; ' + N(TOT.cCri) + ' corretivas abertas e <b>' + N(TOT.cRes) + ' resolvidas</b> na semana'
     + (piores.length ? '; pedem atenção: ' + piores.map(x => '<b>' + E(clusterizado ? x.nome : rexUsiCurta(x.usina)) + '</b> (' + pct(x.sem.f, x.sem.n) + '%)').join(', ') : '') + '.';
@@ -1396,7 +1423,8 @@ async function rexGerarCliente() {
     + '<span>ou clique em cada linha. Ordem: pior aderência ao plano primeiro.</span></div>'
     + '<div class="lista">' + cab + corpoLista + '</div>'
     + '<div class="regras"><h4>Como os números são calculados</h4><ul>'
-    + '<li><b>Semana</b> = sábado a sexta. <b>Plano da semana</b> = tarefas com data programada no período; feita = tarefa finalizada no Fracttal.</li>'
+    + '<li><b>Semana</b> = sábado a sexta. <b>Dentro do plano</b> = tarefas programadas para o período e criadas antes dele (preventivas sempre contam no plano); feita = tarefa finalizada no Fracttal.</li>'
+    + '<li><b>Fora do plano</b> = o que surgiu na semana (criado e programado dentro dela) ou foi executado na semana sem estar programado, como corretivas e religamentos; feita = finalizada dentro da semana. <b>Semana geral</b> = dentro + fora do plano.</li>'
     + '<li>Tarefa não executada em OS já fechada continua <b>pendente</b>: o histórico do que não foi feito é mantido.</li>'
     + '<li><b>MPM</b> = preventivas mensais do mês da semana. <b>MPT, MPS e MPA</b> = acumulado do ano até a sexta da semana.</li>'
     + '<li><b>Corretivas e religamentos</b>: ordens distintas abertas e resolvidas dentro da semana. Religamento remoto e zeladoria não entram nas contas.</li>'
