@@ -1201,7 +1201,16 @@ h1{margin:4px 0 6px;font-size:30px;line-height:1.1}.meta{color:#C9C6D8;font-size
 .farol.tri{grid-column:span 2;min-width:0}.farol.tri .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .farol.tri .tr div{display:flex;flex-direction:column;gap:1px;padding-right:8px;border-right:1px solid #E6E4EE}.farol.tri .tr div:last-child{border-right:0}
 .farol.tri b.ok{color:#4E7D12}.farol.tri b.med{color:#B9770E}.farol.tri b.crit{color:#C8372D}.farol.tri b.nd{color:#6B6880}
-.farol.tri em{margin-top:0}.etq.fp{background:#E9E6F5;color:#4A3F8C}
+.farol.tri em{margin-top:0}
+.farol[onclick],.farol.tri .tr div[onclick]{cursor:pointer;transition:box-shadow .15s,transform .15s}
+.farol[onclick]:hover,.farol.tri .tr div[onclick]:hover{box-shadow:0 2px 10px rgba(25,21,40,.14)}
+.farol.sel{box-shadow:0 0 0 2px #191528}.farol.tri .tr div.sel{background:#F1F0F7;border-radius:8px;box-shadow:none}
+.farol.tri .tr div{padding:4px 8px 4px 4px}
+.dica{font-size:12px;color:#6B6880;margin:-2px 0 10px}
+section.det{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;border:1px solid #E4E4EC}
+section.det .dh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}section.det h4{margin:0;font-size:16px}
+section.det .dh button{margin-left:auto;border:1px solid #C9C6D8;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+@media print{.dica,section.det[hidden]{display:none}}.etq.fp{background:#E9E6F5;color:#4A3F8C}
 .farol.ok b{color:#4E7D12}.farol.med b{color:#B9770E}.farol.crit b{color:#C8372D}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13.5px;color:#504C63}
 .ctrl button{font:inherit;font-weight:700;border:1.5px solid #191528;background:#fff;color:#191528;border-radius:999px;padding:5px 14px;cursor:pointer}
@@ -1251,6 +1260,14 @@ function nivel(k, btn) {
   todos(1).forEach(d => d.open = k >= 1); todos(2).forEach(d => d.open = k >= 2); todos(3).forEach(d => d.open = k >= 3);
   document.querySelectorAll('.ctrl button').forEach(b => b.classList.toggle('on', b === btn));
 }
+function det(id, el) {
+  const s = document.getElementById('det-' + id);
+  if (!s) return;
+  const abrir = s.hidden;
+  document.querySelectorAll('section.det').forEach(x => { x.hidden = true; });
+  document.querySelectorAll('.farois .sel').forEach(x => x.classList.remove('sel'));
+  if (abrir) { s.hidden = false; if (el) el.classList.add('sel'); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
 `;
 
 async function rexGerarCliente() {
@@ -1269,6 +1286,15 @@ async function rexGerarCliente() {
 
   // ── modelo por usina ──
   const U = new Map();
+  // listas por OS de cada indicador: abrem ao clicar no card (14/12/2026)
+  const DT = { plano: new Map(), fora: new Map(), MPM: new Map(), MPA: new Map(), MPS: new Map(),
+               corr: new Map(), rel: new Map(), velhas: new Map() };
+  const dAdd = (k, t, feito) => {
+    const os = String(t.os), m = DT[k];
+    const o = m.get(os) || { usina: t.usina, os, tipo: t.tipo || '', ts: [], f: 0, dias: 0 };
+    o.ts.push(t); if (feito) o.f++; o.dias = Math.max(o.dias, t.dias || 0);
+    m.set(os, o); return o;
+  };
   T.forEach(t => {
     let u = U.get(t.usina);
     if (!u) {
@@ -1288,8 +1314,8 @@ async function rexGerarCliente() {
     const fimAntes = fin && String(t.dataFinal || '').slice(0, 10) < ini;
     const fora = rexGrupoBd(t.tipo) !== 'Preventivas'
       && ((noSem && rexRange(t.criacao, ini, fim) && !fimAntes) || (!noSem && finSem));
-    if (fora) { u.fora.n++; if (finSem) u.fora.f++; }
-    else if (noSem) { u.sem.n++; if (fin) u.sem.f++; }
+    if (fora) { u.fora.n++; if (finSem) u.fora.f++; dAdd('fora', t, finSem); }
+    else if (noSem) { u.sem.n++; if (fin) u.sem.f++; dAdd('plano', t, fin); }
     if (noSem) {                                         // OS programadas na semana (sáb→sex)
       const o = u.osSem.get(os) || { os, tipo: t.tipo || '', ts: [], f: 0, obs: '', dp, idWO: t.idWO, url: t.url, fp: fora };
       o.ts.push(t); if (fin) o.f++; if (!o.obs && t.obs) o.obs = String(t.obs); if (dp < o.dp) o.dp = dp;
@@ -1297,12 +1323,17 @@ async function rexGerarCliente() {
       u.osSem.set(os, o);
     }
     const s = rexEhMpm(t) ? 'MPM' : sigla(t);
-    if (s === 'MPM') { if (rexMpmData(t).slice(0, 7) === mesK) { u.MPM.n++; if (fin) u.MPM.f++; } }
-    else if (u[s] && dp.slice(0, 4) === anoK && dp <= fim) { u[s].n++; if (fin) u[s].f++; }
-    const cri = rexRange(t.criacao, ini, fim), res = fin && rexRange(t.dataFinal, ini, fim);
-    if (rexRelig(t)) { if (cri) u.rCri.add(os); if (res) u.rRes.add(os); }
-    else if (rexCorretiva(t)) { if (cri) u.cCri.add(os); if (res) u.cRes.add(os); if (rexAbertaViva(t)) u.cAb.add(os); }
-    if (rexAbertaViva(t) && (t.dias || 0) > 30) u.velhas.add(os);
+    if (s === 'MPM') { if (rexMpmData(t).slice(0, 7) === mesK) { u.MPM.n++; if (fin) u.MPM.f++; dAdd('MPM', t, fin); } }
+    else if (u[s] && dp.slice(0, 4) === anoK && dp <= fim) { u[s].n++; if (fin) u[s].f++; if (DT[s]) dAdd(s, t, fin); }
+    const cri = rexRange(t.criacao, ini, fim), res = fin && rexRange(t.dataFinal, ini, fim), viva = rexAbertaViva(t);
+    if (rexRelig(t)) {
+      if (cri) u.rCri.add(os); if (res) u.rRes.add(os);
+      if (cri || res) { const o = dAdd('rel', t, fin); o.cri = o.cri || cri; o.res = o.res || res; o.ab = o.ab || viva; }
+    } else if (rexCorretiva(t)) {
+      if (cri) u.cCri.add(os); if (res) u.cRes.add(os); if (viva) u.cAb.add(os);
+      if (cri || res || viva) { const o = dAdd('corr', t, fin); o.cri = o.cri || cri; o.res = o.res || res; o.ab = o.ab || viva; }
+    }
+    if (viva && (t.dias || 0) > 30) { u.velhas.add(os); dAdd('velhas', t, fin); }
   });
   const agg = us => {
     const z = { sem: { n: 0, f: 0 }, fora: { n: 0, f: 0 }, MPM: { n: 0, f: 0 }, MPT: { n: 0, f: 0 }, MPS: { n: 0, f: 0 }, MPA: { n: 0, f: 0 },
@@ -1390,20 +1421,53 @@ async function rexGerarCliente() {
 
   // ── faróis + síntese ──
   const pSem = pct(TOT.sem.f, TOT.sem.n), pMpm = pct(TOT.MPM.f, TOT.MPM.n);
-  const farol = (v, sub, tit, c) => '<div class="farol ' + c + '"><b>' + v + '</b><small>' + sub + '</small><em>' + tit + '</em></div>';
+  const clk = id => ' onclick="det(\'' + id + '\',this)" title="Clique para ver a lista"';
+  const farol = (v, sub, tit, c, id) => '<div class="farol ' + c + '"' + (id ? clk(id) : '') + '><b>' + v + '</b><small>' + sub + '</small><em>' + tit + '</em></div>';
   const GER = { n: TOT.sem.n + TOT.fora.n, f: TOT.sem.f + TOT.fora.f };
   const pFora = pct(TOT.fora.f, TOT.fora.n), pGer = pct(GER.f, GER.n);
-  const sub3 = (p, o, rot, leg) => '<div><b class="' + cls(p) + '">' + (p == null ? '—' : p + '%') + '</b><em>' + rot + '</em>'
+  const sub3 = (p, o, rot, leg, id) => '<div' + clk(id) + '><b class="' + cls(p) + '">' + (p == null ? '—' : p + '%') + '</b><em>' + rot + '</em>'
     + '<small>' + N(o.f) + ' de ' + N(o.n) + ' ' + leg + '</small></div>';
   const farois = '<div class="farol tri ' + cls(pGer) + '"><div class="tr">'
-    + sub3(pSem, TOT.sem, 'Dentro do plano', 'tarefas programadas')
-    + sub3(pFora, TOT.fora, 'Fora do plano', 'surgidas ou feitas sem programação')
-    + sub3(pGer, GER, 'Semana geral', 'dentro + fora do plano') + '</div></div>'
-    + farol(pMpm == null ? '—' : pMpm + '%', N(TOT.MPM.f) + ' de ' + N(TOT.MPM.n) + ' tarefas do mês', 'MPM de ' + mesNome, cls(pMpm))
-    + ['MPA', 'MPS'].filter(s => TOT[s].n).map(s => farol(pct(TOT[s].f, TOT[s].n) + '%', N(TOT[s].f) + ' de ' + N(TOT[s].n) + ' previstas até a semana', s + ' em ' + anoK, cls(pct(TOT[s].f, TOT[s].n)))).join('')
-    + farol(N(TOT.cRes), N(TOT.cCri) + ' abertas na semana · ' + N(TOT.cAb) + ' em aberto hoje', 'Corretivas resolvidas', 'neu')
-    + (TOT.rCri || TOT.rRes ? farol(N(TOT.rRes), N(TOT.rCri) + ' abertos na semana', 'Religamentos resolvidos', 'neu') : '')
-    + farol(N(TOT.velhas), 'OS abertas há mais de 30 dias', 'Backlog antigo', TOT.velhas ? 'med' : 'ok');
+    + sub3(pSem, TOT.sem, 'Dentro do plano', 'tarefas programadas', 'plano')
+    + sub3(pFora, TOT.fora, 'Fora do plano', 'surgidas ou feitas sem programação', 'fora')
+    + sub3(pGer, GER, 'Semana geral', 'dentro + fora do plano', 'geral') + '</div></div>'
+    + farol(pMpm == null ? '—' : pMpm + '%', N(TOT.MPM.f) + ' de ' + N(TOT.MPM.n) + ' tarefas do mês', 'MPM de ' + mesNome, cls(pMpm), 'MPM')
+    + ['MPA', 'MPS'].filter(s => TOT[s].n).map(s => farol(pct(TOT[s].f, TOT[s].n) + '%', N(TOT[s].f) + ' de ' + N(TOT[s].n) + ' previstas até a semana', s + ' em ' + anoK, cls(pct(TOT[s].f, TOT[s].n)), s)).join('')
+    + farol(N(TOT.cRes), N(TOT.cCri) + ' abertas na semana · ' + N(TOT.cAb) + ' em aberto hoje', 'Corretivas resolvidas', 'neu', 'corr')
+    + (TOT.rCri || TOT.rRes ? farol(N(TOT.rRes), N(TOT.rCri) + ' abertos na semana', 'Religamentos resolvidos', 'neu', 'rel') : '')
+    + farol(N(TOT.velhas), 'OS abertas há mais de 30 dias', 'Backlog antigo', TOT.velhas ? 'med' : 'ok', 'velhas');
+
+  // ── listas que abrem ao clicar nos cards ──
+  const pend1 = (a, b) => ((a.f >= a.ts.length) - (b.f >= b.ts.length)) || (a.f / a.ts.length - b.f / b.ts.length)
+    || rexUsiCurta(a.usina).localeCompare(rexUsiCurta(b.usina)) || a.os.localeCompare(b.os);
+  const porDias = (a, b) => (b.dias - a.dias) || a.os.localeCompare(b.os);
+  const sitEtq = o => etq(o.f, o.ts.length);
+  const sitCorr = o => (o.res ? '<span class="etq ok">resolvida na semana</span>'
+      : o.ab ? '<span class="etq crit">em aberto · ' + N(o.dias) + ' d</span>' : '<span class="etq med">fechada</span>')
+    + (o.cri ? ' <span class="etq fp">aberta na semana</span>' : '');
+  const sitVelha = o => '<span class="etq crit">' + N(o.dias) + ' dias</span>';
+  const detTab = (id, tit, nota, lista, ord, sit) => {
+    const ls = lista.slice().sort(ord);
+    return '<section class="det" id="det-' + id + '" hidden><div class="dh"><h4>' + tit + '</h4><span class="fr">' + nota
+      + ' · ' + N(ls.length) + ' OS</span><button onclick="det(\'' + id + '\')">fechar ✕</button></div>'
+      + (ls.length ? '<table class="op"><colgroup><col style="width:17%"><col style="width:8%"><col style="width:14%"><col><col style="width:17%"></colgroup>'
+        + '<tr><th>Usina</th><th>OS</th><th>Tipo</th><th>Tarefas</th><th>Situação</th></tr>'
+        + ls.map(o => '<tr><td>' + E(rexUsiCurta(o.usina)) + '</td><td><b>' + E(o.os) + '</b></td><td>' + E(o.tipo) + '</td><td>'
+          + E(rexSwItens(o.ts, 90)) + (o.ts.length > 1 ? ' <span class="fr">· ' + o.ts.length + ' tarefas</span>' : '') + '</td><td>'
+          + sit(o) + '</td></tr>').join('') + '</table>'
+        : '<p class="vazio">Nada nesta lista.</p>') + '</section>';
+  };
+  const L = k => Array.from(DT[k].values());
+  const geral = L('plano').map(o => ({ ...o })).concat(L('fora').map(o => ({ ...o, tipo: o.tipo + ' · fora do plano' })));
+  const dets = detTab('plano', 'Dentro do plano', 'programadas para a semana, pendentes primeiro', L('plano'), pend1, sitEtq)
+    + detTab('fora', 'Fora do plano', 'surgiram na semana ou foram feitas sem programação; feita = finalizada na semana', L('fora'), pend1, sitEtq)
+    + detTab('geral', 'Semana geral', 'dentro + fora do plano, pendentes primeiro', geral, pend1, sitEtq)
+    + detTab('MPM', 'MPM de ' + mesNome, 'preventivas mensais do mês, pendentes primeiro', L('MPM'), pend1, sitEtq)
+    + ['MPA', 'MPS'].map(s => detTab(s, s + ' em ' + anoK, 'previstas até a semana, pendentes primeiro', L(s), pend1, sitEtq)).join('')
+    + detTab('corr', 'Corretivas', 'abertas ou resolvidas na semana e as em aberto hoje', L('corr'),
+        (a, b) => (b.ab - a.ab) || porDias(a, b), sitCorr)
+    + detTab('rel', 'Religamentos', 'abertos ou resolvidos na semana', L('rel'), (a, b) => (a.res - b.res) || porDias(a, b), sitCorr)
+    + detTab('velhas', 'Backlog antigo', 'OS abertas há mais de 30 dias, as mais antigas primeiro', L('velhas'), porDias, sitVelha);
   const piores = (clusterizado ? clusters : usinas).filter(x => x.sem.n && pct(x.sem.f, x.sem.n) < 85).slice(0, 3);
   const sint = 'Na semana ' + num + ' (' + rexDdMm(ini) + ' a ' + rexDdMm(fim) + ')' + (parcial ? ', ainda em andamento,' : '')
     + ' a ' + E(cliente) + (pSem == null ? ' não teve tarefas programadas' : ' executou <b>' + pSem + '%</b> do plano (' + N(TOT.sem.f) + ' de ' + N(TOT.sem.n) + ' tarefas)')
@@ -1419,6 +1483,7 @@ async function rexGerarCliente() {
     + '<h1>' + E(cliente) + ' · Semana ' + num + '</h1><div class="meta">Sábado ' + rexDdMm(ini) + ' a sexta ' + rexDdMm(fim) + '/' + fim.slice(0, 4)
     + (parcial ? ' · <b>semana em andamento</b>' : '') + ' · emitido em ' + new Date().toLocaleString('pt-BR').slice(0, 17).replace(',', '') + '</div></div></header>'
     + '<div class="wrap"><div class="sint">' + sint + '</div><div class="farois">' + farois + '</div>'
+    + '<div class="dica">Clique em um indicador para ver a lista de OS por trás do número.</div>' + dets
     + '<div class="ctrl"><span>Abrir até:</span>' + btn(0, 'Resumo', true) + (clusterizado ? btn(1, 'Cluster') : '') + btn(2, 'Usina') + btn(3, 'OS')
     + '<span>ou clique em cada linha. Ordem: pior aderência ao plano primeiro.</span></div>'
     + '<div class="lista">' + cab + corpoLista + '</div>'
@@ -1454,7 +1519,7 @@ function rexCliSalvar() {
   try {
     const d = f.contentDocument;
     const cl = d.documentElement.cloneNode(true);
-    if (!(document.getElementById('rex-cli-os') || {}).checked) cl.querySelectorAll('details.n3').forEach(x => x.remove());
+    if (!(document.getElementById('rex-cli-os') || {}).checked) cl.querySelectorAll('details.n3, section.det, .dica').forEach(x => x.remove());
     html = '<!DOCTYPE html>' + cl.outerHTML;
   } catch (e) { /* sem acesso ao iframe: salva o original */ }
   const a = document.createElement('a');
