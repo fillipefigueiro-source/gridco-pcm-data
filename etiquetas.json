@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-16T09:39:31Z",
+  "geradoEm": "2026-12-16T10:33:28Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7271,
-        "emAberto": 30,
-        "atrasadas": 29,
-        "concluidas30d": 962,
-        "concluidas7d": 216,
-        "naSemanaCorrente": 89
+        "total": 7273,
+        "emAberto": 29,
+        "atrasadas": 28,
+        "concluidas30d": 965,
+        "concluidas7d": 219,
+        "naSemanaCorrente": 91
       },
       "mttr": {
         "horas": 8.88,
         "label": "8h 53min",
-        "amostra": 962
+        "amostra": 965
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W51",
-          "criadas": 89,
-          "finalizadas": 88
+          "criadas": 91,
+          "finalizadas": 91
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7271,
-            "emAberto": 30
+            "total": 7273,
+            "emAberto": 29
           }
         ],
         "responsaveis": [
@@ -58,8 +58,8 @@
           },
           {
             "nome": "Marcos  Camargo",
-            "total": 565,
-            "emAberto": 5
+            "total": 564,
+            "emAberto": 4
           },
           {
             "nome": "Felipe Silva",
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 30,
-      "atrasadas": 29,
+      "total": 29,
+      "atrasadas": 28,
       "porStatus": {
-        "naoIniciada": 21,
-        "emProgresso": 0,
+        "naoIniciada": 19,
+        "emProgresso": 1,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 30
+        "(sem equipe)": 29
       },
       "oss": [
         {
@@ -447,14 +447,15 @@
           "responsavel": "Carlos Bruno  Pessanha Pereira",
           "criadoPor": "LucasNascimento",
           "supervisor": "Carlos Bruno  Pessanha Pereira",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
           "criticidade": "",
           "dataProgramada": "2026-12-15",
           "dataCriacao": "2026-12-16",
-          "dataInicial": "",
+          "dataInicial": "2026-12-16",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -480,29 +481,11 @@
           "osId": "22438",
           "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Matheus Gois ",
           "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Matheus Gois ",
           "status": "Não Iniciada",
           "tarefa": "[Axis - Marialva 1 - PR] - Religamento do Axis - Marialva 1 - PR",
-          "criticidade": "",
-          "dataProgramada": "2026-12-15",
-          "dataCriacao": "2026-12-15",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
-          "osId": "22436",
-          "ativo": "QGBT 1 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT1 }",
-          "equipe": "",
-          "responsavel": "Ricardo Silva ",
-          "criadoPor": "ItaloLustosa",
-          "supervisor": "Ricardo Silva ",
-          "status": "Não Iniciada",
-          "tarefa": "[THPN-INP100-QGBT1] - Religamento do THPN-INP100-QGBT1",
           "criticidade": "",
           "dataProgramada": "2026-12-15",
           "dataCriacao": "2026-12-15",
@@ -641,6 +624,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "22436",
+          "ativo": "QGBT 1 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT1 }",
+          "equipe": "",
+          "responsavel": "Ricardo Silva ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Ricardo Silva ",
+          "status": "Finalizados",
+          "tarefa": "[THPN-INP100-QGBT1] - Religamento do THPN-INP100-QGBT1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-15",
+          "dataCriacao": "2026-12-15",
+          "dataInicial": "2026-12-16",
+          "dataFinal": "2026-12-16",
+          "linkFracttal": "",
+          "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "22336",
           "ativo": "Disjuntor do Inversor 1.2      { PTL300-DINV1.2 }",
@@ -3620,34 +3623,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "14578",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Marcos  Camargo",
-          "criadoPor": "David  Nascimento",
-          "supervisor": "Marcos  Camargo",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-24",
-          "dataCriacao": "2026-09-24",
-          "dataInicial": "2026-09-25",
-          "dataFinal": "2026-09-25",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2806,
+      "historicoTotal": 2809,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6511,
+        "local": 6513,
         "remotoEmAberto": 1,
-        "localEmAberto": 29,
+        "localEmAberto": 28,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -16522,14 +16505,15 @@
       "responsavel": "Carlos Bruno  Pessanha Pereira",
       "criadoPor": "LucasNascimento",
       "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
       "criticidade": "",
       "dataProgramada": "2026-12-15",
       "dataCriacao": "2026-12-16",
-      "dataInicial": "",
+      "dataInicial": "2026-12-16",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -16553,28 +16537,11 @@
       "osId": "22438",
       "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Matheus Gois ",
       "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Matheus Gois ",
       "status": "Não Iniciada",
       "tarefa": "[Axis - Marialva 1 - PR] - Religamento do Axis - Marialva 1 - PR",
-      "criticidade": "",
-      "dataProgramada": "2026-12-15",
-      "dataCriacao": "2026-12-15",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
-      "osId": "22436",
-      "ativo": "QGBT 1 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT1 }",
-      "equipe": "",
-      "responsavel": "Ricardo Silva ",
-      "criadoPor": "ItaloLustosa",
-      "supervisor": "Ricardo Silva ",
-      "status": "Não Iniciada",
-      "tarefa": "[THPN-INP100-QGBT1] - Religamento do THPN-INP100-QGBT1",
       "criticidade": "",
       "dataProgramada": "2026-12-15",
       "dataCriacao": "2026-12-15",
@@ -21531,6 +21498,26 @@
       "atrasada": false
     },
     {
+      "osId": "22436",
+      "ativo": "QGBT 1 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT1 }",
+      "equipe": "",
+      "responsavel": "Ricardo Silva ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Ricardo Silva ",
+      "status": "Finalizados",
+      "tarefa": "[THPN-INP100-QGBT1] - Religamento do THPN-INP100-QGBT1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-15",
+      "dataCriacao": "2026-12-15",
+      "dataInicial": "2026-12-16",
+      "dataFinal": "2026-12-16",
+      "linkFracttal": "",
+      "horasAteAbrir": 24.0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22429",
       "ativo": "Thopen - Canarana 1 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN100 }",
       "equipe": "",
@@ -23624,29 +23611,10 @@
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
-    },
-    {
-      "osId": "20997",
-      "ativo": "Tracker 10.100 MTR     { THPN-NVL100-ETKR10.100 }",
-      "equipe": "",
-      "responsavel": "Ronaldo  Silva",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Ronaldo  Silva",
-      "status": "Finalizados",
-      "tarefa": "[Nova Londrina 1][Tracker 10.100 MTR] - Inject na TCU",
-      "criticidade": "",
-      "dataProgramada": "2026-12-01",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-04",
-      "dataFinal": "2026-12-04",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3879,
-  "totalGeral": 10237,
+  "historicoTotal": 3882,
+  "totalGeral": 10239,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
