@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-16T21:10:35Z",
+  "geradoEm": "2026-12-16T22:04:13Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7301,
-        "emAberto": 31,
+        "total": 7303,
+        "emAberto": 30,
         "atrasadas": 25,
-        "concluidas30d": 991,
-        "concluidas7d": 245,
-        "naSemanaCorrente": 119
+        "concluidas30d": 994,
+        "concluidas7d": 248,
+        "naSemanaCorrente": 121
       },
       "mttr": {
-        "horas": 8.65,
-        "label": "8h 39min",
-        "amostra": 991
+        "horas": 8.62,
+        "label": "8h 37min",
+        "amostra": 994
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W51",
-          "criadas": 119,
-          "finalizadas": 116
+          "criadas": 121,
+          "finalizadas": 119
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7301,
-            "emAberto": 31
+            "total": 7303,
+            "emAberto": 30
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 31,
+      "total": 30,
       "atrasadas": 25,
       "porStatus": {
-        "naoIniciada": 19,
-        "emProgresso": 2,
-        "pausada": 10,
+        "naoIniciada": 18,
+        "emProgresso": 3,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 31
+        "(sem equipe)": 30
       },
       "oss": [
         {
@@ -151,15 +151,15 @@
           "responsavel": "Paulo  Ribeiro",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Paulo  Ribeiro",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "Analise dos sistema scada e testes de religamento remoto UFV -Aparecida do Taboado 1 e 2",
           "criticidade": "",
           "dataProgramada": "2026-11-11",
           "dataCriacao": "2026-11-11",
-          "dataInicial": "2026-11-11",
+          "dataInicial": "2026-12-16",
           "dataFinal": "",
           "linkFracttal": "",
-          "horasAteAbrir": 0,
+          "horasAteAbrir": 840.0,
           "modalidade": "remoto",
           "atrasada": true
         },
@@ -569,24 +569,6 @@
           "atrasada": false
         },
         {
-          "osId": "22506",
-          "ativo": "Thopen - Indaiatuba 1 - SP Estrada IDT 150, S/N Indaiatuba  São Paulo Brasil { IND100 }",
-          "equipe": "",
-          "responsavel": "Felipe  Lima",
-          "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Felipe  Lima",
-          "status": "Não Iniciada",
-          "tarefa": "[IND100] - Religamento do IND100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-16",
-          "dataCriacao": "2026-12-16",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "22496",
           "ativo": "Cabine 1 Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100-CABN1 }",
           "equipe": "",
@@ -662,6 +644,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "22506",
+          "ativo": "Thopen - Indaiatuba 1 - SP Estrada IDT 150, S/N Indaiatuba  São Paulo Brasil { IND100 }",
+          "equipe": "",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "Maria Emanuella de Souza Mota ",
+          "supervisor": "Felipe  Lima",
+          "status": "Finalizados",
+          "tarefa": "[IND100] - Religamento do IND100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-16",
+          "dataCriacao": "2026-12-16",
+          "dataInicial": "2026-12-16",
+          "dataFinal": "2026-12-16",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "22474",
           "ativo": "Thopen - Araçoiaba da Serra 2 - SP  Araçoiaba  São Paulo Brasil { THPN-ADS200 }",
@@ -3641,34 +3643,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "13793",
-          "ativo": "Cabine 4  Capitão Poço  Pará Brasil { CPP100-CABN4 }",
-          "equipe": "",
-          "responsavel": "Juliana Rogério ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Juliana Rogério ",
-          "status": "Finalizados",
-          "tarefa": "[Cabine 4] - Religamento da Cabine 4",
-          "criticidade": "",
-          "dataProgramada": "2026-09-17",
-          "dataCriacao": "2026-09-17",
-          "dataInicial": "2026-09-17",
-          "dataFinal": "2026-09-17",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2835,
+      "historicoTotal": 2838,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6541,
+        "local": 6543,
         "remotoEmAberto": 1,
-        "localEmAberto": 30,
+        "localEmAberto": 29,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3696,6 +3678,14 @@
             "criadoPor": "Juliana Cândido",
             "responsavel": "Janderson Miranda ",
             "horas": 1200.0,
+            "linkFracttal": ""
+          },
+          {
+            "osId": "19233",
+            "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
+            "criadoPor": "Maria Luiza Oliveira",
+            "responsavel": "Paulo  Ribeiro",
+            "horas": 840.0,
             "linkFracttal": ""
           },
           {
@@ -3743,14 +3733,6 @@
             "ativo": "Infraestrutura Civil PV. Caiçara, S/N, Zona Rural Santana do Ipanema  Alagoas Brasil { THPN-SDI100-INFC1 }",
             "criadoPor": "Juliana Cândido",
             "responsavel": "Ricardo Silva ",
-            "horas": 336.0,
-            "linkFracttal": ""
-          },
-          {
-            "osId": "5700",
-            "ativo": "2C - Ipixuna do Pará 1 - PA Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100 }",
-            "criadoPor": "Juliana Cândido",
-            "responsavel": "Wesllen  Castro",
             "horas": 336.0,
             "linkFracttal": ""
           }
@@ -3837,7 +3819,7 @@
             "linkFracttal": ""
           }
         ],
-        "medHorasAbrir": 13.9,
+        "medHorasAbrir": 15.0,
         "medHorasFechar": 3.0,
         "amostraAbrir": 753,
         "amostraFechar": 752,
@@ -3890,8 +3872,8 @@
       "icone": "ti-tool",
       "cor": "#10b981",
       "kpis": {
-        "total": 1209,
-        "emAberto": 110,
+        "total": 1210,
+        "emAberto": 111,
         "atrasadas": 80,
         "concluidas30d": 162,
         "concluidas7d": 46,
@@ -3920,7 +3902,7 @@
         },
         {
           "semana": "W51",
-          "criadas": 23,
+          "criadas": 24,
           "finalizadas": 19
         }
       ],
@@ -3928,8 +3910,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 1209,
-            "emAberto": 110
+            "total": 1210,
+            "emAberto": 111
           }
         ],
         "responsaveis": [
@@ -3960,16 +3942,16 @@
           }
         ]
       },
-      "total": 110,
+      "total": 111,
       "atrasadas": 80,
       "porStatus": {
         "naoIniciada": 91,
         "emProgresso": 6,
-        "pausada": 13,
+        "pausada": 14,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 110
+        "(sem equipe)": 111
       },
       "oss": [
         {
@@ -4892,7 +4874,7 @@
           "responsavel": "Matheus Gois ",
           "criadoPor": "Milena Araújo",
           "supervisor": "Matheus Gois ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-09",
@@ -5357,14 +5339,15 @@
           "responsavel": "Eduardo  Mendes",
           "criadoPor": "Davi Damasceno",
           "supervisor": "Eduardo  Mendes",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
           "criticidade": "",
           "dataProgramada": "2026-12-16",
           "dataCriacao": "2026-12-15",
-          "dataInicial": "",
+          "dataInicial": "2026-12-16",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "atrasada": false
         },
         {
@@ -5635,6 +5618,23 @@
           "criticidade": "",
           "dataProgramada": "2027-01-06",
           "dataCriacao": "2026-12-14",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "22551",
+          "ativo": "Transformador 4 Gazquez     { IND100-TRFR4 }",
+          "equipe": "",
+          "responsavel": "Fabricio Barreto",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Fabricio Barreto",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
+          "criticidade": "",
+          "dataProgramada": "2027-01-21",
+          "dataCriacao": "2026-12-16",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
@@ -5997,25 +5997,6 @@
           "atrasada": false
         },
         {
-          "osId": "21711",
-          "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
-          "equipe": "",
-          "responsavel": "Felipe  Lima",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Felipe  Lima",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-12-16",
-          "dataCriacao": "2026-12-08",
-          "dataInicial": "2026-12-15",
-          "dataFinal": "2026-12-15",
-          "linkFracttal": "",
-          "horasAteAbrir": 168.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "21066",
           "ativo": "Preventiva Grupo de Inversores      { RNGD-NVX100-PGINVR1 }",
           "equipe": "",
@@ -6083,6 +6064,25 @@
           "tarefa": "[Grid Co.] - MPM - Inversor",
           "criticidade": "",
           "dataProgramada": "2026-12-15",
+          "dataCriacao": "2026-12-08",
+          "dataInicial": "2026-12-15",
+          "dataFinal": "2026-12-15",
+          "linkFracttal": "",
+          "horasAteAbrir": 168.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "21711",
+          "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
+          "equipe": "",
+          "responsavel": "Felipe  Lima",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Felipe  Lima",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Inversor",
+          "criticidade": "",
+          "dataProgramada": "2026-12-16",
           "dataCriacao": "2026-12-08",
           "dataInicial": "2026-12-15",
           "dataFinal": "2026-12-15",
@@ -8448,25 +8448,6 @@
           "atrasada": false
         },
         {
-          "osId": "18967",
-          "ativo": "Cabine 2 Chapadinha Sul, Zona Rural S/N Demerval Lobão  Piauí Brasil { THPN-JNC100-CABN2 }",
-          "equipe": "",
-          "responsavel": "Ailton Leal ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Ailton Leal ",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
-          "criticidade": "",
-          "dataProgramada": "2026-11-17",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-13",
-          "dataFinal": "2026-11-13",
-          "linkFracttal": "",
-          "horasAteAbrir": 96.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "19304",
           "ativo": "Cabine 1 Rodovia, 01 – Zona Rural Parelhas  Rio Grande do Norte Brasil { PRL100-CABN1 }",
           "equipe": "",
@@ -8651,6 +8632,25 @@
           "dataCriacao": "2026-11-02",
           "dataInicial": "2026-11-09",
           "dataFinal": "2026-11-09",
+          "linkFracttal": "",
+          "horasAteAbrir": 168.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "18065",
+          "ativo": "Caixa d'água      { SNE100-CXDA1 }",
+          "equipe": "",
+          "responsavel": "Valdério Paz ",
+          "criadoPor": "Fabricio Barreto",
+          "supervisor": "Valdério Paz ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Caixa d'água",
+          "criticidade": "",
+          "dataProgramada": "2026-11-10",
+          "dataCriacao": "2026-10-30",
+          "dataInicial": "2026-11-06",
+          "dataFinal": "2026-11-06",
           "linkFracttal": "",
           "horasAteAbrir": 168.0,
           "horasAteFechar": 0,
@@ -16648,6 +16648,22 @@
   },
   "ossPublicas": [
     {
+      "osId": "22551",
+      "ativo": "Transformador 4 Gazquez     { IND100-TRFR4 }",
+      "equipe": "",
+      "responsavel": "Fabricio Barreto",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Fabricio Barreto",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
+      "criticidade": "",
+      "dataProgramada": "2027-01-21",
+      "dataCriacao": "2026-12-16",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
       "osId": "22550",
       "ativo": "Módulo Fotovoltaico Longi     { IND100-MDFV }",
       "equipe": "",
@@ -16953,23 +16969,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "22506",
-      "ativo": "Thopen - Indaiatuba 1 - SP Estrada IDT 150, S/N Indaiatuba  São Paulo Brasil { IND100 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Felipe  Lima",
-      "status": "Não Iniciada",
-      "tarefa": "[IND100] - Religamento do IND100",
-      "criticidade": "",
-      "dataProgramada": "2026-12-16",
-      "dataCriacao": "2026-12-16",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
     },
     {
       "osId": "22496",
@@ -17517,14 +17516,15 @@
       "responsavel": "Eduardo  Mendes",
       "criadoPor": "Davi Damasceno",
       "supervisor": "Eduardo  Mendes",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
       "criticidade": "",
       "dataProgramada": "2026-12-16",
       "dataCriacao": "2026-12-15",
-      "dataInicial": "",
+      "dataInicial": "2026-12-16",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 24.0
     },
     {
       "osId": "22357",
@@ -19324,7 +19324,7 @@
       "responsavel": "Matheus Gois ",
       "criadoPor": "Milena Araújo",
       "supervisor": "Matheus Gois ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Grid Co.] - MPM - Transformador",
       "criticidade": "",
       "dataProgramada": "2026-12-09",
@@ -19785,15 +19785,15 @@
       "responsavel": "Paulo  Ribeiro",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Paulo  Ribeiro",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "Analise dos sistema scada e testes de religamento remoto UFV -Aparecida do Taboado 1 e 2",
       "criticidade": "",
       "dataProgramada": "2026-11-11",
       "dataCriacao": "2026-11-11",
-      "dataInicial": "2026-11-11",
+      "dataInicial": "2026-12-16",
       "dataFinal": "",
       "linkFracttal": "",
-      "horasAteAbrir": 0,
+      "horasAteAbrir": 840.0,
       "modalidade": "remoto"
     },
     {
@@ -21025,25 +21025,6 @@
       "atrasada": false
     },
     {
-      "osId": "21711",
-      "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Felipe  Lima",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Inversor",
-      "criticidade": "",
-      "dataProgramada": "2026-12-16",
-      "dataCriacao": "2026-12-08",
-      "dataInicial": "2026-12-15",
-      "dataFinal": "2026-12-15",
-      "linkFracttal": "",
-      "horasAteAbrir": 168.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
       "osId": "21649",
       "ativo": "Transformador 1  3.000 kVA    { THPN-RCS100-TRFR1 }",
       "equipe": "",
@@ -21709,6 +21690,26 @@
       "atrasada": false
     },
     {
+      "osId": "22506",
+      "ativo": "Thopen - Indaiatuba 1 - SP Estrada IDT 150, S/N Indaiatuba  São Paulo Brasil { IND100 }",
+      "equipe": "",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "Maria Emanuella de Souza Mota ",
+      "supervisor": "Felipe  Lima",
+      "status": "Finalizados",
+      "tarefa": "[IND100] - Religamento do IND100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-16",
+      "dataCriacao": "2026-12-16",
+      "dataInicial": "2026-12-16",
+      "dataFinal": "2026-12-16",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22474",
       "ativo": "Thopen - Araçoiaba da Serra 2 - SP  Araçoiaba  São Paulo Brasil { THPN-ADS200 }",
       "equipe": "",
@@ -22298,6 +22299,25 @@
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
       "dataProgramada": "2026-12-15",
+      "dataCriacao": "2026-12-08",
+      "dataInicial": "2026-12-15",
+      "dataFinal": "2026-12-15",
+      "linkFracttal": "",
+      "horasAteAbrir": 168.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "21711",
+      "ativo": "Preventiva Grupo de Inversores      { THPN-CXB100-PGINVR1 }",
+      "equipe": "",
+      "responsavel": "Felipe  Lima",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Felipe  Lima",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Inversor",
+      "criticidade": "",
+      "dataProgramada": "2026-12-16",
       "dataCriacao": "2026-12-08",
       "dataInicial": "2026-12-15",
       "dataFinal": "2026-12-15",
@@ -23843,29 +23863,10 @@
       "horasAteAbrir": 360.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20894",
-      "ativo": "Inversor 1.3 Huawei SUN2000-250KTL-H1    { THPN-CLR200-INVR1.3 }",
-      "equipe": "",
-      "responsavel": "Matheus Gois ",
-      "criadoPor": "Roger Lélis",
-      "supervisor": "Matheus Gois ",
-      "status": "Finalizados",
-      "tarefa": "[Inversor 1.3] - Coleta de Dados de Geração",
-      "criticidade": "",
-      "dataProgramada": "2026-12-01",
-      "dataCriacao": "2026-11-30",
-      "dataInicial": "2026-12-02",
-      "dataFinal": "2026-12-02",
-      "linkFracttal": "",
-      "horasAteAbrir": 48.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3919,
-  "totalGeral": 10285,
+  "historicoTotal": 3922,
+  "totalGeral": 10288,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
