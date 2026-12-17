@@ -1245,9 +1245,10 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
         # (porque virou Finalizada) e o loop seguinte re-adiciona, gerando duplicação
         # massiva (ex: 180 cópias da mesma OS Finalizada acumuladas ao longo do dia).
         estado_bd_inc = row.get("Estado da Tarefa")
+        de_volta = row.get("_volta") is True          # STEP A2a: a tarefa que o PCM pediu de volta (17/12/2026)
         if isinstance(estado_bd_inc, str):
             est_l = estado_bd_inc.lower()
-            if "cancelad" in est_l or "finaliz" in est_l or "conclu" in est_l:
+            if "cancelad" in est_l or (not de_volta and ("finaliz" in est_l or "conclu" in est_l)):
                 continue
         equipe = row.get("Ativo Classificação 2")
         # v9 — Portão de qualidade (0.7): ativo/equipe de teste NUNCA entra na
@@ -1280,8 +1281,8 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
             any(p in tarefa_str for p in ["MPM", "MPS", "MPA", "MPT", "MPQ"]) or
             any(p in tipo_tarefa for p in ["MPM", "MPS", "MPA", "MPT", "MPQ"])
         )
-        if eh_preventiva:
-            # Preventiva nunca é "Nova OS" — sempre Programada/Reprogramada
+        if eh_preventiva or de_volta:
+            # Preventiva nunca é "Nova OS" — sempre Programada/Reprogramada; a que voltou pelas observações também
             label_origem = ""
             label_reprog = "Sim"
         else:
@@ -1791,6 +1792,90 @@ def _exclusoes_semana_atual():
         return set(), {}
     _, excluidas, excluir_tarefas, _, _ = _parse_observacoes_atual(linhas)
     return excluidas, excluir_tarefas
+
+
+def os_de_volta_a_semana(wb_prog, df_bd_completo, df_bd_semana, dias_semana):
+    """STEP A2a (17/12/2026): o pin que pede de volta uma OS que a planilha da semana não tem.
+
+    Caso que criou (o PCM, pelo Levi): na criação da semana o PCM marca "OS; não" (a W51 saiu com 55 OS tiradas), o
+    supervisor pede a OS de volta, e o PCM não consegue: o "OS; ter" no Observacoes_Semana_Atual.txt só mexe em linha
+    que a planilha tem (o STEP A3 reposiciona a agenda e promove a _Pendentes), e a OS tirada não está em nenhuma das
+    duas. O STEP A2 só traz OS com a Data Programada do Fracttal DENTRO da semana. Aqui, cada pin com dia cuja OS a
+    planilha não tem (nem na agenda, nem na _Pendentes) traz as tarefas dela do Fracttal (o BD completo), com a data
+    do pin, para o STEP A2 incorporar com os portões de sempre (zeladoria, backoffice, motivo que tira, teste); o
+    STEP A3 põe no turno. O pin com "só:" traz também a tarefa que a planilha não tem de uma OS que ela tem (a tarefa
+    tirada pelo "sem:" na criação); o pin da OS inteira de uma OS que a planilha tem não traz nada (o de sempre).
+    As linhas vêm marcadas `_volta`: entram como Reprogramada, e a finalizada não sai (o robô refaz a semana a cada
+    rodada a partir da planilha publicada; sem isso a tarefa feita sumiria da semana)."""
+    path = os.path.join(BASE_DIR, OBS_ATUAL_FILE)
+    try:
+        linhas = open(path, encoding="utf-8").read().splitlines()
+    except Exception:
+        return df_bd_semana
+    pins, excluidas, excluir_tarefas, _, _ = _parse_observacoes_atual(linhas)
+    if not pins or df_bd_completo is None or len(df_bd_completo) == 0 or "OSs ID" not in df_bd_completo.columns:
+        return df_bd_semana
+    na_planilha_os, na_planilha = set(), set()
+    for sheet_name in wb_prog.sheetnames:
+        ws = wb_prog[sheet_name]
+        if ws.max_row < 2:
+            continue
+        header = [c.value for c in ws[1]]
+        if "OSs ID" not in header:
+            continue
+        i_os = header.index("OSs ID")
+        i_cod = next((header.index(h) for h in ("Código Equipamento", "Código") if h in header), None)
+        i_tar = header.index("Tarefa") if "Tarefa" in header else None
+        for r in range(2, ws.max_row + 1):
+            try:
+                v = int(ws.cell(row=r, column=i_os + 1).value)
+            except (ValueError, TypeError):
+                continue
+            na_planilha_os.add(v)
+            na_planilha.add((v,
+                             str(ws.cell(row=r, column=i_cod + 1).value or "").strip() if i_cod is not None else "",
+                             str(ws.cell(row=r, column=i_tar + 1).value or "").strip() if i_tar is not None else ""))
+    ja = set()
+    if df_bd_semana is not None and len(df_bd_semana):
+        ja = {(int(r["OSs ID"]), str(r.get("Código") or "").strip(), str(r.get("Tarefa") or "").strip())
+              for _, r in df_bd_semana.iterrows() if pd.notna(r.get("OSs ID"))}
+    novas, por_os = [], {}
+    for os_id, lista in pins.items():
+        if os_id in excluidas:
+            continue
+        for pin in (lista if isinstance(lista, list) else [lista]):
+            if pin.get('dia') is None or not (0 <= pin['dia'] < len(dias_semana)):
+                continue
+            if os_id in na_planilha_os and not pin.get('incluir'):
+                continue
+            d_date, _ = dias_semana[pin['dia']]
+            ini = pin['start_min'] if pin.get('start_min') is not None else 7 * 60 + 30
+            quando = pd.Timestamp(d_date) + pd.Timedelta(minutes=ini)
+            for _, row in df_bd_completo[df_bd_completo["OSs ID"] == os_id].iterrows():
+                tar, cod = row.get("Tarefa"), row.get("Código")
+                chave = (os_id, str(cod or "").strip(), str(tar or "").strip())
+                if chave in na_planilha or chave in ja:
+                    continue
+                if pin.get('tarefas') and not any(_casa_tarefa(k, tar, cod) for k in pin['tarefas']):
+                    continue
+                if pin.get('incluir') and not any(_casa_tarefa(k, tar, cod) for k in pin['incluir']):
+                    continue
+                if os_id in excluir_tarefas and any(_casa_tarefa(k, tar, cod) for k in excluir_tarefas[os_id]):
+                    continue
+                nova = row.copy()
+                nova["Data Programada"] = quando
+                nova["Data inicial"] = pd.NaT
+                nova["Data final"] = pd.NaT
+                nova["_volta"] = True
+                novas.append(nova)
+                ja.add(chave)
+                por_os[os_id] = por_os.get(os_id, 0) + 1
+    if not novas:
+        return df_bd_semana
+    log(f"STEP A2a: de volta à semana pelas observações — {len(novas)} tarefa(s) de {len(por_os)} OS "
+        f"{sorted(por_os)}")
+    base = df_bd_semana if df_bd_semana is not None else pd.DataFrame()
+    return pd.concat([base, pd.DataFrame(novas)], ignore_index=True)
 
 
 def aplicar_fora_da_programacao(wb_prog):
@@ -2662,6 +2747,8 @@ def main():
     # STEP A: sync de status + incorporar OS novas (com link às sugestões)
     if not args.no_sync and bd_acessivel:
         sync_status_bd(wb_prog, df_bd_completo)
+        # STEP A2a: a OS que a planilha não tem e o PCM pediu de volta num dia (17/12/2026)
+        df_bd_semana = os_de_volta_a_semana(wb_prog, df_bd_completo, df_bd_semana, dias_semana)
         incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana, date.today())
         # STEP A3: aplica as observações da semana ATUAL (override manual do usuário)
         aplicar_observacoes_semana_atual(wb_prog, dias_semana, date.today())

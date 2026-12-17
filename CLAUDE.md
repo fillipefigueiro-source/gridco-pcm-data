@@ -88,6 +88,15 @@ feito no dia programado.
 - A cascata da OS nova (STEP A2) e do pin do PCM (STEP A3), `deslocar_conflitantes`, só anda no relógio **do mesmo dia**.
   Sem lugar no expediente, a tarefa fica no dia, depois da última, marcada `[EXCEDE HH]`. Nunca vai para outro dia nem
   para a `_Pendentes`. O pin do PCM ainda muda o dia da OS citada na observação.
+- **A OS tirada na criação volta pelo pin (STEP A2a, `os_de_volta_a_semana`; 17/12/2026).** O PCM tira OS da semana
+  na criação ("OS; não": 55 na W51) e o supervisor pede uma de volta; o pin `OS; ter` no `Observacoes_Semana_Atual.txt`
+  caía no vazio, porque o STEP A3 só mexe em linha que a planilha tem. Agora o pin com dia de uma OS que a planilha não
+  tem (nem agenda, nem `_Pendentes`) traz as tarefas dela do Fracttal (o BD completo) com a data do pin, antes do STEP
+  A2, que incorpora com os portões de sempre; o pin com "só:" traz também a tarefa que falta de uma OS que a planilha tem
+  (a do "sem:" da criação). O pin da OS inteira de uma OS que já está na planilha não traz nada (o de sempre). Entram
+  como Reprogramada e a finalizada não sai (o robô refaz a semana a cada rodada). Quem escreve a linha é o Nexus (Tarefas
+  e OS, "Voltar à programação"). Ensaio de 17/12 com a `Programação Semana 51.xlsx` real numa cópia: a 20493 (tirada
+  pelo "não") voltou para terça à tarde, da 13480 só o Tracker do "só:", e o pin da 21905 (na planilha) não trouxe nada.
 
 **Carga máxima do dia: 70%** (`CARGA_MAX_DIA` no `programacao_v7.py`, já na W43, regerada pelo Nexus em 16/10 à noite): 6,15 h por equipe e dia das
 8,8 h líquidas (era 80%, 7 h). A folga é do campo: quem acabar antes faz as tarefas dos dias seguintes da usina em que
