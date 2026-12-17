@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-17T00:03:11Z",
+  "geradoEm": "2026-12-17T01:29:06Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -9,16 +9,16 @@
       "cor": "#f59e0b",
       "kpis": {
         "total": 7305,
-        "emAberto": 30,
-        "atrasadas": 30,
-        "concluidas30d": 973,
-        "concluidas7d": 218,
+        "emAberto": 29,
+        "atrasadas": 29,
+        "concluidas30d": 974,
+        "concluidas7d": 219,
         "naSemanaCorrente": 123
       },
       "mttr": {
-        "horas": 8.81,
-        "label": "8h 48min",
-        "amostra": 973
+        "horas": 9.66,
+        "label": "9h 40min",
+        "amostra": 974
       },
       "tendencia4Semanas": [
         {
@@ -39,7 +39,7 @@
         {
           "semana": "W51",
           "criadas": 123,
-          "finalizadas": 121
+          "finalizadas": 122
         }
       ],
       "topOfensores": {
@@ -47,7 +47,7 @@
           {
             "nome": "(sem equipe)",
             "total": 7305,
-            "emAberto": 30
+            "emAberto": 29
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 30,
-      "atrasadas": 30,
+      "total": 29,
+      "atrasadas": 29,
       "porStatus": {
         "naoIniciada": 19,
-        "emProgresso": 3,
-        "pausada": 8,
+        "emProgresso": 1,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 30
+        "(sem equipe)": 29
       },
       "oss": [
         {
@@ -142,25 +142,6 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": true
-        },
-        {
-          "osId": "19233",
-          "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
-          "equipe": "",
-          "responsavel": "Paulo  Ribeiro",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Paulo  Ribeiro",
-          "status": "Em progresso",
-          "tarefa": "Analise dos sistema scada e testes de religamento remoto UFV -Aparecida do Taboado 1 e 2",
-          "criticidade": "",
-          "dataProgramada": "2026-11-11",
-          "dataCriacao": "2026-11-11",
-          "dataInicial": "2026-12-16",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 840.0,
-          "modalidade": "remoto",
           "atrasada": true
         },
         {
@@ -574,7 +555,7 @@
           "responsavel": "Marcos Duarte ",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Marcos Duarte ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Cabine 1] - Testes para religamento da cabine",
           "criticidade": "",
           "dataProgramada": "2026-12-16",
@@ -701,6 +682,26 @@
           "horasAteAbrir": 0,
           "horasAteFechar": 72.0,
           "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "19233",
+          "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
+          "equipe": "",
+          "responsavel": "Paulo  Ribeiro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Paulo  Ribeiro",
+          "status": "Finalizados",
+          "tarefa": "Analise dos sistema scada e testes de religamento remoto UFV -Aparecida do Taboado 1 e 2",
+          "criticidade": "",
+          "dataProgramada": "2026-11-11",
+          "dataCriacao": "2026-11-11",
+          "dataInicial": "2026-11-12",
+          "dataFinal": "2026-12-16",
+          "linkFracttal": "",
+          "horasAteAbrir": 24.0,
+          "horasAteFechar": 816.0,
+          "modalidade": "remoto",
           "atrasada": false
         },
         {
@@ -3622,33 +3623,13 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "13905",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Marcos  Camargo",
-          "criadoPor": "Raphael Vitoriano",
-          "supervisor": "Marcos  Camargo",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-18",
-          "dataCriacao": "2026-09-18",
-          "dataInicial": "2026-09-19",
-          "dataFinal": "2026-09-19",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2806,
+      "historicoTotal": 2807,
       "subClassificacao": {
         "remoto": 760,
         "local": 6545,
-        "remotoEmAberto": 1,
+        "remotoEmAberto": 0,
         "localEmAberto": 29,
         "pctRemoto": 10,
         "alerta": true
@@ -3677,14 +3658,6 @@
             "criadoPor": "Juliana Cândido",
             "responsavel": "Janderson Miranda ",
             "horas": 1200.0,
-            "linkFracttal": ""
-          },
-          {
-            "osId": "19233",
-            "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
-            "criadoPor": "Maria Luiza Oliveira",
-            "responsavel": "Paulo  Ribeiro",
-            "horas": 840.0,
             "linkFracttal": ""
           },
           {
@@ -3734,9 +3707,25 @@
             "responsavel": "Ricardo Silva ",
             "horas": 336.0,
             "linkFracttal": ""
+          },
+          {
+            "osId": "5700",
+            "ativo": "2C - Ipixuna do Pará 1 - PA Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100 }",
+            "criadoPor": "Juliana Cândido",
+            "responsavel": "Wesllen  Castro",
+            "horas": 336.0,
+            "linkFracttal": ""
           }
         ],
         "topFechar": [
+          {
+            "osId": "19233",
+            "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
+            "criadoPor": "Maria Luiza Oliveira",
+            "responsavel": "Paulo  Ribeiro",
+            "horas": 816.0,
+            "linkFracttal": ""
+          },
           {
             "osId": "4968",
             "ativo": "Athon -  Timon 1 - MA LOT Sucessão O, ROD. MA 040, S/N, Jóia  Timon  Maranhão Brasil { ATHN-TIM100 }",
@@ -3808,20 +3797,12 @@
             "responsavel": "Frank  Melo",
             "horas": 48.0,
             "linkFracttal": ""
-          },
-          {
-            "osId": "5371",
-            "ativo": "Thopen - Caxambu 1 - SP  Caxambu  São Paulo Brasil { THPN-CXB100 }",
-            "criadoPor": "ItaloLustosa",
-            "responsavel": "Felipe  Lima",
-            "horas": 48.0,
-            "linkFracttal": ""
           }
         ],
-        "medHorasAbrir": 15.0,
-        "medHorasFechar": 3.0,
+        "medHorasAbrir": 13.9,
+        "medHorasFechar": 4.1,
         "amostraAbrir": 753,
-        "amostraFechar": 752,
+        "amostraFechar": 753,
         "topAbridores": [
           {
             "nome": "ItaloLustosa",
@@ -3945,8 +3926,8 @@
       "atrasadas": 86,
       "porStatus": {
         "naoIniciada": 90,
-        "emProgresso": 5,
-        "pausada": 15,
+        "emProgresso": 4,
+        "pausada": 16,
         "verificacao": 0
       },
       "porEquipe": {
@@ -5183,7 +5164,7 @@
           "responsavel": "Paulo  Ribeiro",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Paulo  Ribeiro",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Grid Co.] - MPM - Inversor",
           "criticidade": "",
           "dataProgramada": "2026-12-14",
@@ -10511,8 +10492,8 @@
       "atrasadas": 47,
       "porStatus": {
         "naoIniciada": 74,
-        "emProgresso": 0,
-        "pausada": 12,
+        "emProgresso": 1,
+        "pausada": 11,
         "verificacao": 0
       },
       "porEquipe": {
@@ -10817,7 +10798,7 @@
           "responsavel": "Paulo  Ribeiro",
           "criadoPor": "Maria Luiza Oliveira",
           "supervisor": "Paulo  Ribeiro",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[Estação Meteorológica] - [Aparecida do Taboado] - Inspeção na Estação Meteorológica",
           "criticidade": "",
           "dataProgramada": "2026-11-12",
@@ -16938,7 +16919,7 @@
       "responsavel": "Marcos Duarte ",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Marcos Duarte ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Cabine 1] - Testes para religamento da cabine",
       "criticidade": "",
       "dataProgramada": "2026-12-16",
@@ -18728,7 +18709,7 @@
       "responsavel": "Paulo  Ribeiro",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Paulo  Ribeiro",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Grid Co.] - MPM - Inversor",
       "criticidade": "",
       "dataProgramada": "2026-12-14",
@@ -19722,24 +19703,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "19233",
-      "ativo": "Thopen - Aparecida do Taboado 1 e 2 - MS  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100 }",
-      "equipe": "",
-      "responsavel": "Paulo  Ribeiro",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Paulo  Ribeiro",
-      "status": "Em progresso",
-      "tarefa": "Analise dos sistema scada e testes de religamento remoto UFV -Aparecida do Taboado 1 e 2",
-      "criticidade": "",
-      "dataProgramada": "2026-11-11",
-      "dataCriacao": "2026-11-11",
-      "dataInicial": "2026-12-16",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 840.0,
-      "modalidade": "remoto"
-    },
-    {
       "osId": "19205",
       "ativo": "Inversor 5.4 Huawei     { TIM200-INVR5.4 }",
       "equipe": "",
@@ -19762,7 +19725,7 @@
       "responsavel": "Paulo  Ribeiro",
       "criadoPor": "Maria Luiza Oliveira",
       "supervisor": "Paulo  Ribeiro",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[Estação Meteorológica] - [Aparecida do Taboado] - Inspeção na Estação Meteorológica",
       "criticidade": "",
       "dataProgramada": "2026-11-12",
@@ -23793,7 +23756,7 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3871,
+  "historicoTotal": 3872,
   "totalGeral": 10290,
   "verificacao": {
     "total": 0,
