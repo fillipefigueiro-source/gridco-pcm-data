@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-17T01:29:06Z",
+  "geradoEm": "2026-12-17T02:18:51Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7305,
+        "total": 7307,
         "emAberto": 29,
         "atrasadas": 29,
-        "concluidas30d": 974,
-        "concluidas7d": 219,
-        "naSemanaCorrente": 123
+        "concluidas30d": 976,
+        "concluidas7d": 221,
+        "naSemanaCorrente": 125
       },
       "mttr": {
-        "horas": 9.66,
-        "label": "9h 40min",
-        "amostra": 974
+        "horas": 9.64,
+        "label": "9h 39min",
+        "amostra": 976
       },
       "tendencia4Semanas": [
         {
@@ -38,15 +38,15 @@
         },
         {
           "semana": "W51",
-          "criadas": 123,
-          "finalizadas": 122
+          "criadas": 125,
+          "finalizadas": 124
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7305,
+            "total": 7307,
             "emAberto": 29
           }
         ],
@@ -82,8 +82,8 @@
       "atrasadas": 29,
       "porStatus": {
         "naoIniciada": 19,
-        "emProgresso": 1,
-        "pausada": 9,
+        "emProgresso": 0,
+        "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
@@ -536,7 +536,7 @@
           "responsavel": "Luis  Moura",
           "criadoPor": "Maria Emanuella de Souza Mota ",
           "supervisor": "Luis  Moura",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[THPN-BWK100] - Religamento do THPN-BWK100",
           "criticidade": "",
           "dataProgramada": "2026-12-16",
@@ -3625,10 +3625,10 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2807,
+      "historicoTotal": 2809,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6545,
+        "local": 6547,
         "remotoEmAberto": 0,
         "localEmAberto": 29,
         "pctRemoto": 10,
@@ -10419,16 +10419,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1319,
-        "emAberto": 86,
-        "atrasadas": 47,
-        "concluidas30d": 200,
-        "concluidas7d": 27,
+        "emAberto": 85,
+        "atrasadas": 46,
+        "concluidas30d": 201,
+        "concluidas7d": 28,
         "naSemanaCorrente": 53
       },
       "mttr": {
-        "horas": 217.32,
-        "label": "9d 1h",
-        "amostra": 200
+        "horas": 220.42,
+        "label": "9d 4h",
+        "amostra": 201
       },
       "tendencia4Semanas": [
         {
@@ -10449,7 +10449,7 @@
         {
           "semana": "W51",
           "criadas": 51,
-          "finalizadas": 12
+          "finalizadas": 13
         }
       ],
       "topOfensores": {
@@ -10457,7 +10457,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1319,
-            "emAberto": 86
+            "emAberto": 85
           }
         ],
         "responsaveis": [
@@ -10488,16 +10488,16 @@
           }
         ]
       },
-      "total": 86,
-      "atrasadas": 47,
+      "total": 85,
+      "atrasadas": 46,
       "porStatus": {
         "naoIniciada": 74,
-        "emProgresso": 1,
+        "emProgresso": 0,
         "pausada": 11,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 86
+        "(sem equipe)": 85
       },
       "oss": [
         {
@@ -10789,24 +10789,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "atrasada": true
-        },
-        {
-          "osId": "19204",
-          "ativo": "Estação Meteorológica  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100-ESTM1 }",
-          "equipe": "",
-          "responsavel": "Paulo  Ribeiro",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Paulo  Ribeiro",
-          "status": "Em progresso",
-          "tarefa": "[Estação Meteorológica] - [Aparecida do Taboado] - Inspeção na Estação Meteorológica",
-          "criticidade": "",
-          "dataProgramada": "2026-11-12",
-          "dataCriacao": "2026-11-11",
-          "dataInicial": "2026-11-11",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
           "atrasada": true
         },
         {
@@ -12012,6 +11994,25 @@
           "linkFracttal": "",
           "horasAteAbrir": 360.0,
           "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "19204",
+          "ativo": "Estação Meteorológica  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100-ESTM1 }",
+          "equipe": "",
+          "responsavel": "Paulo  Ribeiro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Paulo  Ribeiro",
+          "status": "Finalizados",
+          "tarefa": "[Estação Meteorológica] - [Aparecida do Taboado] - Inspeção na Estação Meteorológica",
+          "criticidade": "",
+          "dataProgramada": "2026-11-12",
+          "dataCriacao": "2026-11-11",
+          "dataInicial": "2026-11-19",
+          "dataFinal": "2026-12-16",
+          "linkFracttal": "",
+          "horasAteAbrir": 192.0,
+          "horasAteFechar": 648.0,
           "atrasada": false
         },
         {
@@ -14806,28 +14807,9 @@
           "horasAteAbrir": 24.0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "18942",
-          "ativo": "Piranômetro 1      { THPN-PRV100-ESTM1-PRN1 }",
-          "equipe": "",
-          "responsavel": "Matheus Gois ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Matheus Gois ",
-          "status": "Finalizados",
-          "tarefa": "[Piranômetro 1] - [Paravanaí] - Testes de verificação de piranômetros sobressalentes",
-          "criticidade": "",
-          "dataProgramada": "2026-11-11",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-10",
-          "dataFinal": "2026-11-10",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 551
+      "historicoTotal": 552
     },
     "engenharia": {
       "label": "Engenharia",
@@ -16885,7 +16867,7 @@
       "responsavel": "Luis  Moura",
       "criadoPor": "Maria Emanuella de Souza Mota ",
       "supervisor": "Luis  Moura",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[THPN-BWK100] - Religamento do THPN-BWK100",
       "criticidade": "",
       "dataProgramada": "2026-12-16",
@@ -19717,23 +19699,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "19204",
-      "ativo": "Estação Meteorológica  Aparecida do Taboado  Mato Grosso do Sul Brasil { ADT100-ESTM1 }",
-      "equipe": "",
-      "responsavel": "Paulo  Ribeiro",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Paulo  Ribeiro",
-      "status": "Em progresso",
-      "tarefa": "[Estação Meteorológica] - [Aparecida do Taboado] - Inspeção na Estação Meteorológica",
-      "criticidade": "",
-      "dataProgramada": "2026-11-12",
-      "dataCriacao": "2026-11-11",
-      "dataInicial": "2026-11-11",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0
     },
     {
       "osId": "19091",
@@ -23756,8 +23721,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3872,
-  "totalGeral": 10290,
+  "historicoTotal": 3875,
+  "totalGeral": 10292,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
