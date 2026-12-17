@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-17T21:44:44Z",
+  "geradoEm": "2026-12-17T22:39:54Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7341,
+        "total": 7343,
         "emAberto": 30,
         "atrasadas": 25,
-        "concluidas30d": 1009,
-        "concluidas7d": 254,
-        "naSemanaCorrente": 158
+        "concluidas30d": 1011,
+        "concluidas7d": 256,
+        "naSemanaCorrente": 160
       },
       "mttr": {
-        "horas": 9.42,
-        "label": "9h 25min",
-        "amostra": 1009
+        "horas": 9.4,
+        "label": "9h 24min",
+        "amostra": 1011
       },
       "tendencia4Semanas": [
         {
@@ -38,15 +38,15 @@
         },
         {
           "semana": "W51",
-          "criadas": 159,
-          "finalizadas": 156
+          "criadas": 161,
+          "finalizadas": 158
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7341,
+            "total": 7343,
             "emAberto": 30
           }
         ],
@@ -81,8 +81,8 @@
       "total": 30,
       "atrasadas": 25,
       "porStatus": {
-        "naoIniciada": 22,
-        "emProgresso": 0,
+        "naoIniciada": 21,
+        "emProgresso": 1,
         "pausada": 8,
         "verificacao": 0
       },
@@ -627,14 +627,15 @@
           "responsavel": "Thiago Morais ",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Thiago Morais ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Utragaz - Ibirapuã 1 - BA] - Religamento do Utragaz - Ibirapuã 1 - BA",
           "criticidade": "",
           "dataProgramada": "2026-12-17",
           "dataCriacao": "2026-12-17",
-          "dataInicial": "",
+          "dataInicial": "2026-12-17",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         }
@@ -3641,10 +3642,10 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2842,
+      "historicoTotal": 2844,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6581,
+        "local": 6583,
         "remotoEmAberto": 0,
         "localEmAberto": 30,
         "pctRemoto": 10,
@@ -10503,16 +10504,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1333,
-        "emAberto": 92,
-        "atrasadas": 44,
-        "concluidas30d": 208,
-        "concluidas7d": 35,
+        "emAberto": 91,
+        "atrasadas": 43,
+        "concluidas30d": 209,
+        "concluidas7d": 36,
         "naSemanaCorrente": 60
       },
       "mttr": {
-        "horas": 214.15,
-        "label": "8d 22h",
-        "amostra": 208
+        "horas": 213.47,
+        "label": "8d 21h",
+        "amostra": 209
       },
       "tendencia4Semanas": [
         {
@@ -10533,7 +10534,7 @@
         {
           "semana": "W51",
           "criadas": 65,
-          "finalizadas": 20
+          "finalizadas": 21
         }
       ],
       "topOfensores": {
@@ -10541,7 +10542,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1333,
-            "emAberto": 92
+            "emAberto": 91
           }
         ],
         "responsaveis": [
@@ -10553,7 +10554,7 @@
           {
             "nome": "Luiz  Silva",
             "total": 91,
-            "emAberto": 2
+            "emAberto": 1
           },
           {
             "nome": "Felipe Xavier",
@@ -10572,16 +10573,16 @@
           }
         ]
       },
-      "total": 92,
-      "atrasadas": 44,
+      "total": 91,
+      "atrasadas": 43,
       "porStatus": {
         "naoIniciada": 81,
         "emProgresso": 0,
-        "pausada": 11,
+        "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 92
+        "(sem equipe)": 91
       },
       "oss": [
         {
@@ -11183,24 +11184,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "atrasada": true
-        },
-        {
-          "osId": "22179",
-          "ativo": "Estrutura Trackers LOT SUCESSAO, ROD. MA 040, S/N, JOIA Timon  Maranhão Brasil { TIM100-ETKR1 }",
-          "equipe": "",
-          "responsavel": "Luiz  Silva",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Luiz  Silva",
-          "status": "pausado",
-          "tarefa": "[Estrutura Trackers] - Registro de acesso a TCU",
-          "criticidade": "",
-          "dataProgramada": "2026-12-14",
-          "dataCriacao": "2026-12-14",
-          "dataInicial": "2026-12-14",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
           "atrasada": true
         },
         {
@@ -12273,6 +12256,25 @@
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
           "horasAteFechar": 48.0,
+          "atrasada": false
+        },
+        {
+          "osId": "22179",
+          "ativo": "Estrutura Trackers LOT SUCESSAO, ROD. MA 040, S/N, JOIA Timon  Maranhão Brasil { TIM100-ETKR1 }",
+          "equipe": "",
+          "responsavel": "Luiz  Silva",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Luiz  Silva",
+          "status": "Finalizados",
+          "tarefa": "[Estrutura Trackers] - Registro de acesso a TCU",
+          "criticidade": "",
+          "dataProgramada": "2026-12-14",
+          "dataCriacao": "2026-12-14",
+          "dataInicial": "2026-12-14",
+          "dataFinal": "2026-12-17",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 72.0,
           "atrasada": false
         },
         {
@@ -14575,25 +14577,6 @@
           "atrasada": false
         },
         {
-          "osId": "19027",
-          "ativo": "Inversor 3.1 Huawei SUN2000-250KTL-H1    { THPN-EBG100-INVR3.1 }",
-          "equipe": "",
-          "responsavel": "Lucas Alberto Freitas de Faria ",
-          "criadoPor": "Gabriela Dias",
-          "supervisor": "Lucas Alberto Freitas de Faria ",
-          "status": "Finalizados",
-          "tarefa": "Inspeção Geral do Inversor entre 6h e 8h",
-          "criticidade": "",
-          "dataProgramada": "2026-11-12",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-18",
-          "dataFinal": "2026-11-18",
-          "linkFracttal": "",
-          "horasAteAbrir": 216.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "19702",
           "ativo": "Inversor 1.3 Huawei SUN2000-250KTL-H1    { THPN-EBG100-INVR1.3 }",
           "equipe": "",
@@ -15012,7 +14995,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 559
+      "historicoTotal": 560
     },
     "engenharia": {
       "label": "Engenharia",
@@ -17040,14 +17023,15 @@
       "responsavel": "Thiago Morais ",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Thiago Morais ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Utragaz - Ibirapuã 1 - BA] - Religamento do Utragaz - Ibirapuã 1 - BA",
       "criticidade": "",
       "dataProgramada": "2026-12-17",
       "dataCriacao": "2026-12-17",
-      "dataInicial": "",
+      "dataInicial": "2026-12-17",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -18477,23 +18461,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "22179",
-      "ativo": "Estrutura Trackers LOT SUCESSAO, ROD. MA 040, S/N, JOIA Timon  Maranhão Brasil { TIM100-ETKR1 }",
-      "equipe": "",
-      "responsavel": "Luiz  Silva",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Luiz  Silva",
-      "status": "pausado",
-      "tarefa": "[Estrutura Trackers] - Registro de acesso a TCU",
-      "criticidade": "",
-      "dataProgramada": "2026-12-14",
-      "dataCriacao": "2026-12-14",
-      "dataInicial": "2026-12-14",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0
     },
     {
       "osId": "22163",
@@ -22212,6 +22179,25 @@
       "atrasada": false
     },
     {
+      "osId": "22179",
+      "ativo": "Estrutura Trackers LOT SUCESSAO, ROD. MA 040, S/N, JOIA Timon  Maranhão Brasil { TIM100-ETKR1 }",
+      "equipe": "",
+      "responsavel": "Luiz  Silva",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Luiz  Silva",
+      "status": "Finalizados",
+      "tarefa": "[Estrutura Trackers] - Registro de acesso a TCU",
+      "criticidade": "",
+      "dataProgramada": "2026-12-14",
+      "dataCriacao": "2026-12-14",
+      "dataInicial": "2026-12-14",
+      "dataFinal": "2026-12-17",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 72.0,
+      "atrasada": false
+    },
+    {
       "osId": "22165",
       "ativo": "Estação Meteorológica  Sete Lagoas  Minas Gerais Brasil { SLG200-ESTM1 }",
       "equipe": "",
@@ -24097,29 +24083,10 @@
       "horasAteAbrir": 72.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20991",
-      "ativo": "Inversor 1.9 Huawei SUN2000-250KTL-H1    { THPN-JNC100-INVR1.9 }",
-      "equipe": "",
-      "responsavel": "Ailton Leal ",
-      "criadoPor": "Levi Maia",
-      "supervisor": "Ailton Leal ",
-      "status": "Finalizados",
-      "tarefa": "Coleta de Dados de Geração",
-      "criticidade": "",
-      "dataProgramada": "2026-12-01",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-02",
-      "dataFinal": "2026-12-02",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3919,
-  "totalGeral": 10349,
+  "historicoTotal": 3922,
+  "totalGeral": 10351,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
