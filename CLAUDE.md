@@ -93,8 +93,8 @@ feito no dia programado.
   caía no vazio, porque o STEP A3 só mexe em linha que a planilha tem. Agora o pin com dia de uma OS que a planilha não
   tem (nem agenda, nem `_Pendentes`) traz as tarefas dela do Fracttal (o BD completo) com a data do pin, antes do STEP
   A2, que incorpora com os portões de sempre; o pin com "só:" traz também a tarefa que falta de uma OS que a planilha tem
-  (a do "sem:" da criação). O pin da OS inteira de uma OS que já está na planilha não traz nada (o de sempre). Entram
-  como Reprogramada e a finalizada não sai (o robô refaz a semana a cada rodada). Quem escreve a linha é o Nexus (Tarefas
+  (a do "sem:" da criação). O pin da OS inteira de uma OS que já está na planilha não traz nada (o de sempre). Voltam só
+  as tarefas abertas no Fracttal e entram como Reprogramada (prova de 18/12 com a OS 7104 real, 10 das 12 já finalizadas). Quem escreve a linha é o Nexus (Tarefas
   e OS, "Voltar à programação"). Ensaio de 17/12 com a `Programação Semana 51.xlsx` real numa cópia: a 20493 (tirada
   pelo "não") voltou para terça à tarde, da 13480 só o Tracker do "só:", e o pin da 21905 (na planilha) não trouxe nada.
 

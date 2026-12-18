@@ -1248,7 +1248,7 @@ def incorporar_os_novas_do_bd(wb_prog, df_bd_semana, sugestoes_pcm, dias_semana=
         de_volta = row.get("_volta") is True          # STEP A2a: a tarefa que o PCM pediu de volta (17/12/2026)
         if isinstance(estado_bd_inc, str):
             est_l = estado_bd_inc.lower()
-            if "cancelad" in est_l or (not de_volta and ("finaliz" in est_l or "conclu" in est_l)):
+            if "cancelad" in est_l or "finaliz" in est_l or "conclu" in est_l:
                 continue
         equipe = row.get("Ativo Classificação 2")
         # v9 — Portão de qualidade (0.7): ativo/equipe de teste NUNCA entra na
@@ -1805,8 +1805,9 @@ def os_de_volta_a_semana(wb_prog, df_bd_completo, df_bd_semana, dias_semana):
     do pin, para o STEP A2 incorporar com os portões de sempre (zeladoria, backoffice, motivo que tira, teste); o
     STEP A3 põe no turno. O pin com "só:" traz também a tarefa que a planilha não tem de uma OS que ela tem (a tarefa
     tirada pelo "sem:" na criação); o pin da OS inteira de uma OS que a planilha tem não traz nada (o de sempre).
-    As linhas vêm marcadas `_volta`: entram como Reprogramada, e a finalizada não sai (o robô refaz a semana a cada
-    rodada a partir da planilha publicada; sem isso a tarefa feita sumiria da semana)."""
+    Só as tarefas ainda abertas no Fracttal voltam (prova de 18/12/2026 com a OS 7104 real: das 12 tarefas, 10 tinham
+    sido finalizadas em junho e voltavam junto). As linhas vêm marcadas `_volta` e entram como Reprogramada; depois da
+    primeira rodada elas já estão na planilha, e este passo não as traz de novo."""
     path = os.path.join(BASE_DIR, OBS_ATUAL_FILE)
     try:
         linhas = open(path, encoding="utf-8").read().splitlines()
@@ -1853,6 +1854,9 @@ def os_de_volta_a_semana(wb_prog, df_bd_completo, df_bd_semana, dias_semana):
             quando = pd.Timestamp(d_date) + pd.Timedelta(minutes=ini)
             for _, row in df_bd_completo[df_bd_completo["OSs ID"] == os_id].iterrows():
                 tar, cod = row.get("Tarefa"), row.get("Código")
+                est = str(row.get("Estado da Tarefa") or "").lower()
+                if "cancelad" in est or "finaliz" in est or "conclu" in est:
+                    continue
                 chave = (os_id, str(cod or "").strip(), str(tar or "").strip())
                 if chave in na_planilha or chave in ja:
                     continue
