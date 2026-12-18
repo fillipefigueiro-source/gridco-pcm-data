@@ -60,11 +60,12 @@ ALIAS = {'topazio matao 2': 'matao 2', 'topazio': 'matao 2', 'santo inacio 12': 
 _CLIENTES = (r'thopen|athon|axis|renogrid|greenyellow|gy|ultragaz|utragaz|2c|semp|gd energy|'
              r'sal energia|alves lima|elis energia|e1')
 
-CAB = ['Rota', 'Ordem', 'Usina', 'Cliente', 'Cluster', 'Cidade/UF', 'Lat', 'Long',
+# 18/12/2026 (Fabrício): mesmo padrão das outras abas: Cliente · Usina · Cluster
+CAB = ['Rota', 'Ordem', 'Cliente', 'Usina', 'Cluster', 'Cidade/UF', 'Lat', 'Long',
        'Dist. do ponto anterior (km)', 'OS MPA', 'Data MPA (prog/exec)', 'Status termografia',
        'Dias em atraso', 'Última limpeza de módulos (Fracttal)', 'Dias desde a limpeza', 'Prioridade',
        'Observação (automática)', 'Ponto de entrega do drone']
-LARG = [14, 7, 34, 12, 13, 24, 11, 11, 12, 18, 40, 46, 10, 15, 10, 16, 90, 22]
+LARG = [14, 7, 13, 30, 13, 24, 11, 11, 12, 18, 40, 46, 10, 15, 10, 16, 90, 22]
 I_OBS = CAB.index('Observação (automática)')
 
 
@@ -469,6 +470,15 @@ def _status(o, rota):
     return 'Pendente – MPA em execução (%d/%d); módulos em aberto' % (o['nf'], o['n'])
 
 
+_CLI_CANON = {'greenyellow': 'GreenYellow', 'gy': 'GreenYellow', 'renogrid': 'RenoGrid', 'semp': 'SEMP',
+              'utragaz': 'Ultragaz'}  # mesma grafia do controle_semanal.cliente()
+
+
+def cli_canon(c):
+    c = ' '.join(str(c or '').split())
+    return _CLI_CANON.get(c.lower(), c)
+
+
 def _linha(ctx, rota, ordem, o, ant, extra_obs, limp_inf=None):
     hoje = ctx['hoje']
     p = _pt(o)
@@ -518,7 +528,9 @@ def _linha(ctx, rota, ordem, o, ant, extra_obs, limp_inf=None):
         obs.append('SEM COORDENADA NA AUXILIAR')
     cid = '%s/%s' % (o.get('cidade') or '?', o.get('uf') or '?')
     nome = o.get('aux_nome') or o.get('nome') or o['k']
-    return [rota, ordem, nome, o.get('cli_aux') or o.get('cli'), o.get('cluster') or o.get('cluster_aux'), cid,
+    nome = re.sub(r'^[^-]+?\s+-\s+', '', str(nome), count=1)  # 'Thopen - Altair' -> 'Altair'
+    return [rota, ordem, cli_canon(o.get('cli_aux') or o.get('cli')), nome,
+            o.get('cluster') or o.get('cluster_aux'), cid,
             o.get('lat'), o.get('lon'), dist, oss, dmpa, _status(o, rota), debt, limp, dl, prio,
             ' | '.join(obs), 'ver lista do Fabrício'], p, dist
 
@@ -596,7 +608,7 @@ def montar_aba(wb, gestao, obs_antigas=None, obs_col='Observações do time', ho
     tab.tableStyleInfo = TableStyleInfo(name='TableStyleLight1', showFirstColumn=False, showLastColumn=False,
                                         showRowStripes=False, showColumnStripes=False)
     ws.add_table(tab)
-    ws.freeze_panes = 'D%d' % (H + 1)
+    ws.freeze_panes = 'E%d' % (H + 1)
 
     # usinas com observacao do time que sairam do plano: lista abaixo (nao perde o texto)
     sairam = {k: v for k, v in obs_antigas.items() if k not in set(R['chaves'])}
