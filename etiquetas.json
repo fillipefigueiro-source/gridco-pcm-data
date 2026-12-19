@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-19T20:50:23Z",
+  "geradoEm": "2026-12-19T22:28:15Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7398,
-        "emAberto": 24,
+        "total": 7400,
+        "emAberto": 25,
         "atrasadas": 19,
-        "concluidas30d": 1012,
-        "concluidas7d": 265,
-        "naSemanaCorrente": 214
+        "concluidas30d": 1013,
+        "concluidas7d": 266,
+        "naSemanaCorrente": 216
       },
       "mttr": {
-        "horas": 9.73,
-        "label": "9h 44min",
-        "amostra": 1012
+        "horas": 9.72,
+        "label": "9h 43min",
+        "amostra": 1013
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W51",
-          "criadas": 216,
-          "finalizadas": 217
+          "criadas": 218,
+          "finalizadas": 218
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7398,
-            "emAberto": 24
+            "total": 7400,
+            "emAberto": 25
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 24,
+      "total": 25,
       "atrasadas": 19,
       "porStatus": {
-        "naoIniciada": 16,
+        "naoIniciada": 17,
         "emProgresso": 0,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 24
+        "(sem equipe)": 25
       },
       "oss": [
         {
@@ -439,6 +439,24 @@
           "linkFracttal": "",
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "22810",
+          "ativo": "Thopen - Santo Inácio 1 e 2 - SP  Santo Inácio  São Paulo Brasil { THPN-STI100 }",
+          "equipe": "",
+          "responsavel": "Henri Almeida ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Henri Almeida ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-STI100] - Religamento do THPN-STI100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-19",
+          "dataCriacao": "2026-12-19",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         },
         {
           "osId": "22808",
@@ -3533,12 +3551,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2848,
+      "historicoTotal": 2849,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6638,
+        "local": 6640,
         "remotoEmAberto": 0,
-        "localEmAberto": 24,
+        "localEmAberto": 25,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3833,9 +3851,9 @@
       "total": 102,
       "atrasadas": 76,
       "porStatus": {
-        "naoIniciada": 86,
-        "emProgresso": 1,
-        "pausada": 15,
+        "naoIniciada": 85,
+        "emProgresso": 3,
+        "pausada": 14,
         "verificacao": 0
       },
       "porEquipe": {
@@ -4985,7 +5003,7 @@
           "responsavel": "Eduardo  Mendes",
           "criadoPor": "Davi Damasceno",
           "supervisor": "Eduardo  Mendes",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
           "criticidade": "",
           "dataProgramada": "2026-12-16",
@@ -5140,14 +5158,15 @@
           "responsavel": "Eduardo  Mendes",
           "criadoPor": "Davi Damasceno",
           "supervisor": "Eduardo  Mendes",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
           "criticidade": "",
           "dataProgramada": "2026-12-18",
           "dataCriacao": "2026-12-15",
-          "dataInicial": "",
+          "dataInicial": "2026-12-19",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 96.0,
           "atrasada": true
         },
         {
@@ -16425,6 +16444,23 @@
   },
   "ossPublicas": [
     {
+      "osId": "22810",
+      "ativo": "Thopen - Santo Inácio 1 e 2 - SP  Santo Inácio  São Paulo Brasil { THPN-STI100 }",
+      "equipe": "",
+      "responsavel": "Henri Almeida ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Henri Almeida ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-STI100] - Religamento do THPN-STI100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-19",
+      "dataCriacao": "2026-12-19",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "22808",
       "ativo": "Thopen - Cidade Gaúcha 1 - PR 2ª Seção Colônia Tapejara, Lote N 152-Re, 153 e 154 Cidade Gaúcha  Paraná Brasil { THPN-CGH100 }",
       "equipe": "",
@@ -17421,14 +17457,15 @@
       "responsavel": "Eduardo  Mendes",
       "criadoPor": "Davi Damasceno",
       "supervisor": "Eduardo  Mendes",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
       "criticidade": "",
       "dataProgramada": "2026-12-18",
       "dataCriacao": "2026-12-15",
-      "dataInicial": "",
+      "dataInicial": "2026-12-19",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 96.0
     },
     {
       "osId": "22393",
@@ -17677,7 +17714,7 @@
       "responsavel": "Eduardo  Mendes",
       "criadoPor": "Davi Damasceno",
       "supervisor": "Eduardo  Mendes",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[Grid Co.] - MPA - Transformador (Noturno e ensaios)",
       "criticidade": "",
       "dataProgramada": "2026-12-16",
@@ -23474,8 +23511,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3932,
-  "totalGeral": 10414,
+  "historicoTotal": 3933,
+  "totalGeral": 10416,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
