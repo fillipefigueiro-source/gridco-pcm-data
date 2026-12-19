@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-19T15:49:30Z",
+  "geradoEm": "2026-12-19T16:42:45Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7386,
-        "emAberto": 27,
+        "total": 7390,
+        "emAberto": 28,
         "atrasadas": 19,
-        "concluidas30d": 997,
-        "concluidas7d": 250,
-        "naSemanaCorrente": 202
+        "concluidas30d": 1000,
+        "concluidas7d": 253,
+        "naSemanaCorrente": 206
       },
       "mttr": {
-        "horas": 9.88,
-        "label": "9h 53min",
-        "amostra": 997
+        "horas": 9.85,
+        "label": "9h 51min",
+        "amostra": 1000
       },
       "tendencia4Semanas": [
         {
@@ -38,22 +38,22 @@
         },
         {
           "semana": "W51",
-          "criadas": 204,
-          "finalizadas": 202
+          "criadas": 208,
+          "finalizadas": 205
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7386,
-            "emAberto": 27
+            "total": 7390,
+            "emAberto": 28
           }
         ],
         "responsaveis": [
           {
             "nome": "Raphael Vitoriano",
-            "total": 848,
+            "total": 849,
             "emAberto": 0
           },
           {
@@ -68,7 +68,7 @@
           },
           {
             "nome": "Italo  Lustosa",
-            "total": 384,
+            "total": 385,
             "emAberto": 1
           },
           {
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 27,
+      "total": 28,
       "atrasadas": 19,
       "porStatus": {
         "naoIniciada": 18,
-        "emProgresso": 1,
+        "emProgresso": 2,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 27
+        "(sem equipe)": 28
       },
       "oss": [
         {
@@ -441,6 +441,24 @@
           "atrasada": true
         },
         {
+          "osId": "22799",
+          "ativo": "Thopen - Taguai 1 e 2 - SP Taguaí - SP, CEP 18890-000 Taguai  São Paulo Brasil { THPN-TGI100 }",
+          "equipe": "",
+          "responsavel": "Rafael Zocarato ",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Rafael Zocarato ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-TGI100] - Religamento do THPN-TGI100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-19",
+          "dataCriacao": "2026-12-19",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "22795",
           "ativo": "Athon - Santa Maria do Pará 1 - PA  Santa Maria do Pará  Pará Brasil { ATHN-SMP100 }",
           "equipe": "",
@@ -520,14 +538,15 @@
           "responsavel": "Adriano  Moraes",
           "criadoPor": "ItaloLustosa",
           "supervisor": "Adriano  Moraes",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-PCN100] - Religamento do THPN-PCN100",
           "criticidade": "",
           "dataProgramada": "2026-12-19",
           "dataCriacao": "2026-12-19",
-          "dataInicial": "",
+          "dataInicial": "2026-12-19",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3588,12 +3607,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2833,
+      "historicoTotal": 2836,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6626,
+        "local": 6630,
         "remotoEmAberto": 0,
-        "localEmAberto": 27,
+        "localEmAberto": 28,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -16480,6 +16499,23 @@
   },
   "ossPublicas": [
     {
+      "osId": "22799",
+      "ativo": "Thopen - Taguai 1 e 2 - SP Taguaí - SP, CEP 18890-000 Taguai  São Paulo Brasil { THPN-TGI100 }",
+      "equipe": "",
+      "responsavel": "Rafael Zocarato ",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Rafael Zocarato ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-TGI100] - Religamento do THPN-TGI100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-19",
+      "dataCriacao": "2026-12-19",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "22795",
       "ativo": "Athon - Santa Maria do Pará 1 - PA  Santa Maria do Pará  Pará Brasil { ATHN-SMP100 }",
       "equipe": "",
@@ -16555,14 +16591,15 @@
       "responsavel": "Adriano  Moraes",
       "criadoPor": "ItaloLustosa",
       "supervisor": "Adriano  Moraes",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-PCN100] - Religamento do THPN-PCN100",
       "criticidade": "",
       "dataProgramada": "2026-12-19",
       "dataCriacao": "2026-12-19",
-      "dataInicial": "",
+      "dataInicial": "2026-12-19",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -23577,8 +23614,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3917,
-  "totalGeral": 10402,
+  "historicoTotal": 3920,
+  "totalGeral": 10406,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
