@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-19T12:55:10Z",
+  "geradoEm": "2026-12-19T13:47:57Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7380,
-        "emAberto": 26,
+        "total": 7383,
+        "emAberto": 27,
         "atrasadas": 20,
-        "concluidas30d": 992,
-        "concluidas7d": 245,
-        "naSemanaCorrente": 197
+        "concluidas30d": 994,
+        "concluidas7d": 247,
+        "naSemanaCorrente": 200
       },
       "mttr": {
-        "horas": 9.9,
-        "label": "9h 54min",
-        "amostra": 992
+        "horas": 9.88,
+        "label": "9h 53min",
+        "amostra": 994
       },
       "tendencia4Semanas": [
         {
@@ -38,28 +38,28 @@
         },
         {
           "semana": "W51",
-          "criadas": 198,
-          "finalizadas": 197
+          "criadas": 201,
+          "finalizadas": 199
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7380,
-            "emAberto": 26
+            "total": 7383,
+            "emAberto": 27
           }
         ],
         "responsaveis": [
           {
             "nome": "Raphael Vitoriano",
-            "total": 846,
+            "total": 847,
             "emAberto": 0
           },
           {
             "nome": "Marcos  Camargo",
-            "total": 569,
-            "emAberto": 1
+            "total": 570,
+            "emAberto": 2
           },
           {
             "nome": "Felipe Silva",
@@ -68,7 +68,7 @@
           },
           {
             "nome": "Italo  Lustosa",
-            "total": 383,
+            "total": 384,
             "emAberto": 1
           },
           {
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 26,
+      "total": 27,
       "atrasadas": 20,
       "porStatus": {
         "naoIniciada": 18,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 26
+        "(sem equipe)": 27
       },
       "oss": [
         {
@@ -459,20 +459,39 @@
           "atrasada": true
         },
         {
-          "osId": "22786",
-          "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
+          "osId": "22790",
+          "ativo": "Thopen - Colorado 1 - PR Zona Rural S/N Colorado  Paraná Brasil { THPN-CLR100 }",
           "equipe": "",
-          "responsavel": "Milton Ramos ",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Milton Ramos ",
+          "responsavel": "Marcos  Camargo",
+          "criadoPor": "ItaloLustosa",
+          "supervisor": "Marcos  Camargo",
           "status": "Não Iniciada",
-          "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
+          "tarefa": "[THPN-CLR100] - Religamento do THPN-CLR100",
           "criticidade": "",
           "dataProgramada": "2026-12-19",
           "dataCriacao": "2026-12-19",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "22786",
+          "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
+          "equipe": "",
+          "responsavel": "Milton Ramos ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Milton Ramos ",
+          "status": "Em progresso",
+          "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
+          "criticidade": "",
+          "dataProgramada": "2026-12-19",
+          "dataCriacao": "2026-12-19",
+          "dataInicial": "2026-12-19",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3569,12 +3588,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2828,
+      "historicoTotal": 2830,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6620,
+        "local": 6623,
         "remotoEmAberto": 0,
-        "localEmAberto": 26,
+        "localEmAberto": 27,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -5973,25 +5992,6 @@
           "atrasada": false
         },
         {
-          "osId": "20733",
-          "ativo": "Sistema de Segurança Zona Rural, s/n São Bento do Una  Pernambuco Brasil { THPN-SBU100-SSEG1 }",
-          "equipe": "",
-          "responsavel": "Ygo Leite ",
-          "criadoPor": "Milena Araújo",
-          "supervisor": "Ygo Leite ",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Sistema de Segurança",
-          "criticidade": "",
-          "dataProgramada": "2026-12-02",
-          "dataCriacao": "2026-11-27",
-          "dataInicial": "2026-12-16",
-          "dataFinal": "2026-12-16",
-          "linkFracttal": "",
-          "horasAteAbrir": 456.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "20447",
           "ativo": "QGBT 2  Demerval Lobão  Piauí Brasil { DML100-QGBT2 }",
           "equipe": "",
@@ -7436,6 +7436,25 @@
           "atrasada": false
         },
         {
+          "osId": "18939",
+          "ativo": "Transformador 2 COMTRAFO     { MAB200-TRFR2 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "James Chaves ",
+          "status": "Finalizados",
+          "tarefa": "[Athon] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2026-11-25",
+          "dataCriacao": "2026-11-09",
+          "dataInicial": "2026-12-01",
+          "dataFinal": "2026-12-01",
+          "linkFracttal": "",
+          "horasAteAbrir": 528.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
           "osId": "19283",
           "ativo": "Transformador 2      { BES100-TRFR2 }",
           "equipe": "",
@@ -7741,13 +7760,13 @@
         },
         {
           "osId": "20436",
-          "ativo": "Estrutura Trackers  Poconé  Mato Grosso Brasil { PCN100-ETKR1 }",
+          "ativo": "Cabine 1  Poconé  Mato Grosso Brasil { PCN100-CABN1 }",
           "equipe": "",
           "responsavel": "Adriano  Moraes",
           "criadoPor": "Milena Araújo",
           "supervisor": "Adriano  Moraes",
           "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Tracker",
+          "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
           "criticidade": "",
           "dataProgramada": "2026-12-07",
           "dataCriacao": "2026-11-25",
@@ -16461,20 +16480,38 @@
   },
   "ossPublicas": [
     {
-      "osId": "22786",
-      "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
+      "osId": "22790",
+      "ativo": "Thopen - Colorado 1 - PR Zona Rural S/N Colorado  Paraná Brasil { THPN-CLR100 }",
       "equipe": "",
-      "responsavel": "Milton Ramos ",
-      "criadoPor": "LuelySantos",
-      "supervisor": "Milton Ramos ",
+      "responsavel": "Marcos  Camargo",
+      "criadoPor": "ItaloLustosa",
+      "supervisor": "Marcos  Camargo",
       "status": "Não Iniciada",
-      "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
+      "tarefa": "[THPN-CLR100] - Religamento do THPN-CLR100",
       "criticidade": "",
       "dataProgramada": "2026-12-19",
       "dataCriacao": "2026-12-19",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "22786",
+      "ativo": "Thopen - Sorocaba 1 - SP Avenida Francisco Roldão Sanches, nº 3.333 Sorocaba  São Paulo Brasil { THPN-SCB100 }",
+      "equipe": "",
+      "responsavel": "Milton Ramos ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Milton Ramos ",
+      "status": "Em progresso",
+      "tarefa": "[Thopen - Sorocaba 1 - SP] - Religamento do Thopen - Sorocaba 1 - SP",
+      "criticidade": "",
+      "dataProgramada": "2026-12-19",
+      "dataCriacao": "2026-12-19",
+      "dataInicial": "2026-12-19",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -23539,8 +23576,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3912,
-  "totalGeral": 10396,
+  "historicoTotal": 3914,
+  "totalGeral": 10399,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
