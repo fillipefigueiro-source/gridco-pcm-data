@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-20T12:31:52Z",
+  "geradoEm": "2026-12-20T13:24:59Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7415,
-        "emAberto": 28,
+        "total": 7416,
+        "emAberto": 29,
         "atrasadas": 23,
         "concluidas30d": 993,
         "concluidas7d": 259,
-        "naSemanaCorrente": 231
+        "naSemanaCorrente": 232
       },
       "mttr": {
         "horas": 9.89,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W51",
-          "criadas": 233,
+          "criadas": 234,
           "finalizadas": 230
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7415,
-            "emAberto": 28
+            "total": 7416,
+            "emAberto": 29
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 28,
+      "total": 29,
       "atrasadas": 23,
       "porStatus": {
         "naoIniciada": 20,
-        "emProgresso": 1,
+        "emProgresso": 2,
         "pausada": 7,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 28
+        "(sem equipe)": 29
       },
       "oss": [
         {
@@ -513,6 +513,24 @@
           "atrasada": true
         },
         {
+          "osId": "22834",
+          "ativo": "Cabine 4 Estrada da Areia Branca, s/n Jacundá  Pará Brasil { JCD100-CABN4 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "James Chaves ",
+          "status": "Não Iniciada",
+          "tarefa": "[JCD100-CABN4] - Religamento do JCD100-CABN4",
+          "criticidade": "",
+          "dataProgramada": "2026-12-20",
+          "dataCriacao": "2026-12-20",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "22832",
           "ativo": "CGC - Santo Antônio da Platina - PR Estrada Rural S/N, Zona Rural, (próximo à PR-439) Santo Antônio da Platina  Paraná Brasil { CGC-SAP100 }",
           "equipe": "",
@@ -555,14 +573,15 @@
           "responsavel": "Valdério Paz ",
           "criadoPor": "Maria Emanuella de Souza Mota ",
           "supervisor": "Valdério Paz ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-RDR200-CABN1] - Religamento do THPN-RDR200-CABN1",
           "criticidade": "",
           "dataProgramada": "2026-12-20",
           "dataCriacao": "2026-12-20",
-          "dataInicial": "",
+          "dataInicial": "2026-12-20",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3608,9 +3627,9 @@
       "historicoTotal": 2845,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6655,
+        "local": 6656,
         "remotoEmAberto": 0,
-        "localEmAberto": 28,
+        "localEmAberto": 29,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -16498,6 +16517,23 @@
   },
   "ossPublicas": [
     {
+      "osId": "22834",
+      "ativo": "Cabine 4 Estrada da Areia Branca, s/n Jacundá  Pará Brasil { JCD100-CABN4 }",
+      "equipe": "",
+      "responsavel": "James Chaves ",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "James Chaves ",
+      "status": "Não Iniciada",
+      "tarefa": "[JCD100-CABN4] - Religamento do JCD100-CABN4",
+      "criticidade": "",
+      "dataProgramada": "2026-12-20",
+      "dataCriacao": "2026-12-20",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "22832",
       "ativo": "CGC - Santo Antônio da Platina - PR Estrada Rural S/N, Zona Rural, (próximo à PR-439) Santo Antônio da Platina  Paraná Brasil { CGC-SAP100 }",
       "equipe": "",
@@ -16538,14 +16574,15 @@
       "responsavel": "Valdério Paz ",
       "criadoPor": "Maria Emanuella de Souza Mota ",
       "supervisor": "Valdério Paz ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-RDR200-CABN1] - Religamento do THPN-RDR200-CABN1",
       "criticidade": "",
       "dataProgramada": "2026-12-20",
       "dataCriacao": "2026-12-20",
-      "dataInicial": "",
+      "dataInicial": "2026-12-20",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -23621,7 +23658,7 @@
     }
   ],
   "historicoTotal": 3929,
-  "totalGeral": 10431,
+  "totalGeral": 10432,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
