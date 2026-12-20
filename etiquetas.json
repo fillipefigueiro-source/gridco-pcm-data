@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-20T17:59:18Z",
+  "geradoEm": "2026-12-20T19:01:20Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-14 .. 2026-12-20",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7427,
-        "emAberto": 31,
+        "total": 7428,
+        "emAberto": 30,
         "atrasadas": 22,
-        "concluidas30d": 1002,
-        "concluidas7d": 268,
-        "naSemanaCorrente": 243
+        "concluidas30d": 1004,
+        "concluidas7d": 270,
+        "naSemanaCorrente": 244
       },
       "mttr": {
-        "horas": 9.83,
-        "label": "9h 50min",
-        "amostra": 1002
+        "horas": 9.81,
+        "label": "9h 48min",
+        "amostra": 1004
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W51",
-          "criadas": 245,
-          "finalizadas": 239
+          "criadas": 246,
+          "finalizadas": 241
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7427,
-            "emAberto": 31
+            "total": 7428,
+            "emAberto": 30
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 31,
+      "total": 30,
       "atrasadas": 22,
       "porStatus": {
-        "naoIniciada": 19,
-        "emProgresso": 5,
-        "pausada": 7,
+        "naoIniciada": 18,
+        "emProgresso": 3,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 31
+        "(sem equipe)": 30
       },
       "oss": [
         {
@@ -428,7 +428,7 @@
           "responsavel": "Ronaldo  Silva",
           "criadoPor": "LuelySantos",
           "supervisor": "Ronaldo  Silva",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[Thopen - Cidade Gaúcha 1 - PR] - Religamento do Thopen - Cidade Gaúcha 1 - PR",
           "criticidade": "",
           "dataProgramada": "2026-12-19",
@@ -513,25 +513,6 @@
           "atrasada": false
         },
         {
-          "osId": "22849",
-          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Rúben Nunes da Silva ",
-          "supervisor": "Carlos  Godoi",
-          "status": "Em progresso",
-          "tarefa": "[TPP100-CABN1] - Religamento do TPP100-CABN1",
-          "criticidade": "",
-          "dataProgramada": "2026-12-20",
-          "dataCriacao": "2026-12-20",
-          "dataInicial": "2026-12-20",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "22845",
           "ativo": "Inversor 1.17 Huawei SUN2000-100KTL-H1    { PTL200-INVR1.17 }",
           "equipe": "",
@@ -575,7 +556,7 @@
           "responsavel": "Janderson Miranda ",
           "criadoPor": "Maria Emanuella de Souza Mota ",
           "supervisor": "Janderson Miranda ",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[THPN-CLN100-CABN5] - Religamento do THPN-CLN100-CABN5",
           "criticidade": "",
           "dataProgramada": "2026-12-20",
@@ -612,14 +593,15 @@
           "responsavel": "Rafael Zocarato ",
           "criadoPor": "Maria Emanuella de Souza Mota ",
           "supervisor": "Rafael Zocarato ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[CGC-SAP100] - Religamento do CGC-SAP100",
           "criticidade": "",
           "dataProgramada": "2026-12-20",
           "dataCriacao": "2026-12-20",
-          "dataInicial": "",
+          "dataInicial": "2026-12-20",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -662,6 +644,26 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "22849",
+          "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[TPP100-CABN1] - Religamento do TPP100-CABN1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-20",
+          "dataCriacao": "2026-12-20",
+          "dataInicial": "2026-12-20",
+          "dataFinal": "2026-12-20",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "22841",
           "ativo": "Thopen - Colorado 2 - PR Sítio São Francisco, s/n, Zona Rural Colorado  Paraná Brasil { THPN-CLR200 }",
@@ -3641,34 +3643,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "14686",
-          "ativo": "Athon - Marabá 2 - PA Rua Bom Jesus, S/N Marabá  Pará Brasil { ATHN-MAB200 }",
-          "equipe": "",
-          "responsavel": "James Chaves ",
-          "criadoPor": "Lucas  Nascimento",
-          "supervisor": "James Chaves ",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-26",
-          "dataCriacao": "2026-09-26",
-          "dataInicial": "2026-09-26",
-          "dataFinal": "2026-09-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2854,
+      "historicoTotal": 2856,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6667,
+        "local": 6668,
         "remotoEmAberto": 0,
-        "localEmAberto": 31,
+        "localEmAberto": 30,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -16573,24 +16555,6 @@
       "modalidade": "local"
     },
     {
-      "osId": "22849",
-      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
-      "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "Carlos  Godoi",
-      "status": "Em progresso",
-      "tarefa": "[TPP100-CABN1] - Religamento do TPP100-CABN1",
-      "criticidade": "",
-      "dataProgramada": "2026-12-20",
-      "dataCriacao": "2026-12-20",
-      "dataInicial": "2026-12-20",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "modalidade": "local"
-    },
-    {
       "osId": "22845",
       "ativo": "Inversor 1.17 Huawei SUN2000-100KTL-H1    { PTL200-INVR1.17 }",
       "equipe": "",
@@ -16632,7 +16596,7 @@
       "responsavel": "Janderson Miranda ",
       "criadoPor": "Maria Emanuella de Souza Mota ",
       "supervisor": "Janderson Miranda ",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[THPN-CLN100-CABN5] - Religamento do THPN-CLN100-CABN5",
       "criticidade": "",
       "dataProgramada": "2026-12-20",
@@ -16667,14 +16631,15 @@
       "responsavel": "Rafael Zocarato ",
       "criadoPor": "Maria Emanuella de Souza Mota ",
       "supervisor": "Rafael Zocarato ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[CGC-SAP100] - Religamento do CGC-SAP100",
       "criticidade": "",
       "dataProgramada": "2026-12-20",
       "dataCriacao": "2026-12-20",
-      "dataInicial": "",
+      "dataInicial": "2026-12-20",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -16719,7 +16684,7 @@
       "responsavel": "Ronaldo  Silva",
       "criadoPor": "LuelySantos",
       "supervisor": "Ronaldo  Silva",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[Thopen - Cidade Gaúcha 1 - PR] - Religamento do Thopen - Cidade Gaúcha 1 - PR",
       "criticidade": "",
       "dataProgramada": "2026-12-19",
@@ -21527,6 +21492,26 @@
       "atrasada": false
     },
     {
+      "osId": "22849",
+      "ativo": "Cabine 1  Tupi Paulista  São Paulo Brasil { TPP100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[TPP100-CABN1] - Religamento do TPP100-CABN1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-20",
+      "dataCriacao": "2026-12-20",
+      "dataInicial": "2026-12-20",
+      "dataFinal": "2026-12-20",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22841",
       "ativo": "Thopen - Colorado 2 - PR Sítio São Francisco, s/n, Zona Rural Colorado  Paraná Brasil { THPN-CLR200 }",
       "equipe": "",
@@ -23716,29 +23701,10 @@
       "horasAteAbrir": 192.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "21169",
-      "ativo": "Inversor 6.1 Huawei SUN2000-250KTL-H1    { SMP100-INVR6.1 }",
-      "equipe": "",
-      "responsavel": "Gilson Souza ",
-      "criadoPor": "Levi Maia ",
-      "supervisor": "Gilson Souza ",
-      "status": "Finalizados",
-      "tarefa": "[Inversor 6.1] - Recomposição de String",
-      "criticidade": "",
-      "dataProgramada": "2026-12-02",
-      "dataCriacao": "2026-12-02",
-      "dataInicial": "2026-12-03",
-      "dataFinal": "2026-12-03",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3938,
-  "totalGeral": 10443,
+  "historicoTotal": 3940,
+  "totalGeral": 10444,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
