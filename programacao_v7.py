@@ -394,6 +394,41 @@ USINA_DIAS: dict = {}
 DIAS_SEM_PROGRAMACAO: dict = {}
 _RE_SEM_PROG = re.compile(r'^@\s*sem\s+programa[cç][aã]o\b', re.I)
 
+# A folga de um responsável (21/12/2026; o programador do PCM: "excluir dias da programação para todos ou para um
+# responsável específico [...] às vezes o pessoal tem dias que vai precisar ficar livre"; Levi: "por padrão, ficaria
+# todos"): a mesma linha, com o nome depois do dia — @sem programação ter @Nome do Responsável = motivo. Sem nome (ou
+# @todos), o dia sai para todos, como acima. Com nome, sai só das usinas dele (a coluna Responsável da planilha, o
+# `_resolver_responsavel`): as outras usinas e equipes programam normalmente (`_resp_de_folga`).
+# Preenchidas em _carregar_pins(). {responsável normalizado: {dia 0..4: motivo}} e {responsável normalizado: (linha, texto, nome)}
+RESP_SEM_PROGRAMACAO: dict = {}
+RESP_SEM_PROG_LINHAS: dict = {}
+
+
+def _norm_resp(s):
+    """O nome do responsável para comparar: sem acento, sem caixa, um espaço só."""
+    s = ''.join(c for c in unicodedata.normalize('NFD', str(s or '').lower()) if unicodedata.category(c) != 'Mn')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _resp_de_folga(usina, di):
+    """O responsável desta usina está de folga no dia `di` (0-4)? Sem regra de folga, ninguém está."""
+    if not RESP_SEM_PROGRAMACAO:
+        return False
+    return di in RESP_SEM_PROGRAMACAO.get(_norm_resp(_resolver_responsavel(usina)), ())
+
+
+def _conferir_responsaveis_da_folga():
+    """O nome da linha de folga existe na coluna Responsável do cadastro? O que não existe não tira dia de ninguém, e
+    a geração diz (nome digitado errado passaria calado). Roda depois de o cadastro carregar (`MAP_RESPONSAVEL`)."""
+    if not RESP_SEM_PROGRAMACAO or not MAP_RESPONSAVEL:
+        return
+    conhecidos = {_norm_resp(v) for v in MAP_RESPONSAVEL.values()}
+    for _n, (_lineno, _linha, _nome) in RESP_SEM_PROG_LINHAS.items():
+        if _n not in conhecidos:
+            OBS_PROBLEMAS.append((_lineno, _linha,
+                f"responsável '{_nome}' não está no cadastro das usinas (coluna Responsável): a folga não tirou dia "
+                f"de nenhuma usina"))
+
 
 def _norm_usina(s):
     import unicodedata as _u
@@ -515,11 +550,24 @@ def _carregar_pins():
         if _m_sp:
             # @sem programação qui = motivo  → nenhuma equipe programa no dia (como feriado nacional)
             _dias_s, _, _motivo = ln_s[_m_sp.end():].partition('=')
+            # com nome depois do dia (21/12/2026), a folga é só das usinas daquele responsável; @todos é o padrão
+            _dias_s, _, _quem_s = _dias_s.partition('@')
+            _quem = [q for q in (' '.join(x.strip(' ,;').split()) for x in _quem_s.split('@')) if q]
+            _quem = [q for q in _quem if _norm_resp(q) not in ('todos', 'all', 'todas')]
             _toks_sp = [d for d in re.split(r'[,\s]+', _dias_s.strip()) if d]
             _dias_sp = {i for i in (_dia_idx(d) for d in _toks_sp) if i is not None}
             if not _dias_sp:
                 OBS_PROBLEMAS.append((_lineno, ln_s,
                     "nenhum dia reconhecido — use: @sem programação qui = motivo"))
+            elif _quem:
+                for _q in _quem:
+                    for _i in _dias_sp:
+                        RESP_SEM_PROGRAMACAO.setdefault(_norm_resp(_q), {})[_i] = _motivo.strip()
+                    RESP_SEM_PROG_LINHAS[_norm_resp(_q)] = (_lineno, ln_s, _q)
+                _dn_sp = {0: 'seg', 1: 'ter', 2: 'qua', 3: 'qui', 4: 'sex'}
+                OBS_ENTENDIDAS.append(
+                    f"@sem programação {', '.join(_dn_sp[i] for i in sorted(_dias_sp))} → só as usinas de "
+                    f"{', '.join(_quem)} ficam sem tarefa" + (f" ({_motivo.strip()})" if _motivo.strip() else ""))
             else:
                 for _i in _dias_sp:
                     DIAS_SEM_PROGRAMACAO[_i] = _motivo.strip()
@@ -631,7 +679,7 @@ def _carregar_pins():
     # v9 (eco): se havia linhas com cara de estruturada e NENHUMA foi entendida, não é
     # erro de digitação — é arquivo corrompido ou salvo em codificação errada.
     _estruturadas = sum(1 for _, l in OBSERVACOES_SEMANA if ';' in l)
-    if _estruturadas >= 3 and not pins and not OS_EXCLUIDAS and not USINA_DIAS and not DIAS_SEM_PROGRAMACAO:
+    if _estruturadas >= 3 and not pins and not OS_EXCLUIDAS and not USINA_DIAS and not DIAS_SEM_PROGRAMACAO and not RESP_SEM_PROGRAMACAO:
         relatorio_observacoes()
         raise SystemExit(
             f'ABORTADO: {_estruturadas} linhas com ";" em Observacoes_Semana.txt e '
@@ -691,6 +739,9 @@ def _resolver_responsavel(ativo_str):
         if nrm.startswith(k) or k in nrm:
             return v
     return ''
+
+
+_conferir_responsaveis_da_folga()
 INPUT_BD       = os.path.join(BASE_DIR, 'BD_Relatório Semanal.xlsx')
 INPUT_CONFIAB  = os.path.join(BASE_DIR, 'Planilha Confiabilidade R00.xlsx')
 INPUT_PRIOR    = os.path.join(BASE_DIR, 'Lista_Prioridades_GridCo.xlsx')
@@ -1997,6 +2048,8 @@ def _usina_pode_no_dia(u, di):
             if di not in dias:
                 return False
             break
+    if _resp_de_folga(u, di):          # a folga do responsável da usina (21/12/2026)
+        return False
     return di not in _mun_dias_bloqueados(u)
 
 
@@ -2157,6 +2210,14 @@ def schedule_team(equipe, tarefas_all):
     for os_id, tks in by_os.items():
         total_min = sum(int(round(tk['dur_h']*60)) for tk in tks) + GAP_BETWEEN_OS*(len(tks)-1)
         uteis = [(di, dc) for di, dc in enumerate(day_caps) if not dc.is_holiday]
+        # a folga do responsável da usina vale à noite também (21/12/2026): a MPA não entra no dia da folga
+        _uteis_resp = [(di, dc) for di, dc in uteis if not _resp_de_folga(tks[0]['ativo'], di)]
+        if uteis and not _uteis_resp:
+            for tk in tks:
+                pendentes.append(_pend(equipe, tk, 'Responsável da usina de folga em todos os dias úteis da semana; '
+                                                   'entra na próxima semana'))
+            continue
+        uteis = _uteis_resp
         if not uteis:
             for tk in tks:
                 pendentes.append(_pend(equipe, tk, 'Sem dia útil na semana (feriados)'))
@@ -2353,10 +2414,11 @@ def schedule_team(equipe, tarefas_all):
         # próximo. E se não caber na semana, tem que explicar o motivo"): passa ao dia seguinte da semana, nunca
         # forçada (até 30/11 entrava com [EXCEDE HH] no dia cheio); sem folga até sexta, pendência com o motivo.
         for tk in coletas_com_dia:
-            dias = [d for d in range(tk['coleta_dia'], 5) if not day_caps[d].is_holiday]
+            dias = [d for d in range(tk['coleta_dia'], 5)
+                    if not day_caps[d].is_holiday and not _resp_de_folga(tk['ativo'], d)]
             if not dias:
                 pendentes.append(_pend(equipe, tk, 'Coleta de geração: a data programada e o resto da semana são '
-                                                   'feriado; entra na próxima semana'))
+                                                   'feriado ou folga do responsável; entra na próxima semana'))
                 continue
             res = None
             for di in dias:
