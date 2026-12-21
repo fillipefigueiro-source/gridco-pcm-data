@@ -178,6 +178,21 @@ const rexFinBd = s => String(s || '').toLowerCase().indexOf('finaliz') >= 0;
 // em nenhum cálculo (não mobiliza campo) — vira só nota informativa.
 const REX_GRUPOS = ['Preventivas', 'Corretiva', 'Corretiva Emergencial', 'Religamento',
                     'Inspeção', 'Handover', 'Administrativa', 'Zeladoria', 'Preditiva', 'Outros'];
+// Relação preventiva × corretiva da semana (21/12/2026, Fabrício): preventiva = Preventiva,
+// Handover, Handback e Preditiva; corretiva = Corretiva, Corretiva Emergencial, Inspeção e
+// Religamento (local). Administrativa fica FORA da relação até decidir onde entra; zeladoria
+// e outros também. Religamento remoto já não entra em nada.
+const REX_PC_PREV = ['Preventivas', 'Handover', 'Preditiva'];
+const REX_PC_CORR = ['Corretiva', 'Corretiva Emergencial', 'Inspeção', 'Religamento'];
+function rexPcClasse(tipo) {
+  const g = rexGrupoBd(tipo);
+  if (g === 'Remoto') return null;
+  if (REX_PC_PREV.includes(g)) return 'prev';
+  if (REX_PC_CORR.includes(g)) return 'corr';
+  if (g === 'Administrativa') return 'adm';
+  const sem = String(tipo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return sem.startsWith('handback') ? 'prev' : 'out';
+}
 function rexGrupoBd(tipo) {
   const t = String(tipo || '');
   if (/^Religamento Remoto/i.test(t)) return 'Remoto';
@@ -240,6 +255,18 @@ function rexSemanas(bd) {
       const o = M[k || '—'] || (M[k || '—'] = { p: 0, f: 0, np: 0, nf: 0 });
       if (plano) { o.p++; if (feito) o.f++; } else { o.np++; if (feito) o.nf++; }
     };
+    // por USINA e por CLUSTER, aberto por tipo (substitui cliente/cluster em 21/12/2026)
+    // + contagem preventiva × corretiva (plano + fora do plano)
+    const GU = {}, GK = {}, UC = {};
+    const PC = { prev: { n: 0, f: 0 }, corr: { n: 0, f: 0 }, adm: { n: 0, f: 0 }, out: { n: 0, f: 0 } };
+    const dimT = (x, gk, plano, feito) => {
+      const u = String(x.usina || '—').replace(/\s*-\s*[A-Z]{2}\s*$/, '').trim() || '—', k = rexClu(x.cluster);
+      UC[u] = k;
+      dim(GU[u] || (GU[u] = {}), gk, plano, feito);
+      dim(GK[k] || (GK[k] = {}), gk, plano, feito);
+      const c = rexPcClasse(x.tipo);
+      if (c) { PC[c].n++; if (feito) PC[c].f++; }
+    };
     let plan = 0, fin = 0, npT = 0, npF = 0;
     rows.forEach(r => {
       const feito = rexFinBd(r.status);
@@ -250,13 +277,13 @@ function rexSemanas(bd) {
         const o = NP[gk] || (NP[gk] = { p: 0, f: 0 });
         o.p++; npT++;
         if (feito) { o.f++; npF++; }
-        dim(GC, r.cliente, false, feito); dim(GR, rexClu(r.cluster), false, feito);
+        dim(GC, r.cliente, false, feito); dim(GR, rexClu(r.cluster), false, feito); dimT(r, gk, false, feito);
         return;
       }
       const g = G[gk] || (G[gk] = { p: 0, f: 0 });
       g.p++; plan++;
       if (feito) { g.f++; fin++; }
-      dim(GC, r.cliente, true, feito); dim(GR, rexClu(r.cluster), true, feito);
+      dim(GC, r.cliente, true, feito); dim(GR, rexClu(r.cluster), true, feito); dimT(r, gk, true, feito);
       const cl = CLM.get(r.cluster) || { cluster: r.cluster || '—', usinas: new Set(), p: 0, f: 0, dias: {} };
       cl.usinas.add(rexUsiCurta(r.usina)); cl.p++;
       const dk = REX_DIA[String(r.dia || '')] || '—';
@@ -292,13 +319,13 @@ function rexSemanas(bd) {
         const gp = G[g] || (G[g] = { p: 0, f: 0 });
         gp.p++; plan++;
         if (fimSem) { gp.f++; fin++; }
-        dim(GC, t.cliente, true, fimSem); dim(GR, rexClu(t.cluster), true, fimSem);
+        dim(GC, t.cliente, true, fimSem); dim(GR, rexClu(t.cluster), true, fimSem); dimT(t, g, true, fimSem);
         return;
       }
       const o = NP[g] || (NP[g] = { p: 0, f: 0 });
       o.p++; npT++;
       if (fimSem) { o.f++; npF++; }
-      dim(GC, t.cliente, false, fimSem); dim(GR, rexClu(t.cluster), false, fimSem);
+      dim(GC, t.cliente, false, fimSem); dim(GR, rexClu(t.cluster), false, fimSem); dimT(t, g, false, fimSem);
     });
     // reprogramadas: 1 linha por OS, com o maior nº de vezes
     const porOS = new Map();
@@ -324,7 +351,7 @@ function rexSemanas(bd) {
     const topMot = Object.entries(motivos).sort((x, y) => y[1] - x[1]).slice(0, 3);
     if (!plan && !npT) return;                             // semana sem nenhuma atividade no recorte
     out.push({ week: w.week, label: w.label, seg, sex, plan, fin, G, NP, npT, npF,
-      remotos, CL, abertasPlano, rolagens, corte, GC, GR, pend: pend.length, topMot,
+      remotos, CL, abertasPlano, rolagens, corte, GC, GR, GU, GK, UC, PC, pend: pend.length, topMot,
       atual: bd.semana_ativa === w.week });
   });
   return out.sort((x, y) => (x.week < y.week ? -1 : 1));
@@ -536,7 +563,7 @@ function rexFamilias(cf) {
 
 // ── tabela "Do plano | Fora do plano" genérica (tipo, cliente, supervisor) ──
 // linhas = [[rótulo, {p, f, np, nf}]]; % no formato "50% (20/40)" + TOTAL
-function rexTabAdesao(rotulo, linhas) {
+function rexTabAdesao(rotulo, linhas, cls) {
   const pc = (f, t) => t ? Math.round(100 * f / t) : 0;
   const mut = '<span class="rex-mut">—</span>';
   const pctCel = (f, t) => {
@@ -554,7 +581,7 @@ function rexTabAdesao(rotulo, linhas) {
       + '<td class="rex-div">' + (x.np ? rexN(x.np) : mut) + '</td>'
       + '<td>' + (x.np ? rexN(x.nf) : mut) + '</td>' + pctCel(x.nf, x.np) + '</tr>';
   }).join('');
-  return '<table class="rex-tbl rex-tipos">'
+  return '<table class="rex-tbl rex-tipos' + (cls ? ' ' + cls : '') + '">'
     + '<colgroup><col style="width:22%"><col style="width:12%"><col style="width:12%">'
     + '<col style="width:15%"><col style="width:12%"><col style="width:12%"><col style="width:15%"></colgroup>'
     + '<tr><th rowspan="2" style="vertical-align:bottom">' + rotulo + '</th>'
@@ -569,6 +596,41 @@ function rexTabAdesao(rotulo, linhas) {
     + '</tr></table>';
 }
 
+// linhas da tabela de tipos a partir de um mapa grupo -> {p,f,np,nf}
+const rexLinhasTipo = M_ => REX_GRUPOS.filter(g => M_[g]).map(g => [g, M_[g]]);
+// Preventivas × corretivas (21/12/2026): quanto do trabalho da semana é preventivo
+function rexPcBloco(PC) {
+  const pc = (a, b) => (a + b) ? Math.round(100 * a / (a + b)) : 0;
+  const lin = (rot, a, b) => '<tr><td class="rex-esq">' + rot + '</td><td>' + rexN(a) + '</td><td>' + rexN(b) + '</td>'
+    + '<td><b>' + pc(a, b) + '%</b></td><td><b>' + ((a + b) ? 100 - pc(a, b) : 0) + '%</b></td>'
+    + '<td class="rex-esq"><span class="rex-pcbar"><b style="width:' + pc(a, b) + '%"></b></span></td></tr>';
+  return '<div class="rex-h3">Preventivas × corretivas na semana <em>· plano + fora do plano · religamento remoto fora</em></div>'
+    + '<table class="rex-tbl rex-pc"><colgroup><col style="width:22%"><col style="width:12%"><col style="width:12%">'
+    + '<col style="width:12%"><col style="width:12%"><col></colgroup>'
+    + '<tr><th>Atividades</th><th>Preventivas</th><th>Corretivas</th><th>% preventivas</th><th>% corretivas</th>'
+    + '<th class="rex-esq">preventivas <span class="rex-pc-leg">■</span> × corretivas</th></tr>'
+    + lin('Da semana (todas)', PC.prev.n, PC.corr.n)
+    + lin('Executadas', PC.prev.f, PC.corr.f)
+    + '</table>'
+    + '<div class="rex-nota">Preventivas = Preventiva, Handover, Handback e Preditiva · Corretivas = Corretiva, '
+    + 'Corretiva Emergencial, Inspeção e Religamento local · fora da relação: Administrativas (' + rexN(PC.adm.n)
+    + ', ' + rexN(PC.adm.f) + ' executadas)' + (PC.out.n ? ' e Zeladoria/outras (' + rexN(PC.out.n) + ')' : '') + '.</div>';
+}
+// por cluster e por usina, mesma tabela de tipos (substitui cliente/cluster em 21/12/2026)
+function rexPorClusterUsina(s) {
+  const tot = M_ => Object.values(M_).reduce((a, x) => a + x.p + x.np, 0);
+  const clus = Object.keys(s.GK).sort((a, b) => tot(s.GK[b]) - tot(s.GK[a]) || a.localeCompare(b));
+  return '<div class="rex-h3">Por cluster e usina <em>· mesma régua da tabela acima · cluster com mais atividades primeiro</em></div>'
+    + clus.map(k => {
+      const us = Object.keys(s.UC).filter(u => s.UC[u] === k)
+        .sort((a, b) => tot(s.GU[b]) - tot(s.GU[a]) || a.localeCompare(b));
+      return '<div class="rex-clu-b"><div class="rex-clu-t">' + rexEsc(k === '—' ? 'sem cluster no Fracttal' : k)
+        + ' <em>· ' + us.length + (us.length === 1 ? ' usina' : ' usinas') + '</em></div>'
+        + rexTabAdesao('Cluster', rexLinhasTipo(s.GK[k]))
+        + '<div class="rex-usis">' + us.map(u => '<div class="rex-usi"><div class="rex-usi-t">' + rexEsc(rexUsiCurta(u) || u) + '</div>'
+          + rexTabAdesao('Tipo', rexLinhasTipo(s.GU[u]), 'rex-mini') + '</div>').join('') + '</div></div>';
+    }).join('');
+}
 
 // ── Preventivas mensais (MPM) do mês — 04/12/2026, Fabrício ──────────────────
 // O cliente vê a semana mas não sabe como vai o mês. Conta SÓ MPM, pela OS do
@@ -819,14 +881,10 @@ async function rexGerar() {
         + '<div class="rex-nota"><b>Religamentos remotos na semana: ' + rexN(s.remotos)
         + '</b> — não entram no cálculo: atendimento remoto, sem mobilização do time de campo.</div>'
         + (s.pend ? '<div class="rex-nota"><b>Não coube na semana:</b> ' + rexN(s.pend) + ' tarefa(s)'
-            + (s.topMot.length ? ' — motivos: ' + s.topMot.map(([m, n]) => rexEsc(m) + ' (' + n + ')').join('; ') : '') + '</div>' : '');
+            + (s.topMot.length ? ' — motivos: ' + s.topMot.map(([m, n]) => rexEsc(m) + ' (' + n + ')').join('; ') : '') + '</div>' : '')
+        + rexPcBloco(s.PC);
       if (!modoCliente) {
-        const ordena = M_ => Object.entries(M_).filter(([, v]) => v.p + v.np > 0)
-          .sort((a, b) => (b[1].p - a[1].p) || (b[1].np - a[1].np));
-        h += '<div class="rex-h3">Aderência por cliente <em>· mesma régua da tabela acima</em></div>'
-          + rexTabAdesao('Cliente', ordena(s.GC))
-          + '<div class="rex-h3">Aderência por cluster <em>· mesma régua</em></div>'
-          + rexTabAdesao('Cluster', ordena(s.GR).map(([k, v]) => [k === '—' ? 'sem cluster no Fracttal' : k, v]));
+        h += rexPorClusterUsina(s);       // 21/12/2026: por usina e cluster; saiu a aderência por cliente
       }
     });
     h += '<div class="rex-nota">Plano = a planilha da Programação da semana; tarefa criada DEPOIS do fechamento do plano '
