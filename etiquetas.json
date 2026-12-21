@@ -1,31 +1,26 @@
 {
-  "geradoEm": "2026-12-20T23:50:35Z",
+  "geradoEm": "2026-12-21T00:47:08Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
-  "semana": "2026-12-14 .. 2026-12-20",
+  "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
     "religamentos": {
       "label": "Religamentos",
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7432,
-        "emAberto": 30,
-        "atrasadas": 21,
-        "concluidas30d": 1008,
-        "concluidas7d": 274,
-        "naSemanaCorrente": 248
+        "total": 7433,
+        "emAberto": 31,
+        "atrasadas": 31,
+        "concluidas30d": 978,
+        "concluidas7d": 245,
+        "naSemanaCorrente": 0
       },
       "mttr": {
-        "horas": 9.79,
-        "label": "9h 47min",
-        "amostra": 1008
+        "horas": 10.02,
+        "label": "10h 1min",
+        "amostra": 978
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W48",
-          "criadas": 232,
-          "finalizadas": 230
-        },
         {
           "semana": "W49",
           "criadas": 251,
@@ -38,16 +33,21 @@
         },
         {
           "semana": "W51",
-          "criadas": 250,
+          "criadas": 251,
           "finalizadas": 245
+        },
+        {
+          "semana": "W52",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7432,
-            "emAberto": 30
+            "total": 7433,
+            "emAberto": 31
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 30,
-      "atrasadas": 21,
+      "total": 31,
+      "atrasadas": 31,
       "porStatus": {
-        "naoIniciada": 19,
+        "naoIniciada": 20,
         "emProgresso": 0,
         "pausada": 11,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 30
+        "(sem equipe)": 31
       },
       "oss": [
         {
@@ -477,6 +477,24 @@
           "atrasada": true
         },
         {
+          "osId": "22859",
+          "ativo": "Thopen - Campos dos Goytacazes 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-GYT100 }",
+          "equipe": "",
+          "responsavel": "Carlos Bruno  Pessanha Pereira",
+          "criadoPor": " Narcélio Vieira de Sousa ",
+          "supervisor": "Carlos Bruno  Pessanha Pereira",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-GYT100] - Religamento do THPN-GYT100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-20",
+          "dataCriacao": "2026-12-20",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": true
+        },
+        {
           "osId": "22858",
           "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
           "equipe": "",
@@ -492,7 +510,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22854",
@@ -510,7 +528,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22851",
@@ -528,7 +546,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22845",
@@ -546,7 +564,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22843",
@@ -565,7 +583,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22837",
@@ -584,7 +602,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22834",
@@ -602,7 +620,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22830",
@@ -621,7 +639,7 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         },
         {
           "osId": "22820",
@@ -639,7 +657,7 @@
           "dataFinal": "",
           "linkFracttal": "",
           "modalidade": "local",
-          "atrasada": false
+          "atrasada": true
         }
       ],
       "ossHistorico": [
@@ -3644,12 +3662,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2860,
+      "historicoTotal": 2841,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6672,
+        "local": 6673,
         "remotoEmAberto": 0,
-        "localEmAberto": 30,
+        "localEmAberto": 31,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3874,21 +3892,16 @@
         "total": 1219,
         "emAberto": 102,
         "atrasadas": 76,
-        "concluidas30d": 161,
+        "concluidas30d": 160,
         "concluidas7d": 36,
-        "naSemanaCorrente": 53
+        "naSemanaCorrente": 3
       },
       "mttr": {
-        "horas": 358.06,
-        "label": "14d 22h",
-        "amostra": 161
+        "horas": 359.1,
+        "label": "14d 23h",
+        "amostra": 160
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W48",
-          "criadas": 64,
-          "finalizadas": 34
-        },
         {
           "semana": "W49",
           "criadas": 24,
@@ -3903,6 +3916,11 @@
           "semana": "W51",
           "criadas": 33,
           "finalizadas": 36
+        },
+        {
+          "semana": "W52",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -8557,7 +8575,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 386
+      "historicoTotal": 385
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -8569,7 +8587,7 @@
         "atrasadas": 17,
         "concluidas30d": 39,
         "concluidas7d": 10,
-        "naSemanaCorrente": 16
+        "naSemanaCorrente": 3
       },
       "mttr": {
         "horas": 336.0,
@@ -8577,11 +8595,6 @@
         "amostra": 39
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W48",
-          "criadas": 6,
-          "finalizadas": 8
-        },
         {
           "semana": "W49",
           "criadas": 9,
@@ -8596,6 +8609,11 @@
           "semana": "W51",
           "criadas": 19,
           "finalizadas": 10
+        },
+        {
+          "semana": "W52",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -10320,47 +10338,9 @@
           "horasAteAbrir": 312.0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "13683",
-          "ativo": "Inversor 6.1 Huawei SUN2000-250KTL-H1    { SMP100-INVR6.1 }",
-          "equipe": "",
-          "responsavel": "Gilson Souza ",
-          "criadoPor": "Davi Damasceno ",
-          "supervisor": "Gilson Souza ",
-          "status": "Finalizada",
-          "tarefa": "Abertura de chamado para garantia [Testes em Campo] SN: BN2361031181",
-          "criticidade": "",
-          "dataProgramada": "2026-09-16",
-          "dataCriacao": "2026-09-16",
-          "dataInicial": "2026-09-21",
-          "dataFinal": "2026-09-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 120.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
-          "osId": "13313",
-          "ativo": "Inversor 1.8 Huawei     { ALLM-MRN100-INVR1.8 }",
-          "equipe": "",
-          "responsavel": "Cláudio  Ferreira",
-          "criadoPor": "Davi Damasceno",
-          "supervisor": "Cláudio  Ferreira",
-          "status": "Finalizada",
-          "tarefa": "[Morada Nova 1][Inversor 1.8 Huawei] - Abertura de chamado de garantia",
-          "criticidade": "",
-          "dataProgramada": "2026-09-09",
-          "dataCriacao": "2026-09-09",
-          "dataInicial": "2026-09-18",
-          "dataFinal": "2026-09-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 216.0,
-          "horasAteFechar": 72.0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 72
+      "historicoTotal": 70
     },
     "performance": {
       "label": "Performance",
@@ -10372,7 +10352,7 @@
         "atrasadas": 78,
         "concluidas30d": 186,
         "concluidas7d": 27,
-        "naSemanaCorrente": 61
+        "naSemanaCorrente": 10
       },
       "mttr": {
         "horas": 217.16,
@@ -10380,11 +10360,6 @@
         "amostra": 186
       },
       "tendencia4Semanas": [
-        {
-          "semana": "W48",
-          "criadas": 72,
-          "finalizadas": 65
-        },
         {
           "semana": "W49",
           "criadas": 48,
@@ -10399,6 +10374,11 @@
           "semana": "W51",
           "criadas": 67,
           "finalizadas": 27
+        },
+        {
+          "semana": "W52",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -14808,7 +14788,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 560
+      "historicoTotal": 551
     },
     "engenharia": {
       "label": "Engenharia",
@@ -14829,11 +14809,6 @@
       },
       "tendencia4Semanas": [
         {
-          "semana": "W48",
-          "criadas": 4,
-          "finalizadas": 11
-        },
-        {
           "semana": "W49",
           "criadas": 6,
           "finalizadas": 8
@@ -14847,6 +14822,11 @@
           "semana": "W51",
           "criadas": 0,
           "finalizadas": 1
+        },
+        {
+          "semana": "W52",
+          "criadas": 0,
+          "finalizadas": 0
         }
       ],
       "topOfensores": {
@@ -16511,31 +16491,29 @@
           "horasAteAbrir": 192.0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "13591",
-          "ativo": "Estação Meteorológica  Ibaté  São Paulo Brasil { IBT100-ESTM1 }",
-          "equipe": "",
-          "responsavel": "Rogério Aparecido Paravani ",
-          "criadoPor": "Davi Damasceno",
-          "supervisor": "Rogério Aparecido Paravani ",
-          "status": "Finalizada",
-          "tarefa": "[Ibaté I] - Regularizar as leituras do sensor de GHI",
-          "criticidade": "",
-          "dataProgramada": "2026-09-14",
-          "dataCriacao": "2026-09-14",
-          "dataInicial": "2026-09-21",
-          "dataFinal": "2026-09-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 168.0,
-          "horasAteFechar": 0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 66
+      "historicoTotal": 65
     }
   },
   "ossPublicas": [
+    {
+      "osId": "22859",
+      "ativo": "Thopen - Campos dos Goytacazes 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-GYT100 }",
+      "equipe": "",
+      "responsavel": "Carlos Bruno  Pessanha Pereira",
+      "criadoPor": " Narcélio Vieira de Sousa ",
+      "supervisor": "Carlos Bruno  Pessanha Pereira",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-GYT100] - Religamento do THPN-GYT100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-20",
+      "dataCriacao": "2026-12-20",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
     {
       "osId": "22858",
       "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
@@ -23703,8 +23681,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3944,
-  "totalGeral": 10448,
+  "historicoTotal": 3912,
+  "totalGeral": 10449,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
