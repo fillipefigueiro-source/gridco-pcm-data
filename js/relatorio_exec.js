@@ -233,7 +233,10 @@ function rexSemanas(bd) {
     // semana dá a impressão de que nada foi feito. Ela só sai do relatório se
     // também não houver nada fora do plano (teste no fim, plan + npT === 0).
     const rowsAll = (w.rows || []).filter(r => rexEscopoFiltro(r) && !r.foraDoPlano);
-    const rows = rowsAll.filter(r => rexGrupoBd(r.tipo) !== 'Remoto');   // remoto fora do cálculo
+    // remoto e ADMINISTRATIVA fora do cálculo (administrativa: 21/12/2026, Fabrício —
+    // não é preventiva nem corretiva; vira só nota, como o remoto)
+    const rows = rowsAll.filter(r => ['Remoto', 'Administrativa'].indexOf(rexGrupoBd(r.tipo)) < 0);
+    const admPlano = rowsAll.filter(r => rexGrupoBd(r.tipo) === 'Administrativa');
     const dom = rexIso(new Date(new Date(seg + 'T12:00:00').getTime() + 6 * 86400000));
     // CORTE DO PLANO = quando a planilha da semana foi GERADA (carimbo interno
     // do xlsx, w.geradaEm, em UTC) — mesma régua do card "criadas após o plano"
@@ -299,7 +302,7 @@ function rexSemanas(bd) {
     // não planejadas: tarefas com atividade na semana CHEIA (seg→dom) fora da
     // planilha — criadas na semana ou finalizadas nela; remoto vira só a nota
     const T = gpScopedTarefas().filter(rexEscopoFiltro);
-    let remotos = 0;
+    let remotos = 0, adm = admPlano.length, admF = admPlano.filter(r => rexFinBd(r.status)).length;
     T.forEach(t => {
       const g = rexGrupoBd(t.tipo);
       const fimSem = rexFin(t) && rexRange(t.dataFinal, seg, dom);
@@ -315,6 +318,7 @@ function rexSemanas(bd) {
       const criSem = rexRange(t.criacao, corte.slice(0, 10), dom) && !fimAntes
         && rexRange(t.dataProg, seg, dom);
       if (!criSem && !fimSem) return;
+      if (g === 'Administrativa') { adm++; if (fimSem) admF++; return; }   // fora do cálculo
       if (g === 'Preventivas') {   // preventiva fora da planilha conta no PLANO (16/11/2026)
         const gp = G[g] || (G[g] = { p: 0, f: 0 });
         gp.p++; plan++;
@@ -351,7 +355,7 @@ function rexSemanas(bd) {
     const topMot = Object.entries(motivos).sort((x, y) => y[1] - x[1]).slice(0, 3);
     if (!plan && !npT) return;                             // semana sem nenhuma atividade no recorte
     out.push({ week: w.week, label: w.label, seg, sex, plan, fin, G, NP, npT, npF,
-      remotos, CL, abertasPlano, rolagens, corte, GC, GR, GU, GK, UC, PC, pend: pend.length, topMot,
+      remotos, adm, admF, CL, abertasPlano, rolagens, corte, GC, GR, GU, GK, UC, PC, pend: pend.length, topMot,
       atual: bd.semana_ativa === w.week });
   });
   return out.sort((x, y) => (x.week < y.week ? -1 : 1));
@@ -613,8 +617,8 @@ function rexPcBloco(PC) {
     + lin('Executadas', PC.prev.f, PC.corr.f)
     + '</table>'
     + '<div class="rex-nota">Preventivas = Preventiva, Handover, Handback e Preditiva · Corretivas = Corretiva, '
-    + 'Corretiva Emergencial, Inspeção e Religamento local · fora da relação: Administrativas (' + rexN(PC.adm.n)
-    + ', ' + rexN(PC.adm.f) + ' executadas)' + (PC.out.n ? ' e Zeladoria/outras (' + rexN(PC.out.n) + ')' : '') + '.</div>';
+    + 'Corretiva Emergencial, Inspeção e Religamento local'
+    + (PC.out.n ? ' · fora da relação: Zeladoria/outras (' + rexN(PC.out.n) + ')' : '') + '.</div>';
 }
 // por cluster e por usina, mesma tabela de tipos (substitui cliente/cluster em 21/12/2026)
 function rexPorClusterUsina(s) {
@@ -880,6 +884,8 @@ async function rexGerar() {
           }))
         + '<div class="rex-nota"><b>Religamentos remotos na semana: ' + rexN(s.remotos)
         + '</b> — não entram no cálculo: atendimento remoto, sem mobilização do time de campo.</div>'
+        + '<div class="rex-nota"><b>Administrativas na semana: ' + rexN(s.adm) + '</b> (' + rexN(s.admF)
+        + ' finalizadas) — não entram em nenhum cálculo: não são preventiva nem corretiva (coleta de dados, chamados, levantamentos).</div>'
         + (s.pend ? '<div class="rex-nota"><b>Não coube na semana:</b> ' + rexN(s.pend) + ' tarefa(s)'
             + (s.topMot.length ? ' — motivos: ' + s.topMot.map(([m, n]) => rexEsc(m) + ' (' + n + ')').join('; ') : '') + '</div>' : '')
         + rexPcBloco(s.PC);
