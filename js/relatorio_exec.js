@@ -1088,10 +1088,14 @@ async function rexGerar() {
   // T3 — confiabilidade por usina: top 5 usinas (por falhas) × top 5 ativos
   if (CF && CF.porUsina && CF.porUsina.length) {
     const nf = (v, c) => (+v).toFixed(c).replace('.', ',');
-    const topU = CF.porUsina.slice(0, 5);
-    const restoU = CF.porUsina.slice(5);
+    // relatório de UM cliente: todas as usinas dele (21/12/2026, Fabrício — Matões 1/2
+    // da Athon ficavam em 7º/8º e sumiam); recorte com vários clientes: top 5
+    const nU = REX.cliente ? CF.porUsina.length : 5;
+    const topU = CF.porUsina.slice(0, nU);
+    const restoU = CF.porUsina.slice(nU);
     h += '<section><h2>' + sec('Confiabilidade ativo a ativo — usinas com mais falhas')
-      + ' <small>top 5 usinas · top 5 ativos de cada · ordem por nº de falhas</small></h2>';
+      + ' <small>' + (REX.cliente ? 'todas as usinas do cliente' : 'top 5 usinas')
+      + ' · top 5 ativos de cada · ordem por nº de falhas</small></h2>';
     topU.forEach(u => {
       const at = u.ativos.slice(0, 5);
       const restoN = u.ativos.slice(5).reduce((s, x) => s + x.n, 0);
