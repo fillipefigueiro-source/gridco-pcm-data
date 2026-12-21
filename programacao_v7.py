@@ -276,8 +276,11 @@ def _carregar_feriados_dict():
 
 
 def _is_feriado_para_equipe(data_, equipe):
-    """True se a data é feriado nacional OU estadual da UF da equipe."""
+    """True se a data é feriado nacional OU estadual da UF da equipe, ou um dia sem programação das observações
+    (`@sem programação qui`, 20/12/2026), que vale como feriado nacional: nenhuma equipe trabalha."""
     if data_ in BR_HOLIDAYS_2026:
+        return True
+    if hasattr(data_, "weekday") and data_.weekday() in DIAS_SEM_PROGRAMACAO:
         return True
     if data_ in ESTADUAL_FERIADOS and isinstance(equipe, str):
         partes = equipe.strip().split()
@@ -383,6 +386,13 @@ def _carregar_pins_incremental(xlsx_path: str) -> dict:
 # Regra "dias de atendimento por usina": @usina <nome> = seg, qua, sex
 # Preenchida em _carregar_pins(). {usina_norm: set(dias 0..4)}
 USINA_DIAS: dict = {}
+
+# Regra "dias sem programação" (20/12/2026; o PCM: "alguns feriados coletivos como esse do dia 24/12 não se aplicam na
+# programação"): @sem programação qui = Véspera de Natal. O dia vale como feriado nacional para todas as equipes
+# (`_is_feriado_para_equipe`): o que caberia nele vai para os outros dias ou para as pendências.
+# Preenchida em _carregar_pins(). {dia 0..4: motivo}
+DIAS_SEM_PROGRAMACAO: dict = {}
+_RE_SEM_PROG = re.compile(r'^@\s*sem\s+programa[cç][aã]o\b', re.I)
 
 
 def _norm_usina(s):
@@ -501,6 +511,23 @@ def _carregar_pins():
     pins = {}
     for _lineno, ln in OBSERVACOES_SEMANA:
         ln_s = (ln or "").strip()
+        _m_sp = _RE_SEM_PROG.match(ln_s)
+        if _m_sp:
+            # @sem programação qui = motivo  → nenhuma equipe programa no dia (como feriado nacional)
+            _dias_s, _, _motivo = ln_s[_m_sp.end():].partition('=')
+            _toks_sp = [d for d in re.split(r'[,\s]+', _dias_s.strip()) if d]
+            _dias_sp = {i for i in (_dia_idx(d) for d in _toks_sp) if i is not None}
+            if not _dias_sp:
+                OBS_PROBLEMAS.append((_lineno, ln_s,
+                    "nenhum dia reconhecido — use: @sem programação qui = motivo"))
+            else:
+                for _i in _dias_sp:
+                    DIAS_SEM_PROGRAMACAO[_i] = _motivo.strip()
+                _dn_sp = {0: 'seg', 1: 'ter', 2: 'qua', 3: 'qui', 4: 'sex'}
+                OBS_ENTENDIDAS.append(
+                    f"@sem programação {', '.join(_dn_sp[i] for i in sorted(_dias_sp))} → nenhuma equipe programa"
+                    + (f" ({_motivo.strip()})" if _motivo.strip() else ""))
+            continue
         if ln_s.lower().startswith('@usina'):
             # @usina <nome> = seg, qua, sex  → fixa os dias de atendimento da usina
             corpo = ln_s[6:]
@@ -604,7 +631,7 @@ def _carregar_pins():
     # v9 (eco): se havia linhas com cara de estruturada e NENHUMA foi entendida, não é
     # erro de digitação — é arquivo corrompido ou salvo em codificação errada.
     _estruturadas = sum(1 for _, l in OBSERVACOES_SEMANA if ';' in l)
-    if _estruturadas >= 3 and not pins and not OS_EXCLUIDAS and not USINA_DIAS:
+    if _estruturadas >= 3 and not pins and not OS_EXCLUIDAS and not USINA_DIAS and not DIAS_SEM_PROGRAMACAO:
         relatorio_observacoes()
         raise SystemExit(
             f'ABORTADO: {_estruturadas} linhas com ";" em Observacoes_Semana.txt e '
