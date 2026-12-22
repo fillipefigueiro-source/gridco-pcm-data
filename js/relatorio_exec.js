@@ -177,21 +177,18 @@ const rexFinBd = s => String(s || '').toLowerCase().indexOf('finaliz') >= 0;
 // grupos da tabela da semana. Religamento REMOTO é tratado à parte: não entra
 // em nenhum cálculo (não mobiliza campo) — vira só nota informativa.
 const REX_GRUPOS = ['Preventivas', 'Corretiva', 'Corretiva Emergencial', 'Religamento',
-                    'Inspeção', 'Handover', 'Administrativa', 'Zeladoria', 'Preditiva', 'Outros'];
-// Relação preventiva × corretiva da semana (21/12/2026, Fabrício): preventiva = Preventiva,
-// Handover, Handback e Preditiva; corretiva = Corretiva, Corretiva Emergencial, Inspeção e
-// Religamento (local). Administrativa fica FORA da relação até decidir onde entra; zeladoria
-// e outros também. Religamento remoto já não entra em nada.
-const REX_PC_PREV = ['Preventivas', 'Handover', 'Preditiva'];
-const REX_PC_CORR = ['Corretiva', 'Corretiva Emergencial', 'Inspeção', 'Religamento'];
-function rexPcClasse(tipo) {
-  const g = rexGrupoBd(tipo);
-  if (g === 'Remoto') return null;
-  if (REX_PC_PREV.includes(g)) return 'prev';
-  if (REX_PC_CORR.includes(g)) return 'corr';
-  if (g === 'Administrativa') return 'adm';
-  const sem = String(tipo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  return sem.startsWith('handback') ? 'prev' : 'out';
+                    'Inspeção', 'Handover', 'Handback', 'Administrativa', 'Zeladoria', 'Preditiva', 'Outros'];
+// Relação preventiva × corretiva (22/12/2026, Fabrício), a MESMA do relatório mensal
+// (relatorio_clientes.py): preventiva = Preventiva, Preditiva, Handover e Handback;
+// corretiva = Corretiva e Corretiva Emergencial. Inspeção, Religamento, Zeladoria e
+// Administrativa são categorias próprias: contam na execução, fora desta relação.
+const REX_PC_PREV = ['Preventivas', 'Preditiva', 'Handover', 'Handback'];
+const REX_PC_CORR = ['Corretiva', 'Corretiva Emergencial'];
+// Ronda (Curta/Longa) é ZELADORIA, embora o Fracttal a cadastre como Inspeção
+// (o mensal já a separava pela Classificação 2 da tarefa).
+function rexGrupoT(x) {
+  const g = rexGrupoBd(x.tipo);
+  return g === 'Inspeção' && /^\s*(\[[^\]]*\]\s*-?\s*)*ronda\b/i.test(String(x.tarefa || '')) ? 'Zeladoria' : g;
 }
 function rexGrupoBd(tipo) {
   const t = String(tipo || '');
@@ -203,6 +200,7 @@ function rexGrupoBd(tipo) {
   const sem = t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   if (sem.startsWith('inspec')) return 'Inspeção';
   if (sem.startsWith('handover')) return 'Handover';
+  if (sem.startsWith('handback')) return 'Handback';
   if (sem.startsWith('administ')) return 'Administrativa';
   if (sem.startsWith('zelad')) return 'Zeladoria';
   if (sem.startsWith('predit')) return 'Preditiva';
@@ -233,10 +231,9 @@ function rexSemanas(bd) {
     // semana dá a impressão de que nada foi feito. Ela só sai do relatório se
     // também não houver nada fora do plano (teste no fim, plan + npT === 0).
     const rowsAll = (w.rows || []).filter(r => rexEscopoFiltro(r) && !r.foraDoPlano);
-    // remoto e ADMINISTRATIVA fora do cálculo (administrativa: 21/12/2026, Fabrício —
-    // não é preventiva nem corretiva; vira só nota, como o remoto)
-    const rows = rowsAll.filter(r => ['Remoto', 'Administrativa'].indexOf(rexGrupoBd(r.tipo)) < 0);
-    const admPlano = rowsAll.filter(r => rexGrupoBd(r.tipo) === 'Administrativa');
+    // remoto fora do cálculo. ADMINISTRATIVA do time de campo conta na execução (22/12/2026,
+    // Fabrício); a do backoffice já saiu no rexEscopoFiltro
+    const rows = rowsAll.filter(r => rexGrupoBd(r.tipo) !== 'Remoto');
     const dom = rexIso(new Date(new Date(seg + 'T12:00:00').getTime() + 6 * 86400000));
     // CORTE DO PLANO = quando a planilha da semana foi GERADA (carimbo interno
     // do xlsx, w.geradaEm, em UTC) — mesma régua do card "criadas após o plano"
@@ -261,19 +258,19 @@ function rexSemanas(bd) {
     // por USINA e por CLUSTER, aberto por tipo (substitui cliente/cluster em 21/12/2026)
     // + contagem preventiva × corretiva (plano + fora do plano)
     const GU = {}, GK = {}, UC = {};
-    const PC = { prev: { n: 0, f: 0 }, corr: { n: 0, f: 0 }, adm: { n: 0, f: 0 }, out: { n: 0, f: 0 } };
+    const PC = { prev: { n: 0, f: 0 }, corr: { n: 0, f: 0 }, fora: {} };   // fora = categoria própria -> nº
     const dimT = (x, gk, plano, feito) => {
       const u = String(x.usina || '—').replace(/\s*-\s*[A-Z]{2}\s*$/, '').trim() || '—', k = rexClu(x.cluster);
       UC[u] = k;
       dim(GU[u] || (GU[u] = {}), gk, plano, feito);
       dim(GK[k] || (GK[k] = {}), gk, plano, feito);
-      const c = rexPcClasse(x.tipo);
-      if (c) { PC[c].n++; if (feito) PC[c].f++; }
+      const c = REX_PC_PREV.includes(gk) ? PC.prev : REX_PC_CORR.includes(gk) ? PC.corr : null;
+      if (c) { c.n++; if (feito) c.f++; } else PC.fora[gk] = (PC.fora[gk] || 0) + 1;
     };
     let plan = 0, fin = 0, npT = 0, npF = 0;
     rows.forEach(r => {
       const feito = rexFinBd(r.status);
-      const gk = rexGrupoBd(r.tipo);
+      const gk = rexGrupoT(r);
       // Preventiva NUNCA é "fora do plano" (decisão do Fabrício, 16/11/2026): ela vem do
       // calendário do PCM 52 Semanas; criada depois do corte continua contando no plano.
       if (gk !== 'Preventivas' && String(r.dataCriacao || '').slice(0, 19) >= corte) {   // nasceu depois do plano
@@ -302,9 +299,9 @@ function rexSemanas(bd) {
     // não planejadas: tarefas com atividade na semana CHEIA (seg→dom) fora da
     // planilha — criadas na semana ou finalizadas nela; remoto vira só a nota
     const T = gpScopedTarefas().filter(rexEscopoFiltro);
-    let remotos = 0, adm = admPlano.length, admF = admPlano.filter(r => rexFinBd(r.status)).length;
+    let remotos = 0;
     T.forEach(t => {
-      const g = rexGrupoBd(t.tipo);
+      const g = rexGrupoT(t);
       const fimSem = rexFin(t) && rexRange(t.dataFinal, seg, dom);
       if (g === 'Remoto') { if (fimSem) remotos++; return; }
       if (osPlan.has(String(t.os))) return;
@@ -318,7 +315,6 @@ function rexSemanas(bd) {
       const criSem = rexRange(t.criacao, corte.slice(0, 10), dom) && !fimAntes
         && rexRange(t.dataProg, seg, dom);
       if (!criSem && !fimSem) return;
-      if (g === 'Administrativa') { adm++; if (fimSem) admF++; return; }   // fora do cálculo
       if (g === 'Preventivas') {   // preventiva fora da planilha conta no PLANO (16/11/2026)
         const gp = G[g] || (G[g] = { p: 0, f: 0 });
         gp.p++; plan++;
@@ -355,7 +351,7 @@ function rexSemanas(bd) {
     const topMot = Object.entries(motivos).sort((x, y) => y[1] - x[1]).slice(0, 3);
     if (!plan && !npT) return;                             // semana sem nenhuma atividade no recorte
     out.push({ week: w.week, label: w.label, seg, sex, plan, fin, G, NP, npT, npF,
-      remotos, adm, admF, CL, abertasPlano, rolagens, corte, GC, GR, GU, GK, UC, PC, pend: pend.length, topMot,
+      remotos, CL, abertasPlano, rolagens, corte, GC, GR, GU, GK, UC, PC, pend: pend.length, topMot,
       atual: bd.semana_ativa === w.week });
   });
   return out.sort((x, y) => (x.week < y.week ? -1 : 1));
@@ -608,7 +604,8 @@ function rexPcBloco(PC) {
   const lin = (rot, a, b) => '<tr><td class="rex-esq">' + rot + '</td><td>' + rexN(a) + '</td><td>' + rexN(b) + '</td>'
     + '<td><b>' + pc(a, b) + '%</b></td><td><b>' + ((a + b) ? 100 - pc(a, b) : 0) + '%</b></td>'
     + '<td class="rex-esq"><span class="rex-pcbar"><b style="width:' + pc(a, b) + '%"></b></span></td></tr>';
-  return '<div class="rex-h3">Preventivas × corretivas na semana <em>· plano + fora do plano · religamento remoto fora</em></div>'
+  const fora = REX_GRUPOS.filter(g => PC.fora[g]).map(g => g + ' (' + rexN(PC.fora[g]) + ')').join(', ');
+  return '<div class="rex-h3">Preventivas × corretivas na semana <em>· plano + fora do plano</em></div>'
     + '<table class="rex-tbl rex-pc"><colgroup><col style="width:22%"><col style="width:12%"><col style="width:12%">'
     + '<col style="width:12%"><col style="width:12%"><col></colgroup>'
     + '<tr><th>Atividades</th><th>Preventivas</th><th>Corretivas</th><th>% preventivas</th><th>% corretivas</th>'
@@ -616,9 +613,9 @@ function rexPcBloco(PC) {
     + lin('Da semana (todas)', PC.prev.n, PC.corr.n)
     + lin('Executadas', PC.prev.f, PC.corr.f)
     + '</table>'
-    + '<div class="rex-nota">Preventivas = Preventiva, Handover, Handback e Preditiva · Corretivas = Corretiva, '
-    + 'Corretiva Emergencial, Inspeção e Religamento local'
-    + (PC.out.n ? ' · fora da relação: Zeladoria/outras (' + rexN(PC.out.n) + ')' : '') + '.</div>';
+    + '<div class="rex-nota">Preventivas = Preventiva, Handover, Handback e Preditiva · Corretivas = Corretiva '
+    + 'e Corretiva Emergencial'
+    + (fora ? ' · contam na execução, fora desta relação: ' + fora : '') + '.</div>';
 }
 // por cluster e por usina, mesma tabela de tipos (substitui cliente/cluster em 21/12/2026)
 function rexPorClusterUsina(s) {
@@ -884,8 +881,6 @@ async function rexGerar() {
           }))
         + '<div class="rex-nota"><b>Religamentos remotos na semana: ' + rexN(s.remotos)
         + '</b> — não entram no cálculo: atendimento remoto, sem mobilização do time de campo.</div>'
-        + '<div class="rex-nota"><b>Administrativas na semana: ' + rexN(s.adm) + '</b> (' + rexN(s.admF)
-        + ' finalizadas) — não entram em nenhum cálculo: não são preventiva nem corretiva (coleta de dados, chamados, levantamentos).</div>'
         + (s.pend ? '<div class="rex-nota"><b>Não coube na semana:</b> ' + rexN(s.pend) + ' tarefa(s)'
             + (s.topMot.length ? ' — motivos: ' + s.topMot.map(([m, n]) => rexEsc(m) + ' (' + n + ')').join('; ') : '') + '</div>' : '')
         + rexPcBloco(s.PC);
@@ -1152,7 +1147,7 @@ async function rexGerar() {
   // tarefas FINALIZADAS no período; cronômetro esquecido aberto (>24 h numa
   // tarefa) cai p/ a duração estimada, se ela for razoável, senão fica fora.
   if (!modoCliente) {
-    const col = t => { const g = rexGrupoBd(t.tipo);
+    const col = t => { const g = rexGrupoT(t);
       return g === 'Preventivas' ? 'prev' : (g === 'Corretiva' || g === 'Corretiva Emergencial') ? 'corr'
            : (g === 'Religamento' || g === 'Remoto') ? 'relig' : g === 'Inspeção' ? 'insp' : 'out'; };
     let corrigidas = 0, semHH = 0;

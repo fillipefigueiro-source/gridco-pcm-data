@@ -34,13 +34,17 @@ from docx.oxml import OxmlElement
 NAVY="191528"; GRAY="504C63"; LIME="A9DB21"; WHITE="FFFFFF"; LIGHT="F2F3F5"; MID="8A8794"; INK="2A2533"
 def hx(h): return RGBColor(int(h[0:2],16),int(h[2:4],16),int(h[4:6],16))
 C_NAVY="#191528"; C_GRAY="#504C63"; C_LIME="#A9DB21"; C_LIGHT="#F2F3F5"; C_MID="#8A8794"
-ORDER_CAT=["Preventiva","Preditiva","Zeladoria","Corretiva","Administrativa","Religamento","Religamento Remoto","Handover","Outros"]
+ORDER_CAT=["Preventiva","Preditiva","Zeladoria","Corretiva","Inspeção","Administrativa","Religamento","Religamento Remoto","Handover","Handback","Outros"]
 # Paleta: preventivas em verde (lime→oliva); Corretiva = cinza-escuro âncora;
 # família Administrativa/Religamentos em degradê AZUL (2026-07: melhora a distinção
 # entre as barras, que antes eram todas cinza e "coladas" ao olho humano).
 COR_CAT={"Preventiva":"#A9DB21","Preditiva":"#7FB800","Zeladoria":"#5C8A00","Corretiva":"#504C63",
- "Administrativa":"#2F6E8F","Religamento":"#4E92B8","Religamento Remoto":"#86BAD6","Handover":"#BBD9E8","Outros":"#DCE6EC"}
-PROGRAMADAS={"Preventiva","Preditiva","Handover"}   # categorias consideradas "tarefa programada"
+ "Administrativa":"#2F6E8F","Religamento":"#4E92B8","Religamento Remoto":"#86BAD6","Handover":"#BBD9E8","Handback":"#9FB6C2","Inspeção":"#1F9E8F","Outros":"#DCE6EC"}
+# Família PREVENTIVA da relação preventiva × corretiva (22/12/2026, Fabrício), a mesma do Relatório
+# Executivo do painel (js/relatorio_exec.js, REX_PC_PREV). Corretiva = Corretiva + Emergencial.
+# Inspeção, Religamento, Zeladoria e Administrativa são categorias próprias, fora da relação.
+FAM_PREV={"Preventiva","Preditiva","Handover","Handback"}
+PROGRAMADAS=FAM_PREV   # categorias consideradas "tarefa programada"
 DATA_INICIO_SISTEMA=dt.datetime(2025,10,20)
 HORAS_GERACAO_DIA=12          # UFV opera ~12 h/dia (uptime do MTBF em horas de geração)
 FATOR_GERACAO=HORAS_GERACAO_DIA/24.0
@@ -303,15 +307,17 @@ def tipologia_ativo(ativo):
 def canon_equipe(s):
     s=re.sub(r"\s+"," ",str(s or "").strip())
     return s.upper() if s else "—"
-def categoria(tipo,cl2):
-    if str(cl2).strip().lower()=="zeladoria": return "Zeladoria"
+def categoria(tipo,cl2,tarefa=""):
+    # ronda (Curta/Longa) é zeladoria mesmo cadastrada como Inspeção; o tipo Zeladoria também (caía em Outros)
+    if str(cl2).strip().lower()=="zeladoria" or tipo=="Zeladoria": return "Zeladoria"
+    if tipo=="Inspeção": return "Zeladoria" if re.match(r"\s*(\[[^\]]*\]\s*-?\s*)*ronda\b",str(tarefa or ""),re.I) else "Inspeção"
     if tipo in ("Corretiva","Corretiva Emergencial"): return "Corretiva"
-    if tipo in ("Preventiva","Inspeção"): return "Preventiva"
+    if tipo=="Preventiva": return "Preventiva"
     if tipo=="Preditiva": return "Preditiva"
     if tipo=="Administrativa": return "Administrativa"
     if tipo=="Religamento": return "Religamento"
     if tipo=="Religamento Remoto": return "Religamento Remoto"
-    if tipo=="Handover": return "Handover"
+    if tipo in ("Handover","Handback"): return tipo
     return "Outros"
 def cat_de(cat): return "Planejada" if cat in ("Preventiva","Preditiva","Zeladoria") else ("Corretiva" if cat=="Corretiva" else "Outras")
 MP_LABEL={"MPW":"MPW — Semanal","MPQ":"MPQ — Quinzenal","MPM":"MPM — Mensal","MPT":"MPT — Trimestral",
@@ -370,7 +376,7 @@ def coletar(escopo_tipo,escopo_nome,idx,rows,aux):
         _muni=sa(re.sub(r"\s*\d.*$","",_muni)).upper().strip()
         if escopo_tipo=="cliente" and cli!=escopo_nome: continue
         if escopo_tipo=="usina" and ufv!=escopo_nome: continue
-        tipo=g(r,'Tipo de tarefa') or "—"; cl2=g(r,'Tarefa -> Classificação 2'); catg=categoria(tipo,cl2)
+        tipo=g(r,'Tipo de tarefa') or "—"; cl2=g(r,'Tarefa -> Classificação 2'); catg=categoria(tipo,cl2,g(r,'Tarefa'))
         regs.append(dict(osid=g(r,'OSs ID'),numsol=g(r,'Número de Solicitação'),cli=cli,ufv=ufv or (ac1 or "—"),cluster=cluster,
             tipo=tipo,categoria=catg,cat=cat_de(catg),programada=(catg in PROGRAMADAS),
             estado=g(r,'Estado da Tarefa') or "",status=g(r,'Status') or "",
@@ -413,13 +419,13 @@ def kpis_mes(regs,ini,fim):
     abert=[x for x in mes if not (FINALIZADO(x) or x["dfim"])]      # em aberto (não finalizadas/sem fim)
     win=conc
     pc=Counter(x["categoria"] for x in conc)
-    n=len(conc); nprev=pc.get("Preventiva",0); ncorr=pc.get("Corretiva",0)
+    n=len(conc); nprev=sum(pc.get(c,0) for c in FAM_PREV); ncorr=pc.get("Corretiva",0)
     emerg=sum(1 for x in conc if x["tipo"]=="Corretiva Emergencial")
     base_pc=nprev+ncorr; pct_prev=100*nprev/base_pc if base_pc else 0
     prog=sum(1 for x in conc if x["programada"]); nprog=n-prog
     base_pr=prog+nprog; pct_prog=100*prog/base_pr if base_pr else 0
     conc_os=conc; pco=Counter(x["categoria"] for x in conc_os)
-    n_os=len(conc_os); nprev_os=pco.get("Preventiva",0); ncorr_os=pco.get("Corretiva",0)
+    n_os=len(conc_os); nprev_os=sum(pco.get(c,0) for c in FAM_PREV); ncorr_os=pco.get("Corretiva",0)
     base_o=nprev_os+ncorr_os; pct_prev_os=100*nprev_os/base_o if base_o else 0
     prog_os=sum(1 for x in conc_os if x["programada"]); nprog_os=n_os-prog_os
     base_po=prog_os+nprog_os; pct_prog_os=100*prog_os/base_po if base_po else 0
@@ -439,17 +445,17 @@ def kpis_mes(regs,ini,fim):
 # meses aparece nos dois, cada um com o que foi feito nele (decisão de 10/11).
 def _sistema_handover(tarefa):
     t=re.sub(r"^\s*\[[^\]]*\]\s*","",str(tarefa or ""))                 # tira prefixo "[Ativo]"
-    t=re.sub(r"(?i)^\s*handover\s*[–—-]?\s*","",t).strip(" –—-")
+    t=re.sub(r"(?i)^\s*hand(?:over|back)\s*[–—-]?\s*","",t).strip(" –—-")
     t=re.sub(r"\s+"," ",t)
     if not t: return "Geral"
     if t.isupper() and len(t)>5: t=t.lower()                       # "CABINE DE MEDIÇÃO" -> "cabine de medição"
     return t[:1].upper()+t[1:]                                     # siglas curtas (QGBT, NCU, PPCI) ficam
-def handover_mes(regs,ini,fim):
+def handover_mes(regs,ini,fim,cat="Handover"):
     """{usina: dict(tarefas, ini, fim, n, conc, pend, hh, sistemas, pendentes, achados)} — só usinas com
     tarefa de Handover no mês. Achados = corretivas criadas entre o início do handover e o fim do mês."""
     por=defaultdict(list)
     for x in regs:
-        if x["categoria"]=="Handover" and no_mes(x,ini,fim): por[x["ufv"]].append(x)
+        if x["categoria"]==cat and no_mes(x,ini,fim): por[x["ufv"]].append(x)
     out={}
     for ufv,lst in por.items():
         datas_i=[d for x in lst for d in (x["dini"],x["dprog"]) if d]
@@ -478,7 +484,7 @@ def historico_mensal(regs,fim):
     for mm in range(1,cm+1):
         a=dt.datetime(cy,mm,1); b=dt.datetime(cy+(mm//12),(mm%12)+1,1)
         w=[x for x in regs if no_mes(x,a,b)]
-        nprev=sum(1 for x in w if x["categoria"]=="Preventiva"); nc=sum(1 for x in w if x["categoria"]=="Corretiva")
+        nprev=sum(1 for x in w if x["categoria"] in FAM_PREV); nc=sum(1 for x in w if x["categoria"]=="Corretiva")
         base=nprev+nc
         out.append(dict(rot=MES3[mm-1],total=len(w),prev=nprev,corr=nc,outras=len(w)-nprev-nc,pct=100*nprev/base if base else 0,cats=Counter(x["categoria"] for x in w)))
     return out
@@ -498,14 +504,14 @@ def por_cluster(win):
     c=defaultdict(lambda: dict(n=0,prev=0,corr=0))
     for x in win:
         d=c[x["cluster"]]; d["n"]+=1
-        if x["categoria"]=="Preventiva": d["prev"]+=1
+        if x["categoria"] in FAM_PREV: d["prev"]+=1
         elif x["categoria"]=="Corretiva": d["corr"]+=1
     return c
 def por_usina_tab(win):
     u=defaultdict(lambda: dict(n=0,prev=0,corr=0,emerg=0,crit_alta=0,hh=0.0))
     for x in win:
         d=u[x["ufv"]]; d["n"]+=1; d["hh"]+=x["tot"]
-        if x["categoria"]=="Preventiva": d["prev"]+=1
+        if x["categoria"] in FAM_PREV: d["prev"]+=1
         elif x["categoria"]=="Corretiva":
             d["corr"]+=1
             if x["tipo"]=="Corretiva Emergencial": d["emerg"]+=1
@@ -1033,7 +1039,7 @@ def agrupa(conc,keyfn,resp_cap=None):
     for x in conc:
         kk=keyfn(x) or "—"; d=g[kk]; d["n"]+=1; d["hh"]+=x["tot"]; d["prog_h"]=d.get("prog_h",0)+x["dur_est"]
         if x["resp"] and x["resp"]!="—": d["resp"].add(x["resp"])
-        if x["categoria"]=="Preventiva": d["prev"]+=1
+        if x["categoria"] in FAM_PREV: d["prev"]+=1
         elif x["categoria"]=="Corretiva":
             d["corr"]+=1
             if x["tipo"]=="Corretiva Emergencial": d["emerg"]+=1
@@ -1093,6 +1099,9 @@ def metodologia(doc):
     item("Manutenção preventiva","atividades planejadas para evitar falhas e preservar o desempenho dos ativos. Organizada por periodicidade (semanal, quinzenal, mensal, trimestral, semestral, anual e bianual).")
     item("Manutenção corretiva","intervenções para restabelecer um ativo após uma falha. Quanto menor a proporção de corretivas, mais madura e confiável é a operação.")
     item("Corretiva emergencial","corretiva de caráter urgente, indicando falha relevante que exigiu ação imediata.")
+    item("Relação preventiva × corretiva","preventivas, preditivas, handover e handback de um lado; corretivas e corretivas emergenciais do outro. Inspeções, religamentos, zeladoria e administrativas têm categoria própria e ficam fora desta relação.")
+    item("Inspeção","verificação pontual em campo, em geral ligada a um alarme, teste ou chamado com o fabricante.")
+    item("Zeladoria","rondas e cuidados de rotina com a usina.")
     item("Religamento","retorno de operação após eventos da rede elétrica (concessionária), em geral fora do controle da O&M.")
     H(doc,"Avanço das Preventivas",2)
     item("Avanço de preventivas (mês)","quanto do plano preventivo previsto para o mês foi efetivamente concluído.")
@@ -1185,7 +1194,7 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
             + (f"As corretivas concentraram {crit_alta} ocorrência(s) de criticidade alta/muito alta. " if crit_alta else "")
             + (f"O ativo com maior incidência corretiva foi '{str(top_ativo[0])[:48]}'. " if top_ativo else ""))
     body(doc,f"Quanto à previsibilidade, {k['pct_prog_os']:.0f}% das tarefas concluídas foram PROGRAMADAS "
-            f"(preventivas, preditivas e handover: {k['prog_os']}) e {100-k['pct_prog_os']:.0f}% NÃO programadas "
+            f"(preventivas, preditivas, handover e handback: {k['prog_os']}) e {100-k['pct_prog_os']:.0f}% NÃO programadas "
             f"({k['nprog_os']}). Uma maior parcela programada reflete planejamento maduro e menor reatividade da operação.")
     add_img(doc,gprog,5.6)
     tg=doc.add_table(rows=1,cols=2); no_borders(tg)
@@ -1197,16 +1206,25 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
     p=doc.add_paragraph(); rr=p.add_run("Relação preventiva × corretiva (esq.) e distribuição relativa por categoria (dir.)."); rr.font.size=Pt(8); rr.font.italic=True; rr.font.color.rgb=hx(MID); p.alignment=WD_ALIGN_PARAGRAPH.CENTER
 
     # ----- HANDOVER — ENTRADA EM OPERAÇÃO (só se houve handover no mês)
-    if ho:
-        doc.add_page_break(); H(doc,"Handover — Entrada em Operação")
-        body(doc,"O handover é a verificação de entrada da usina na operação Grid Co.: cada sistema é inspecionado e "
-                "documentado antes de o plano de manutenção começar a rodar. Abaixo, o que foi verificado no mês, "
-                "o que ficou pendente e as corretivas abertas a partir do handover.")
-        for ufv,h in sorted(ho.items()):
+    # e HANDBACK — devolução da usina, com a mesma tabela (22/12/2026)
+    hb=handover_mes(regs,ini,fim,"Handback")
+    _SEC=[(ho,"Handover","Handover — Entrada em Operação",
+           "O handover é a verificação de entrada da usina na operação Grid Co.: cada sistema é inspecionado e "
+           "documentado antes de o plano de manutenção começar a rodar. Abaixo, o que foi verificado no mês, "
+           "o que ficou pendente e as corretivas abertas a partir do handover."),
+          (hb,"Handback","Handback — Devolução da Usina",
+           "O handback é a verificação de saída: cada sistema é inspecionado e documentado antes de a usina ser "
+           "devolvida ao cliente. Abaixo, o que foi verificado no mês, o que ficou pendente e as corretivas "
+           "abertas a partir do handback.")]
+    for _hs,_nome,_tit,_intro in _SEC:
+        if not _hs: continue
+        doc.add_page_break(); H(doc,_tit)
+        body(doc,_intro)
+        for ufv,h in sorted(_hs.items()):
             if escopo_tipo!="usina": H(doc,str(ufv).split(" - ",1)[-1],2)
             pct=100*h["conc"]/h["n"] if h["n"] else 0
             _cont=" (continuação do mês anterior)" if h["ini"]<ini else ""
-            callout(doc,f"Handover {h['periodo']}{_cont} · {h['n']} verificações no mês · {h['conc']} concluídas ({pct:.0f}%)"
+            callout(doc,f"{_nome} {h['periodo']}{_cont} · {h['n']} verificações no mês · {h['conc']} concluídas ({pct:.0f}%)"
                         f"{' · '+str(h['pend'])+' pendente(s)' if h['pend'] else ''} · {fnum(h['hh'],1)} h de execução.")
             cols=["Sistema verificado","Tarefas","Concluídas","Pendentes","Exec (h)"]
             ht=doc.add_table(rows=1,cols=len(cols)); ht.style="Table Grid"; th_row(ht,cols)
@@ -1223,13 +1241,13 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
                     r=pt.add_row().cells; td(r[0],x["osid"],7.5); td(r[1],str(x["tarefa"])[:44],7.5)
                     td(r[2],str(x["ativo"])[:30],7.5); td(r[3],(x["estado"] or x["status"])[:16],7.5)
             if h["achados"]:
-                body(doc,f"Corretivas abertas a partir do handover ({len(h['achados'])}):",9.5)
+                body(doc,f"Corretivas abertas a partir do {_nome.lower()} ({len(h['achados'])}):",9.5)
                 at=doc.add_table(rows=1,cols=5); at.style="Table Grid"; th_row(at,["Nº OS","Abertura","Corretiva","Equipamento","Status"])
                 for x in h["achados"][:10]:
                     r=at.add_row().cells; td(r[0],x["osid"],7.5); td(r[1],fdate(x["dcri"]),7.5); td(r[2],str(x["tarefa"])[:40],7.5)
                     td(r[3],str(x["ativo"])[:28],7.5); td(r[4],(x["estado"] or x["status"])[:16],7.5)
             else:
-                bullet(doc,"Nenhuma corretiva aberta a partir do handover no mês.")
+                bullet(doc,f"Nenhuma corretiva aberta a partir do {_nome.lower()} no mês.")
 
     # ----- ANALISE CONSOLIDADA (ano vigente)
     doc.add_page_break(); H(doc,"Análise Consolidada")
@@ -1248,7 +1266,8 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
     if gus: H(doc,"Usinas com Maior Demanda",2); add_img(doc,gus,6.3)
     if escopo_tipo=="cliente" and utab:
         doc.add_page_break(); H(doc,"Comparativo entre Usinas")
-        body(doc,"Desempenho de manutenção por usina do portfólio no mês. % Prev. = preventiva ÷ (preventiva+corretiva); "
+        body(doc,"Desempenho de manutenção por usina do portfólio no mês. % Prev. = preventiva ÷ (preventiva+corretiva), "
+                "com preditiva, handover e handback do lado da preventiva; "
                 "'Críticas' = corretivas de criticidade alta/muito alta. Usinas no topo concentram a demanda corretiva.")
         cols=["Usina","Tarefas","Prev.","Corr.","Emerg.","% Prev.","Críticas"]
         ut=doc.add_table(rows=1,cols=len(cols)); ut.style="Table Grid"; th_row(ut,cols)
@@ -1388,7 +1407,7 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
         for a,n in bad.most_common(8):
             row=bt.add_row().cells; td(row[0],str(a)[:42]); td(row[1],tipologia_ativo(a)); td(row[2],n)
     # Log de outliers
-    outs,media_o,lim_o=outliers([x for x in conc if x["categoria"]!="Handover"])   # handover é verificação longa por natureza
+    outs,media_o,lim_o=outliers([x for x in conc if x["categoria"] not in ("Handover","Handback")])   # handover é verificação longa por natureza
     if outs:
         H(doc,"Log de Outliers — Tarefas Muito Acima da Média",2)
         body(doc,f"Tarefas cujo tempo de execução excede a média ({media_o:.1f} h) em mais de 2 desvios-padrão (> {lim_o:.1f} h) — "
@@ -1425,11 +1444,13 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
         if c=="Religamento": return "Religamento"
         if c=="Religamento Remoto": return "Religamento Remoto"
         if c=="Administrativa": return "Administrativa"
-        if c=="Handover": return "Handover"
+        if c in ("Handover","Handback","Zeladoria"): return c
+        if c=="Inspeção": return "Inspeções"
+        if c=="Preditiva": return "Preditivas"
         return "Outras"
     grupos=defaultdict(list)
     for x in universo: grupos[_grp(x)].append(x)
-    GRUPOS_ANEXO=["Preventivas","Corretivas","Religamento","Religamento Remoto","Administrativa","Handover","Outras"]
+    GRUPOS_ANEXO=["Preventivas","Preditivas","Corretivas","Inspeções","Religamento","Religamento Remoto","Administrativa","Zeladoria","Handover","Handback","Outras"]
     # tabela resumo
     H(doc,"Resumo",2)
     cols=["Categoria","Concluídas","Em aberto","Total"]
@@ -1497,7 +1518,7 @@ def gerar_portfolio(periodo,ref,idx,rows,aux,saida_base,clientes=None):
     # OS de solicitações
     sol=os_de_solicitacao(universo)
     # outliers / top3 / horas
-    outs,media_o,lim_o=outliers([x for x in conc if x["categoria"]!="Handover"])   # handover é verificação longa por natureza; top3=top_corretivas_detalhe(conc,3,6); prog_h,exe_h=horas_prog_exec(conc)
+    outs,media_o,lim_o=outliers([x for x in conc if x["categoria"] not in ("Handover","Handback")])   # handover é verificação longa por natureza; top3=top_corretivas_detalhe(conc,3,6); prog_h,exe_h=horas_prog_exec(conc)
 
     capa=g_capa("Portfólio Grid Co.","VISÃO GERENCIAL — TODOS OS CLIENTES",rot,"Relatório Gerencial de Portfólio","capa.png")
     don=g_donut(k,"donut.png"); gca=g_categorias(k["por_categoria"],"categorias.png")

@@ -76,7 +76,7 @@ def main():
 
     def grupo(r):
         c = R.categoria(g(r, 'Tipo de tarefa') or '', g(r, 'Tarefa -> Classificação 2'))
-        if c == 'Preventiva': return 'Preventiva'
+        if c in ('Preventiva', 'Inspeção'): return 'Preventiva'   # HH por ativo: inspeção segue com a preventiva, como antes de 22/12/2026
         if c == 'Corretiva': return 'Corretiva'
         if c == 'Handover': return 'Handover'
         if c == 'Religamento': return 'Religamento local'

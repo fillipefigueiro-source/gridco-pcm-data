@@ -15,6 +15,7 @@ Fonte de dados: API Fracttal via fonte_bd_api (mesmo pipeline dos outros scripts
 import io, sys, os, re, json, unicodedata
 from datetime import datetime
 import pandas as pd
+from backoffice import eh_backoffice   # lista única do backoffice
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
@@ -85,6 +86,10 @@ def main():
         print('[INFO] Carregando base via API Fracttal…')
         df = fonte_bd_api.df_semanal()
     df = df[df['Status'].astype(str) != 'Cancelado'].copy()
+    # OS do backoffice fora de TUDO, confiabilidade inclusive (22/12/2026, Fabrício)
+    _bo = df['Responsável'].map(eh_backoffice)
+    print(f'[INFO] {int(_bo.sum())} tarefas do backoffice fora da confiabilidade.')
+    df = df[~_bo].copy()
     agora = pd.Timestamp(datetime.now())
 
     mob_map, cli_map = carregar_aux()
