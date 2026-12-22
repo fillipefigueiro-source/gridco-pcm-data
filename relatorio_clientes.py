@@ -1125,6 +1125,7 @@ _RX_VEG=re.compile(r"supress\w* (?:de )?veget|vegetac|\brocagem|\brocar\b|\bcapi
 _RX_LIMP=re.compile(r"(?:limpeza|lavagem|lavar|limpar)\b.{0,30}(?:modulo|paineis)|modulos?\b.{0,25}(?:limpeza|lavagem)")
 # inspeção pré/pós, conserto causado pela roçagem e tarefa de teste não são o serviço em si
 _RX_NAO_SERV=re.compile(r"^inspecao|\bteste\b|danificad|rompid|pos[- ]rocagem|ajustar tracker")
+SECAO_SERVICOS=False   # desligada em 22/12/2026 a pedido do Fabrício ("nesse primeiro momento deixar sem"); True religa
 def servico_zeladoria(tarefa):
     """'Supressão vegetal', 'Limpeza de módulos' ou None, pelo nome da tarefa (sem o que está entre colchetes)."""
     t=sa(re.sub(r"\{[^}]*\}|\[[^\]]*\]","",str(tarefa or ""))).lower().strip(" -–—")
@@ -1392,7 +1393,7 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
     bullet(doc,f"Cumprimento acumulado em 12 meses: {mp12c['TOTAL']['pct']:.0f}% ({mp12c['TOTAL']['fin']}/{mp12c['TOTAL']['plan']}).")
     # (Gráfico "Cumprimento de preventivas — 12 meses" removido a pedido — 2026-07-07)
 
-    secao_servicos(doc,regs,ini,fim,rot)   # supressão vegetal e limpeza de módulos
+    if SECAO_SERVICOS: secao_servicos(doc,regs,ini,fim,rot)   # supressão vegetal e limpeza de módulos
 
     # ----- CONFIABILIDADE DOS ATIVOS
     doc.add_page_break(); H(doc,"Confiabilidade dos Ativos")
