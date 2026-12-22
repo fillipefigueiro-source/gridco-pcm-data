@@ -1118,6 +1118,59 @@ def metodologia(doc):
     item("Hora-homem (utilização)","compara o esforço efetivamente aplicado pela equipe com a capacidade disponível no mês (considerando jornada e feriados), indicando sobrecarga ou folga.")
     item("Tarefas em aberto","atividades do mês ainda não concluídas; um volume baixo indica boa vazão do backlog.")
 
+# ---- Supressão vegetal e limpeza de módulos (22/12/2026, Fabrício): quantas e em quais usinas.
+# Acha pelo NOME da tarefa: no Fracttal elas estão espalhadas em Zeladoria, Preventiva, Corretiva e
+# Administrativa. A categoria da tarefa nos outros cálculos não muda.
+_RX_VEG=re.compile(r"supress\w* (?:de )?veget|vegetac|\brocagem|\brocar\b|\bcapina|\bpoda\b|herbicida")
+_RX_LIMP=re.compile(r"(?:limpeza|lavagem|lavar|limpar)\b.{0,30}(?:modulo|paineis)|modulos?\b.{0,25}(?:limpeza|lavagem)")
+# inspeção pré/pós, conserto causado pela roçagem e tarefa de teste não são o serviço em si
+_RX_NAO_SERV=re.compile(r"^inspecao|\bteste\b|danificad|rompid|pos[- ]rocagem|ajustar tracker")
+def servico_zeladoria(tarefa):
+    """'Supressão vegetal', 'Limpeza de módulos' ou None, pelo nome da tarefa (sem o que está entre colchetes)."""
+    t=sa(re.sub(r"\{[^}]*\}|\[[^\]]*\]","",str(tarefa or ""))).lower().strip(" -–—")
+    if _RX_NAO_SERV.search(t): return None
+    return "Supressão vegetal" if _RX_VEG.search(t) else ("Limpeza de módulos" if _RX_LIMP.search(t) else None)
+def servicos_mes(regs,ini,fim):
+    """Uma linha por OS e serviço. 'feita' = concluída DENTRO do mês, para a mesma OS não contar em dois meses."""
+    d={}
+    for x in regs:
+        sv=servico_zeladoria(x["tarefa"])
+        if not sv or not no_mes(x,ini,fim) or (x["dfim"] and x["dfim"]<ini): continue
+        o=d.setdefault((str(x["osid"]),x["ufv"],sv),dict(os=x["osid"],ufv=x["ufv"],serv=sv,tarefa=x["tarefa"],ini=None,fim=None,ab=False,est=""))
+        if x["dini"]: o["ini"]=min(o["ini"] or x["dini"],x["dini"])
+        if x["dfim"]: o["fim"]=max(o["fim"] or x["dfim"],x["dfim"])
+        else: o["ab"]=True; o["est"]=x["estado"] or x["status"]
+    for o in d.values():
+        o["feita"]=not o["ab"] and bool(o["fim"]) and ini<=o["fim"]<fim
+        if o["ab"]: o["fim"]=None
+    return sorted(d.values(),key=lambda o:(str(o["ufv"]),o["serv"],o["ini"] or dt.datetime.max))
+def secao_servicos(doc,regs,ini,fim,rot,detalhe=True):
+    L=servicos_mes(regs,ini,fim)
+    if not L: return
+    doc.add_page_break(); H(doc,"Supressão Vegetal e Limpeza de Módulos")
+    V,M_="Supressão vegetal","Limpeza de módulos"
+    n=lambda sv,ok,u=None: sum(1 for o in L if o["serv"]==sv and o["feita"]==ok and (u is None or o["ufv"]==u))
+    nu=len({o["ufv"] for o in L if o["feita"]})
+    body(doc,f"Em {rot} foram concluídas {n(V,True)} OS de supressão vegetal (roçagem, poda química e afins) e {n(M_,True)} de "
+             f"limpeza de módulos, em {nu} usina(s).")
+    cols=["Usina","Supressão: concluídas","Supressão: não concluídas","Limpeza: concluídas","Limpeza: não concluídas"]
+    t=doc.add_table(rows=1,cols=len(cols)); t.style="Table Grid"; th_row(t,cols)
+    us=sorted({o["ufv"] for o in L},key=lambda u:(-sum(1 for o in L if o["ufv"]==u),str(u)))
+    for u in us+[None]:
+        r=t.add_row().cells; b=u is None
+        td(r[0],"TOTAL" if b else (str(u) if not detalhe else str(u).split(" - ")[-1])[:34],8.5,bold=b)
+        for j,(sv,ok) in enumerate(((V,True),(V,False),(M_,True),(M_,False)),1):
+            q=n(sv,ok,u); td(r[j],q if q or b else "–",8.5,bold=b)
+    p=doc.add_paragraph(); q=p.add_run("Contagem em ordens de serviço. Não concluídas: programadas ou iniciadas no mês, sem conclusão até o fim dele.")
+    q.font.size=Pt(8); q.font.italic=True; q.font.color.rgb=hx(MID)
+    if not detalhe: return
+    H(doc,"Ordens de Serviço",2)
+    t=doc.add_table(rows=1,cols=6); t.style="Table Grid"; th_row(t,["Nº OS","Usina","Serviço","Descrição","Início","Conclusão"])
+    for o in L:
+        r=t.add_row().cells; desc=re.sub(r"\{[^}]*\}","",str(o["tarefa"])).strip()
+        td(r[0],o["os"],7.5); td(r[1],str(o["ufv"]).split(" - ")[-1][:24],7.5); td(r[2],o["serv"],7.5); td(r[3],desc[-90:] if desc.startswith("[") else desc[:90],7.5)
+        td(r[4],fdate(o["ini"]) if o["ini"] else "–",7.5); td(r[5],fdate(o["fim"]) if o["fim"] else (o["est"] or "Em aberto")[:16],7.5)
+
 # ----------------------------------------------------------------- RELATORIO
 def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_base):
     ini,fim,rot,tipo=janela(periodo,ref)
@@ -1338,6 +1391,8 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
         td(row[1],d["plan"]); td(row[2],d["fin"]); td(row[3],d["pend"]); td(row[4],f"{d['pct']:.0f}%",8.5,bold=(code=="TOTAL"))
     bullet(doc,f"Cumprimento acumulado em 12 meses: {mp12c['TOTAL']['pct']:.0f}% ({mp12c['TOTAL']['fin']}/{mp12c['TOTAL']['plan']}).")
     # (Gráfico "Cumprimento de preventivas — 12 meses" removido a pedido — 2026-07-07)
+
+    secao_servicos(doc,regs,ini,fim,rot)   # supressão vegetal e limpeza de módulos
 
     # ----- CONFIABILIDADE DOS ATIVOS
     doc.add_page_break(); H(doc,"Confiabilidade dos Ativos")
