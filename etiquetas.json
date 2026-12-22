@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-22T09:42:17Z",
+  "geradoEm": "2026-12-22T10:36:42Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7469,
-        "emAberto": 23,
-        "atrasadas": 21,
-        "concluidas30d": 992,
-        "concluidas7d": 238,
-        "naSemanaCorrente": 35
+        "total": 7473,
+        "emAberto": 24,
+        "atrasadas": 20,
+        "concluidas30d": 995,
+        "concluidas7d": 241,
+        "naSemanaCorrente": 39
       },
       "mttr": {
-        "horas": 9.99,
+        "horas": 9.98,
         "label": "9h 59min",
-        "amostra": 992
+        "amostra": 995
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W52",
-          "criadas": 35,
-          "finalizadas": 34
+          "criadas": 39,
+          "finalizadas": 37
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7469,
-            "emAberto": 23
+            "total": 7473,
+            "emAberto": 24
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 23,
-      "atrasadas": 21,
+      "total": 24,
+      "atrasadas": 20,
       "porStatus": {
         "naoIniciada": 13,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 23
+        "(sem equipe)": 24
       },
       "oss": [
         {
@@ -411,14 +411,15 @@
           "responsavel": "Carlos Bruno  Pessanha Pereira",
           "criadoPor": "LucasNascimento",
           "supervisor": "Carlos Bruno  Pessanha Pereira",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
           "criticidade": "",
           "dataProgramada": "2026-12-21",
           "dataCriacao": "2026-12-21",
-          "dataInicial": "",
+          "dataInicial": "2026-12-22",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -442,24 +443,6 @@
           "atrasada": true
         },
         {
-          "osId": "23003",
-          "ativo": "Thopen - Marajoara 1 - SP  Caçapava  São Paulo Brasil { THPN-MRJ100 }",
-          "equipe": "",
-          "responsavel": "Henri Almeida ",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Henri Almeida ",
-          "status": "Não Iniciada",
-          "tarefa": "[Thopen - Marajoara 1 - SP] - Religamento do Thopen - Marajoara 1 - SP",
-          "criticidade": "",
-          "dataProgramada": "2026-12-21",
-          "dataCriacao": "2026-12-21",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
           "osId": "22980",
           "ativo": "Inversor 1.32 Sungrow SG125HV    { BRS100-INVR1.32 }",
           "equipe": "",
@@ -477,6 +460,42 @@
           "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "23050",
+          "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { PTL300-INVR1.2 }",
+          "equipe": "",
+          "responsavel": "Joseildo Amorim ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Joseildo Amorim ",
+          "status": "Não Iniciada",
+          "tarefa": "[PTL300-INVR1.2] - Religamento do PTL300-INVR1.2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-22",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23046",
+          "ativo": "Cabine 1 Rua Bom Jesus, S/N Marabá  Pará Brasil { MAB200-CABN1 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "James Chaves ",
+          "status": "Não Iniciada",
+          "tarefa": "[MAB200-CABN1] - Religamento do MAB200-CABN1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-22",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         },
         {
           "osId": "23043",
@@ -517,14 +536,34 @@
       ],
       "ossHistorico": [
         {
-          "osId": "23044",
-          "ativo": "Thopen - Córrego do Sapucaia 1 - ES Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100 }",
+          "osId": "23003",
+          "ativo": "Thopen - Marajoara 1 - SP  Caçapava  São Paulo Brasil { THPN-MRJ100 }",
           "equipe": "",
-          "responsavel": "Lucas  Nascimento",
-          "criadoPor": "LucasNascimento",
-          "supervisor": "Lucas  Nascimento",
+          "responsavel": "Henri Almeida ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Henri Almeida ",
+          "status": "Finalizados",
+          "tarefa": "[Thopen - Marajoara 1 - SP] - Religamento do Thopen - Marajoara 1 - SP",
+          "criticidade": "",
+          "dataProgramada": "2026-12-21",
+          "dataCriacao": "2026-12-21",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 24.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23048",
+          "ativo": "Inversor 3.5 Huawei SUN2000-100KTL-H1    { MAB200-INVR3.5 }",
+          "equipe": "",
+          "responsavel": "Rúben Nunes da Silva ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Rúben Nunes da Silva ",
           "status": "Finalizada",
-          "tarefa": "[THPN-CDS100] - Religamento do THPN-CDS100",
+          "tarefa": "[MAB200-INVR3.5] - Religamento do MAB200-INVR3.5",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-22",
@@ -537,14 +576,14 @@
           "atrasada": false
         },
         {
-          "osId": "23042",
-          "ativo": "Thopen - Canarana 1 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN100 }",
+          "osId": "23047",
+          "ativo": "Thopen - Campos dos Goytacazes 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-GYT100 }",
           "equipe": "",
-          "responsavel": "Lucas  Nascimento",
-          "criadoPor": "LucasNascimento",
-          "supervisor": "Lucas  Nascimento",
+          "responsavel": "Maria Emanuella de Souza Mota ",
+          "criadoPor": "Maria Emanuella de Souza Mota ",
+          "supervisor": "Maria Emanuella de Souza Mota ",
           "status": "Finalizada",
-          "tarefa": "[THPN-CNN100] - Religamento do THPN-CNN100",
+          "tarefa": "[THPN-GYT100] - Religamento do THPN-GYT100",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-22",
@@ -632,26 +671,6 @@
           "dataFinal": "2026-12-21",
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23040",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Lucas  Nascimento",
-          "criadoPor": "LucasNascimento",
-          "supervisor": "Lucas  Nascimento",
-          "status": "Finalizada",
-          "tarefa": "[AXIS-MRV100] - Religamento do AXIS-MRV100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-21",
-          "dataCriacao": "2026-12-21",
-          "dataInicial": "2026-12-21",
-          "dataFinal": "2026-12-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -3517,12 +3536,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2854,
+      "historicoTotal": 2857,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6709,
+        "local": 6713,
         "remotoEmAberto": 0,
-        "localEmAberto": 23,
+        "localEmAberto": 24,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -11214,8 +11233,8 @@
       "total": 88,
       "atrasadas": 80,
       "porStatus": {
-        "naoIniciada": 79,
-        "emProgresso": 0,
+        "naoIniciada": 78,
+        "emProgresso": 1,
         "pausada": 9,
         "verificacao": 0
       },
@@ -12633,14 +12652,15 @@
           "responsavel": "Eduardo Souza",
           "criadoPor": "Gabriela Dias ",
           "supervisor": "Eduardo Souza",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Inversor 1.6] - Inspeção do Inversor antes de 8h",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-17",
-          "dataInicial": "",
+          "dataInicial": "2026-12-22",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 120.0,
           "atrasada": false
         },
         {
@@ -17139,6 +17159,40 @@
   },
   "ossPublicas": [
     {
+      "osId": "23050",
+      "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { PTL300-INVR1.2 }",
+      "equipe": "",
+      "responsavel": "Joseildo Amorim ",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Joseildo Amorim ",
+      "status": "Não Iniciada",
+      "tarefa": "[PTL300-INVR1.2] - Religamento do PTL300-INVR1.2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-22",
+      "dataCriacao": "2026-12-22",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "23046",
+      "ativo": "Cabine 1 Rua Bom Jesus, S/N Marabá  Pará Brasil { MAB200-CABN1 }",
+      "equipe": "",
+      "responsavel": "James Chaves ",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "James Chaves ",
+      "status": "Não Iniciada",
+      "tarefa": "[MAB200-CABN1] - Religamento do MAB200-CABN1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-22",
+      "dataCriacao": "2026-12-22",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23043",
       "ativo": "Apolo - Rio do Peixe I e II - PB São João do Rio do Peixe, PB, 58910-000 São João do Rio do Peixe  Paraíba Brasil { APOL-RDP100 }",
       "equipe": "",
@@ -17179,14 +17233,15 @@
       "responsavel": "Carlos Bruno  Pessanha Pereira",
       "criadoPor": "LucasNascimento",
       "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
       "criticidade": "",
       "dataProgramada": "2026-12-21",
       "dataCriacao": "2026-12-21",
-      "dataInicial": "",
+      "dataInicial": "2026-12-22",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -17350,23 +17405,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "23003",
-      "ativo": "Thopen - Marajoara 1 - SP  Caçapava  São Paulo Brasil { THPN-MRJ100 }",
-      "equipe": "",
-      "responsavel": "Henri Almeida ",
-      "criadoPor": "LuelySantos",
-      "supervisor": "Henri Almeida ",
-      "status": "Não Iniciada",
-      "tarefa": "[Thopen - Marajoara 1 - SP] - Religamento do Thopen - Marajoara 1 - SP",
-      "criticidade": "",
-      "dataProgramada": "2026-12-21",
-      "dataCriacao": "2026-12-21",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
     },
     {
       "osId": "23002",
@@ -18647,14 +18685,15 @@
       "responsavel": "Eduardo Souza",
       "criadoPor": "Gabriela Dias ",
       "supervisor": "Eduardo Souza",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Inversor 1.6] - Inspeção do Inversor antes de 8h",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
       "dataCriacao": "2026-12-17",
-      "dataInicial": "",
+      "dataInicial": "2026-12-22",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 120.0
     },
     {
       "osId": "22644",
@@ -22898,6 +22937,26 @@
       "atrasada": false
     },
     {
+      "osId": "23003",
+      "ativo": "Thopen - Marajoara 1 - SP  Caçapava  São Paulo Brasil { THPN-MRJ100 }",
+      "equipe": "",
+      "responsavel": "Henri Almeida ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Henri Almeida ",
+      "status": "Finalizados",
+      "tarefa": "[Thopen - Marajoara 1 - SP] - Religamento do Thopen - Marajoara 1 - SP",
+      "criticidade": "",
+      "dataProgramada": "2026-12-21",
+      "dataCriacao": "2026-12-21",
+      "dataInicial": "2026-12-22",
+      "dataFinal": "2026-12-22",
+      "linkFracttal": "",
+      "horasAteAbrir": 24.0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22969",
       "ativo": "Cabine 3 LOT SUCESSAO, ROD. MA 040, S/N, JOIA Timon  Maranhão Brasil { TIM100-CABN3 }",
       "equipe": "",
@@ -24974,29 +25033,10 @@
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
-    },
-    {
-      "osId": "21088",
-      "ativo": "Inversor 2.1 Sungrow     { IND100-INVR2.1 }",
-      "equipe": "",
-      "responsavel": "Felipe  Lima",
-      "criadoPor": "Lara Fortes ",
-      "supervisor": "Felipe  Lima",
-      "status": "Finalizados",
-      "tarefa": "[Inversor 2.1] - Coleta de Dados de Geração",
-      "criticidade": "",
-      "dataProgramada": "2026-12-04",
-      "dataCriacao": "2026-12-01",
-      "dataInicial": "2026-12-02",
-      "dataFinal": "2026-12-02",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3937,
-  "totalGeral": 10561,
+  "historicoTotal": 3940,
+  "totalGeral": 10565,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
