@@ -449,7 +449,10 @@ function rexModelo() {
   return { a, b, T, criadas, finalizadas, prog, progFin, corrAbertas, mais30,
            horas, sig, rank, emergs, semanas, tipos, ger,
            osCriadas: new Set(criadas.map(t => t.os)).size,
-           osFin: new Set(finalizadas.map(t => t.os)).size };
+           osFin: new Set(finalizadas.map(t => t.os)).size,
+           // religamento LOCAL, OS distintas (remoto é só nota): mesmo card do tipo "Cliente"
+           relCri: new Set(criadas.filter(t => rexGrupoBd(t.tipo) === 'Religamento').map(t => t.os)).size,
+           relFin: new Set(finalizadas.filter(t => rexGrupoBd(t.tipo) === 'Religamento').map(t => t.os)).size };
 }
 
 // ── confiabilidade por FAMÍLIA de ativo (pedido Athon 21/09) ─────────────────
@@ -844,6 +847,7 @@ async function rexGerar() {
       : kpi(pctPlano === null ? '—' : pctPlano + '%', 'do programado no Fracttal concluído (sem planilha no período)',
             pctPlano !== null && pctPlano < 60 ? 'red' : pctPlano < 85 ? 'amb' : 'grn'))
     + kpi(rexN(new Set(M.corrAbertas.map(t => t.os)).size), 'corretivas abertas hoje', 'red')
+    + (!modoCliente && (M.relCri || M.relFin) ? kpi(rexN(M.relFin), 'religamentos resolvidos · ' + rexN(M.relCri) + ' abertos no período') : '')
     + (M.ger && !modoCliente ? kpi(rexN(M.ger.atr.length), 'MPA/MPS atrasadas', 'amb') : kpi(rexN(M.mais30.length), 'tarefas abertas há +30 dias', 'amb'))
     + '</div>';
 
