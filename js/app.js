@@ -3274,13 +3274,25 @@ function gpFlatHTML(list){
   return h+'</tbody></table>';
 }
 function gpToggleAtrasadas(){GP.soAtrasadas=!GP.soAtrasadas;renderGestao(false);}
+// HH da tarefa finalizada (22/12/2026, Fabrício) = tempo real de execução do Fracttal
+// (campo hh, em horas; já desconta as pausas). NÃO multiplica pelo nº de pessoas.
+// Acima de 24 h numa tarefa costuma ser cronômetro esquecido aberto (mesma régua do
+// "HH empregado por usina" do Relatório Executivo): sai em âmbar com o aviso no tooltip.
+function gpHHCell(t){
+  if(t.hh==null||t.hh==='')return '<span class="gp-hh ok">—</span>';
+  const v=+t.hh,m=Math.max(1,Math.round(v*60)),hr=Math.floor(m/60),mi=m%60;
+  const txt=hr?(hr.toLocaleString('pt-BR')+'h'+String(mi).padStart(2,'0')):(mi+'min');
+  return v>24?'<span class="gp-hh amber" title="Mais de 24 h numa tarefa: o cronômetro pode ter ficado aberto no Fracttal">'+txt+'</span>'
+             :'<span class="gp-hh">'+txt+'</span>';}
 function gpTableHTML(list){
-  let h='<table class="gp-tbl"><thead><tr><th>OS ID</th><th>Tarefa</th><th>Estado</th><th>Etiquetas</th><th>Data Prog.</th><th>Data Final</th><th>Dias</th></tr></thead><tbody>';
+  const comHH=!!S.isAdmin;                 // cliente não vê HH (como no Relatório Executivo)
+  let h='<table class="gp-tbl"><thead><tr><th>OS ID</th><th>Tarefa</th><th>Estado</th><th>Etiquetas</th><th>Data Prog.</th><th>Data Início</th><th>Data Final</th>'
+    +(comHH?'<th title="Tempo real de execução no Fracttal, sem as pausas. Só para tarefa finalizada; não multiplica pelo nº de pessoas.">HH</th>':'')+'<th>Dias</th></tr></thead><tbody>';
   list.forEach(t=>{
     const etq=(t.etiquetas||[]).slice(0,3).map(e=>'<span class="gp-etq">'+gpEsc(e)+'</span>').join('')+((t.etiquetas||[]).length>3?'<span class="gp-etq">+'+((t.etiquetas.length-3))+'</span>':'');
     const _u=gpWoUrl(t);
     const tarefa=_u?('<a href="'+gpEsc(_u)+'" target="_blank" rel="noopener" title="Abrir no Fracttal">'+gpEsc(t.tarefa||'—')+'</a>'):gpEsc(t.tarefa||'—');
-    h+='<tr><td><span class="gp-os">#'+gpEsc(t.os)+'</span></td><td class="gp-tarefa">'+tarefa+'</td><td>'+gpEstadoPill(t.estado)+'</td><td><div class="gp-etqs">'+(etq||'<span class="gp-data">—</span>')+'</div></td><td class="gp-data">'+gpFmtData(t.dataProg)+'</td><td class="gp-data">'+gpFmtData(t.dataFinal)+'</td><td>'+gpDiasCell(t)+'</td></tr>';
+    h+='<tr><td><span class="gp-os">#'+gpEsc(t.os)+'</span></td><td class="gp-tarefa">'+tarefa+'</td><td>'+gpEstadoPill(t.estado)+'</td><td><div class="gp-etqs">'+(etq||'<span class="gp-data">—</span>')+'</div></td><td class="gp-data">'+gpFmtData(t.dataProg)+'</td><td class="gp-data">'+gpFmtData(t.dataInicio)+'</td><td class="gp-data">'+gpFmtData(t.dataFinal)+'</td>'+(comHH?'<td>'+gpHHCell(t)+'</td>':'')+'<td>'+gpDiasCell(t)+'</td></tr>';
   });
   return h+'</tbody></table>';
 }
