@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-22T19:30:11Z",
+  "geradoEm": "2026-12-22T20:26:18Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7502,
-        "emAberto": 23,
-        "atrasadas": 16,
-        "concluidas30d": 1025,
-        "concluidas7d": 271,
-        "naSemanaCorrente": 68
+        "total": 7504,
+        "emAberto": 22,
+        "atrasadas": 15,
+        "concluidas30d": 1028,
+        "concluidas7d": 274,
+        "naSemanaCorrente": 70
       },
       "mttr": {
-        "horas": 10.09,
-        "label": "10h 5min",
-        "amostra": 1025
+        "horas": 10.74,
+        "label": "10h 44min",
+        "amostra": 1028
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W52",
-          "criadas": 68,
-          "finalizadas": 67
+          "criadas": 70,
+          "finalizadas": 70
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7502,
-            "emAberto": 23
+            "total": 7504,
+            "emAberto": 22
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 23,
-      "atrasadas": 16,
+      "total": 22,
+      "atrasadas": 15,
       "porStatus": {
-        "naoIniciada": 10,
-        "emProgresso": 5,
-        "pausada": 8,
+        "naoIniciada": 11,
+        "emProgresso": 2,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 23
+        "(sem equipe)": 22
       },
       "oss": [
         {
@@ -193,25 +193,6 @@
           "dataProgramada": "2026-11-19",
           "dataCriacao": "2026-11-20",
           "dataInicial": "2026-11-20",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
-          "osId": "20197",
-          "ativo": "Inversor 1.1 Huawei SUN2000-100KTL-H1    { MAB200-INVR1.1 }",
-          "equipe": "",
-          "responsavel": "James Chaves ",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "James Chaves ",
-          "status": "pausado",
-          "tarefa": "[Inversor 1.1] - Religamento do Inversor 1.1",
-          "criticidade": "",
-          "dataProgramada": "2026-11-23",
-          "dataCriacao": "2026-11-23",
-          "dataInicial": "2026-11-23",
           "dataFinal": "",
           "linkFracttal": "",
           "horasAteAbrir": 0,
@@ -388,13 +369,31 @@
           "atrasada": true
         },
         {
+          "osId": "23159",
+          "ativo": "Cabine 2 Estrada Municipal Tanabi, Mangui Tanabi  São Paulo Brasil { THPN-TNB100-CABN2 }",
+          "equipe": "",
+          "responsavel": "Anderson  Parente",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Anderson  Parente",
+          "status": "Não Iniciada",
+          "tarefa": "[Cabine 2] - Religamento da Cabine 2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-22",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23152",
           "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { TPP100-SKID1 }",
           "equipe": "",
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Rúben Nunes da Silva ",
           "supervisor": "Carlos  Godoi",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[TPP100-SKID1] - Religamento do TPP100-SKID1",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
@@ -425,32 +424,13 @@
           "atrasada": false
         },
         {
-          "osId": "23141",
-          "ativo": "Greenyellow - Demerval Lobão 1 - PI  Demerval Lobão  Piauí Brasil { GY-DML100 }",
-          "equipe": "",
-          "responsavel": "Ailton Leal ",
-          "criadoPor": "Rúben Nunes da Silva ",
-          "supervisor": "Ailton Leal ",
-          "status": "Em progresso",
-          "tarefa": "[GY-DML100] - Religamento do GY-DML100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-22",
-          "dataCriacao": "2026-12-22",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "23140",
           "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
           "equipe": "",
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Rúben Nunes da Silva ",
           "supervisor": "Carlos  Godoi",
-          "status": "Em progresso",
+          "status": "pausado",
           "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
@@ -520,54 +500,14 @@
       ],
       "ossHistorico": [
         {
-          "osId": "23149",
-          "ativo": "Cabine 7  Santa Maria do Pará  Pará Brasil { SMP100-CABN7 }",
+          "osId": "23141",
+          "ativo": "Greenyellow - Demerval Lobão 1 - PI  Demerval Lobão  Piauí Brasil { GY-DML100 }",
           "equipe": "",
-          "responsavel": "Rúben Nunes da Silva ",
+          "responsavel": "Ailton Leal ",
           "criadoPor": "Rúben Nunes da Silva ",
-          "supervisor": "Rúben Nunes da Silva ",
+          "supervisor": "Ailton Leal ",
           "status": "Finalizados",
-          "tarefa": "[Cabine 7] - Religamento da Cabine 7",
-          "criticidade": "",
-          "dataProgramada": "2026-12-22",
-          "dataCriacao": "2026-12-22",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "2026-12-22",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23145",
-          "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
-          "equipe": "",
-          "responsavel": "Ricardo Silva ",
-          "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Ricardo Silva ",
-          "status": "Finalizados",
-          "tarefa": "[THPN-INP100-QGBT2] - Religamento do THPN-INP100-QGBT2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-22",
-          "dataCriacao": "2026-12-22",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "2026-12-22",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23132",
-          "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
-          "equipe": "",
-          "responsavel": "Ricardo Silva ",
-          "criadoPor": "Maria Emanuella de Souza Mota ",
-          "supervisor": "Ricardo Silva ",
-          "status": "Finalizados",
-          "tarefa": "[THPN-INP100-QGBT2] - Religamento do THPN-INP100-QGBT2",
+          "tarefa": "[GY-DML100] - Religamento do GY-DML100",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-22",
@@ -595,6 +535,46 @@
           "dataFinal": "2026-12-22",
           "linkFracttal": "",
           "horasAteAbrir": 312.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "20197",
+          "ativo": "Inversor 1.1 Huawei SUN2000-100KTL-H1    { MAB200-INVR1.1 }",
+          "equipe": "",
+          "responsavel": "James Chaves ",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "James Chaves ",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 1.1] - Religamento do Inversor 1.1",
+          "criticidade": "",
+          "dataProgramada": "2026-11-23",
+          "dataCriacao": "2026-11-23",
+          "dataInicial": "2026-11-23",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 696.0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23158",
+          "ativo": "Cabine 6  Santa Maria do Pará  Pará Brasil { SMP100-CABN6 }",
+          "equipe": "",
+          "responsavel": "Rúben Nunes da Silva ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Rúben Nunes da Silva ",
+          "status": "Finalizada",
+          "tarefa": "[Cabine 6] - Religamento da Cabine 6",
+          "criticidade": "",
+          "dataProgramada": "2026-12-22",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -635,26 +615,6 @@
           "dataFinal": "2026-12-21",
           "linkFracttal": "",
           "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "22845",
-          "ativo": "Inversor 1.17 Huawei SUN2000-100KTL-H1    { PTL200-INVR1.17 }",
-          "equipe": "",
-          "responsavel": "Joseildo Amorim ",
-          "criadoPor": "Rúben Nunes da Silva ",
-          "supervisor": "Joseildo Amorim ",
-          "status": "Finalizados",
-          "tarefa": "[PTL200-INVR1.17] - Religamento do PTL200-INVR1.17",
-          "criticidade": "",
-          "dataProgramada": "2026-12-20",
-          "dataCriacao": "2026-12-20",
-          "dataInicial": "2026-12-21",
-          "dataFinal": "2026-12-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
@@ -2180,6 +2140,26 @@
           "atrasada": false
         },
         {
+          "osId": "11120",
+          "ativo": "Inversor 1.5 Huawei SUN2000-100KTL-H1    { PTL200-INVR1.5 }",
+          "equipe": "",
+          "responsavel": "Rodrigo  Silva",
+          "criadoPor": "Felipe Silva",
+          "supervisor": "Rodrigo  Silva",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 1.5] - Religamento do Inversor 1.5",
+          "criticidade": "",
+          "dataProgramada": "2026-08-12",
+          "dataCriacao": "2026-08-12",
+          "dataInicial": "2026-10-06",
+          "dataFinal": "2026-10-07",
+          "linkFracttal": "",
+          "horasAteAbrir": 1320.0,
+          "horasAteFechar": 24.0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "15587",
           "ativo": "Cabine 3  Capitão Poço  Pará Brasil { CPP100-CABN3 }",
           "equipe": "",
@@ -3520,12 +3500,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2887,
+      "historicoTotal": 2890,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6742,
+        "local": 6744,
         "remotoEmAberto": 0,
-        "localEmAberto": 23,
+        "localEmAberto": 22,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3748,16 +3728,16 @@
       "cor": "#10b981",
       "kpis": {
         "total": 1284,
-        "emAberto": 147,
-        "atrasadas": 56,
-        "concluidas30d": 180,
-        "concluidas7d": 53,
+        "emAberto": 146,
+        "atrasadas": 55,
+        "concluidas30d": 181,
+        "concluidas7d": 54,
         "naSemanaCorrente": 3
       },
       "mttr": {
-        "horas": 375.2,
+        "horas": 375.12,
         "label": "15d 15h",
-        "amostra": 180
+        "amostra": 181
       },
       "tendencia4Semanas": [
         {
@@ -3778,7 +3758,7 @@
         {
           "semana": "W52",
           "criadas": 66,
-          "finalizadas": 20
+          "finalizadas": 21
         }
       ],
       "topOfensores": {
@@ -3786,7 +3766,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1284,
-            "emAberto": 147
+            "emAberto": 146
           }
         ],
         "responsaveis": [
@@ -3817,16 +3797,16 @@
           }
         ]
       },
-      "total": 147,
-      "atrasadas": 56,
+      "total": 146,
+      "atrasadas": 55,
       "porStatus": {
-        "naoIniciada": 129,
+        "naoIniciada": 128,
         "emProgresso": 2,
         "pausada": 16,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 147
+        "(sem equipe)": 146
       },
       "oss": [
         {
@@ -4547,23 +4527,6 @@
           "supervisor": "Pablo Vinicius ",
           "status": "Não Iniciada",
           "tarefa": "[Grid Co.] - MPM - Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-12-14",
-          "dataCriacao": "2026-12-07",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "atrasada": true
-        },
-        {
-          "osId": "21598",
-          "ativo": "Transformador de Potencial 1      { THPN-CMB100-TRTP1 }",
-          "equipe": "",
-          "responsavel": "Rafael Zocarato ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Rafael Zocarato ",
-          "status": "Não Iniciada",
-          "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-14",
           "dataCriacao": "2026-12-07",
@@ -6482,6 +6445,25 @@
           "atrasada": false
         },
         {
+          "osId": "21598",
+          "ativo": "Transformador de Potencial 1      { THPN-CMB100-TRTP1 }",
+          "equipe": "",
+          "responsavel": "Rafael Zocarato ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Rafael Zocarato ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2026-12-14",
+          "dataCriacao": "2026-12-07",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 360.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
           "osId": "21555",
           "ativo": "Transformador 2      { THPN-CDS100-TRFR2 }",
           "equipe": "",
@@ -6549,25 +6531,6 @@
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-10",
-          "dataCriacao": "2026-12-07",
-          "dataInicial": "2026-12-21",
-          "dataFinal": "2026-12-21",
-          "linkFracttal": "",
-          "horasAteAbrir": 336.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
-          "osId": "21629",
-          "ativo": "Preventiva Grupo de Inversores      { RNGD-CLD200-PGINVR1 }",
-          "equipe": "",
-          "responsavel": "Pablo Vinicius ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Pablo Vinicius ",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Inversor",
-          "criticidade": "",
-          "dataProgramada": "2026-12-16",
           "dataCriacao": "2026-12-07",
           "dataInicial": "2026-12-21",
           "dataFinal": "2026-12-21",
@@ -6650,6 +6613,25 @@
           "linkFracttal": "",
           "horasAteAbrir": 168.0,
           "horasAteFechar": 168.0,
+          "atrasada": false
+        },
+        {
+          "osId": "21629",
+          "ativo": "Preventiva Grupo de Inversores      { RNGD-CLD200-PGINVR1 }",
+          "equipe": "",
+          "responsavel": "Pablo Vinicius ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Pablo Vinicius ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Inversor",
+          "criticidade": "",
+          "dataProgramada": "2026-12-16",
+          "dataCriacao": "2026-12-07",
+          "dataInicial": "2026-12-21",
+          "dataFinal": "2026-12-21",
+          "linkFracttal": "",
+          "horasAteAbrir": 336.0,
+          "horasAteFechar": 0,
           "atrasada": false
         },
         {
@@ -9123,25 +9105,6 @@
           "atrasada": false
         },
         {
-          "osId": "18990",
-          "ativo": "Cabine 1 CRT 300B1, S/N1, ELIAS FAUSTO Elias Fausto  São Paulo Brasil { ELF100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Bruno Vinícius Pupo",
-          "criadoPor": "Davi Damasceno",
-          "supervisor": "Bruno Vinícius Pupo",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPA - Cabine de Medição (Noturno)",
-          "criticidade": "",
-          "dataProgramada": "2026-11-09",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-12",
-          "dataFinal": "2026-11-12",
-          "linkFracttal": "",
-          "horasAteAbrir": 72.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "18307",
           "ativo": "Cabine 1 Rodovia MA-262Km  Nº 01 Matões  Maranhão Brasil { MTS100-CABN1 }",
           "equipe": "",
@@ -9199,15 +9162,15 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 403
+      "historicoTotal": 404
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
       "icone": "ti-shield-check",
       "cor": "#ef4444",
       "kpis": {
-        "total": 241,
-        "emAberto": 19,
+        "total": 242,
+        "emAberto": 20,
         "atrasadas": 15,
         "concluidas30d": 42,
         "concluidas7d": 11,
@@ -9236,7 +9199,7 @@
         },
         {
           "semana": "W52",
-          "criadas": 2,
+          "criadas": 3,
           "finalizadas": 3
         }
       ],
@@ -9244,8 +9207,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 241,
-            "emAberto": 19
+            "total": 242,
+            "emAberto": 20
           }
         ],
         "responsaveis": [
@@ -9270,22 +9233,22 @@
             "emAberto": 1
           },
           {
-            "nome": "Anderson  Parente",
+            "nome": "Francisco  Santos",
             "total": 12,
-            "emAberto": 0
+            "emAberto": 2
           }
         ]
       },
-      "total": 19,
+      "total": 20,
       "atrasadas": 15,
       "porStatus": {
-        "naoIniciada": 17,
+        "naoIniciada": 18,
         "emProgresso": 2,
         "pausada": 0,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 19
+        "(sem equipe)": 20
       },
       "oss": [
         {
@@ -9607,6 +9570,23 @@
           "tarefa": "[Santa Maria do Pará 1][Inversor 1.2 Huawei SUN2000-250KTL-H1] - Abertura de chamado de garantia",
           "criticidade": "",
           "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23162",
+          "ativo": "Inversor 2.25 CANANDIAN SOLAR     { MTS200-INVR2.25 }",
+          "equipe": "",
+          "responsavel": "Francisco  Santos",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Francisco  Santos",
+          "status": "Não Iniciada",
+          "tarefa": "[Matões  2][Inversor 2.25 CANANDIAN SOLAR] - Abertura de chamado de garantia",
+          "criticidade": "",
+          "dataProgramada": "2026-12-28",
           "dataCriacao": "2026-12-22",
           "dataInicial": "",
           "dataFinal": "",
@@ -11011,16 +10991,16 @@
       "cor": "#8b5cf6",
       "kpis": {
         "total": 1361,
-        "emAberto": 102,
+        "emAberto": 101,
         "atrasadas": 79,
-        "concluidas30d": 198,
-        "concluidas7d": 38,
+        "concluidas30d": 199,
+        "concluidas7d": 39,
         "naSemanaCorrente": 26
       },
       "mttr": {
-        "horas": 218.91,
-        "label": "9d 2h",
-        "amostra": 198
+        "horas": 217.81,
+        "label": "9d 1h",
+        "amostra": 199
       },
       "tendencia4Semanas": [
         {
@@ -11041,7 +11021,7 @@
         {
           "semana": "W52",
           "criadas": 26,
-          "finalizadas": 12
+          "finalizadas": 13
         }
       ],
       "topOfensores": {
@@ -11049,7 +11029,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1361,
-            "emAberto": 102
+            "emAberto": 101
           }
         ],
         "responsaveis": [
@@ -11080,16 +11060,16 @@
           }
         ]
       },
-      "total": 102,
+      "total": 101,
       "atrasadas": 79,
       "porStatus": {
         "naoIniciada": 91,
-        "emProgresso": 2,
+        "emProgresso": 1,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 102
+        "(sem equipe)": 101
       },
       "oss": [
         {
@@ -12480,24 +12460,6 @@
           "atrasada": false
         },
         {
-          "osId": "23056",
-          "ativo": "Tracker 2.100 STI H250    { GY-CDP100-ETKR2.100 }",
-          "equipe": "",
-          "responsavel": "Jeferson Jean dos Santos ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Jeferson Jean dos Santos ",
-          "status": "Em progresso",
-          "tarefa": "[Castelo do Piauí 1][Tracker 2.100 STI H250] - Reset da TCU",
-          "criticidade": "",
-          "dataProgramada": "2026-12-22",
-          "dataCriacao": "2026-12-22",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "atrasada": false
-        },
-        {
           "osId": "23020",
           "ativo": "Tracker 45.100 Axial 1V bilinha (um eixo de rotação horizontal)    { CAZ100-ETKR45.100 }",
           "equipe": "",
@@ -12839,6 +12801,25 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "23056",
+          "ativo": "Tracker 2.100 STI H250    { GY-CDP100-ETKR2.100 }",
+          "equipe": "",
+          "responsavel": "Jeferson Jean dos Santos ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Jeferson Jean dos Santos ",
+          "status": "Finalizados",
+          "tarefa": "[Castelo do Piauí 1][Tracker 2.100 STI H250] - Reset da TCU",
+          "criticidade": "",
+          "dataProgramada": "2026-12-22",
+          "dataCriacao": "2026-12-22",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
         {
           "osId": "22645",
           "ativo": "Inversor 1.6 Sungrow     { MTO100-INVR1.6 }",
@@ -15669,28 +15650,9 @@
           "horasAteAbrir": 0,
           "horasAteFechar": 0,
           "atrasada": false
-        },
-        {
-          "osId": "19143",
-          "ativo": "Inversor 2.1  SUNGROW / SG250HX    { THPN-RDR200-INVR2.1 }",
-          "equipe": "",
-          "responsavel": "Valdério Paz ",
-          "criadoPor": "Levi Maia ",
-          "supervisor": "Valdério Paz ",
-          "status": "Finalizados",
-          "tarefa": "[Inversor 2.1] - Recomposição de String",
-          "criticidade": "",
-          "dataProgramada": "2026-11-10",
-          "dataCriacao": "2026-11-10",
-          "dataInicial": "2026-11-11",
-          "dataFinal": "2026-11-11",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "atrasada": false
         }
       ],
-      "historicoTotal": 561
+      "historicoTotal": 562
     },
     "engenharia": {
       "label": "Engenharia",
@@ -17250,6 +17212,39 @@
   },
   "ossPublicas": [
     {
+      "osId": "23162",
+      "ativo": "Inversor 2.25 CANANDIAN SOLAR     { MTS200-INVR2.25 }",
+      "equipe": "",
+      "responsavel": "Francisco  Santos",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Francisco  Santos",
+      "status": "Não Iniciada",
+      "tarefa": "[Matões  2][Inversor 2.25 CANANDIAN SOLAR] - Abertura de chamado de garantia",
+      "criticidade": "",
+      "dataProgramada": "2026-12-28",
+      "dataCriacao": "2026-12-22",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23159",
+      "ativo": "Cabine 2 Estrada Municipal Tanabi, Mangui Tanabi  São Paulo Brasil { THPN-TNB100-CABN2 }",
+      "equipe": "",
+      "responsavel": "Anderson  Parente",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Anderson  Parente",
+      "status": "Não Iniciada",
+      "tarefa": "[Cabine 2] - Religamento da Cabine 2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-22",
+      "dataCriacao": "2026-12-22",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23155",
       "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { BES100-INVR1.2 }",
       "equipe": "",
@@ -17288,7 +17283,7 @@
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Rúben Nunes da Silva ",
       "supervisor": "Carlos  Godoi",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[TPP100-SKID1] - Religamento do TPP100-SKID1",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
@@ -17349,31 +17344,13 @@
       "linkFracttal": ""
     },
     {
-      "osId": "23141",
-      "ativo": "Greenyellow - Demerval Lobão 1 - PI  Demerval Lobão  Piauí Brasil { GY-DML100 }",
-      "equipe": "",
-      "responsavel": "Ailton Leal ",
-      "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "Ailton Leal ",
-      "status": "Em progresso",
-      "tarefa": "[GY-DML100] - Religamento do GY-DML100",
-      "criticidade": "",
-      "dataProgramada": "2026-12-22",
-      "dataCriacao": "2026-12-22",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "modalidade": "local"
-    },
-    {
       "osId": "23140",
       "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
       "equipe": "",
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Rúben Nunes da Silva ",
       "supervisor": "Carlos  Godoi",
-      "status": "Em progresso",
+      "status": "pausado",
       "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
@@ -17610,23 +17587,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "23056",
-      "ativo": "Tracker 2.100 STI H250    { GY-CDP100-ETKR2.100 }",
-      "equipe": "",
-      "responsavel": "Jeferson Jean dos Santos ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Jeferson Jean dos Santos ",
-      "status": "Em progresso",
-      "tarefa": "[Castelo do Piauí 1][Tracker 2.100 STI H250] - Reset da TCU",
-      "criticidade": "",
-      "dataProgramada": "2026-12-22",
-      "dataCriacao": "2026-12-22",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0
     },
     {
       "osId": "23041",
@@ -20500,22 +20460,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "21598",
-      "ativo": "Transformador de Potencial 1      { THPN-CMB100-TRTP1 }",
-      "equipe": "",
-      "responsavel": "Rafael Zocarato ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Rafael Zocarato ",
-      "status": "Não Iniciada",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-14",
-      "dataCriacao": "2026-12-07",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": ""
-    },
-    {
       "osId": "21588",
       "ativo": "Transformador 1 TOTEX     { AXIS-LHN100-TRFR1 }",
       "equipe": "",
@@ -20926,24 +20870,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "20197",
-      "ativo": "Inversor 1.1 Huawei SUN2000-100KTL-H1    { MAB200-INVR1.1 }",
-      "equipe": "",
-      "responsavel": "James Chaves ",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "James Chaves ",
-      "status": "pausado",
-      "tarefa": "[Inversor 1.1] - Religamento do Inversor 1.1",
-      "criticidade": "",
-      "dataProgramada": "2026-11-23",
-      "dataCriacao": "2026-11-23",
-      "dataInicial": "2026-11-23",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "modalidade": "local"
     },
     {
       "osId": "20172",
@@ -22467,25 +22393,6 @@
       "atrasada": false
     },
     {
-      "osId": "21629",
-      "ativo": "Preventiva Grupo de Inversores      { RNGD-CLD200-PGINVR1 }",
-      "equipe": "",
-      "responsavel": "Pablo Vinicius ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Pablo Vinicius ",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Inversor",
-      "criticidade": "",
-      "dataProgramada": "2026-12-16",
-      "dataCriacao": "2026-12-07",
-      "dataInicial": "2026-12-21",
-      "dataFinal": "2026-12-21",
-      "linkFracttal": "",
-      "horasAteAbrir": 336.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
       "osId": "21599",
       "ativo": "Transformador 1      { THPN-SPM100-TRFR1 }",
       "equipe": "",
@@ -23113,14 +23020,14 @@
       "atrasada": false
     },
     {
-      "osId": "23149",
-      "ativo": "Cabine 7  Santa Maria do Pará  Pará Brasil { SMP100-CABN7 }",
+      "osId": "23141",
+      "ativo": "Greenyellow - Demerval Lobão 1 - PI  Demerval Lobão  Piauí Brasil { GY-DML100 }",
       "equipe": "",
-      "responsavel": "Rúben Nunes da Silva ",
+      "responsavel": "Ailton Leal ",
       "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "Rúben Nunes da Silva ",
+      "supervisor": "Ailton Leal ",
       "status": "Finalizados",
-      "tarefa": "[Cabine 7] - Religamento da Cabine 7",
+      "tarefa": "[GY-DML100] - Religamento do GY-DML100",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
       "dataCriacao": "2026-12-22",
@@ -23133,14 +23040,14 @@
       "atrasada": false
     },
     {
-      "osId": "23145",
-      "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
+      "osId": "23056",
+      "ativo": "Tracker 2.100 STI H250    { GY-CDP100-ETKR2.100 }",
       "equipe": "",
-      "responsavel": "Ricardo Silva ",
-      "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Ricardo Silva ",
+      "responsavel": "Jeferson Jean dos Santos ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Jeferson Jean dos Santos ",
       "status": "Finalizados",
-      "tarefa": "[THPN-INP100-QGBT2] - Religamento do THPN-INP100-QGBT2",
+      "tarefa": "[Castelo do Piauí 1][Tracker 2.100 STI H250] - Reset da TCU",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
       "dataCriacao": "2026-12-22",
@@ -23149,27 +23056,6 @@
       "linkFracttal": "",
       "horasAteAbrir": 0,
       "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
-    },
-    {
-      "osId": "23132",
-      "ativo": "QGBT 2 Fazenda Navio, s/n, Zona Rural Inhapi  Alagoas Brasil { THPN-INP100-QGBT2 }",
-      "equipe": "",
-      "responsavel": "Ricardo Silva ",
-      "criadoPor": "Maria Emanuella de Souza Mota ",
-      "supervisor": "Ricardo Silva ",
-      "status": "Finalizados",
-      "tarefa": "[THPN-INP100-QGBT2] - Religamento do THPN-INP100-QGBT2",
-      "criticidade": "",
-      "dataProgramada": "2026-12-22",
-      "dataCriacao": "2026-12-22",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "2026-12-22",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
       "atrasada": false
     },
     {
@@ -23267,26 +23153,6 @@
       "linkFracttal": "",
       "horasAteAbrir": 0,
       "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "22845",
-      "ativo": "Inversor 1.17 Huawei SUN2000-100KTL-H1    { PTL200-INVR1.17 }",
-      "equipe": "",
-      "responsavel": "Joseildo Amorim ",
-      "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "Joseildo Amorim ",
-      "status": "Finalizados",
-      "tarefa": "[PTL200-INVR1.17] - Religamento do PTL200-INVR1.17",
-      "criticidade": "",
-      "dataProgramada": "2026-12-20",
-      "dataCriacao": "2026-12-20",
-      "dataInicial": "2026-12-21",
-      "dataFinal": "2026-12-21",
-      "linkFracttal": "",
-      "horasAteAbrir": 24.0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
       "atrasada": false
     },
     {
@@ -24655,6 +24521,25 @@
       "atrasada": false
     },
     {
+      "osId": "21629",
+      "ativo": "Preventiva Grupo de Inversores      { RNGD-CLD200-PGINVR1 }",
+      "equipe": "",
+      "responsavel": "Pablo Vinicius ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Pablo Vinicius ",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Inversor",
+      "criticidade": "",
+      "dataProgramada": "2026-12-16",
+      "dataCriacao": "2026-12-07",
+      "dataInicial": "2026-12-21",
+      "dataFinal": "2026-12-21",
+      "linkFracttal": "",
+      "horasAteAbrir": 336.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "21626",
       "ativo": "Transformador 2      { THPN-CAI100-TRFR2 }",
       "equipe": "",
@@ -24746,6 +24631,25 @@
       "dataFinal": "2026-12-08",
       "linkFracttal": "",
       "horasAteAbrir": 24.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "21598",
+      "ativo": "Transformador de Potencial 1      { THPN-CMB100-TRTP1 }",
+      "equipe": "",
+      "responsavel": "Rafael Zocarato ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Rafael Zocarato ",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2026-12-14",
+      "dataCriacao": "2026-12-07",
+      "dataInicial": "2026-12-22",
+      "dataFinal": "2026-12-22",
+      "linkFracttal": "",
+      "horasAteAbrir": 360.0,
       "horasAteFechar": 0,
       "atrasada": false
     },
@@ -25193,10 +25097,29 @@
       "horasAteFechar": 0,
       "modalidade": "local",
       "atrasada": false
+    },
+    {
+      "osId": "21230",
+      "ativo": "Inversor 3.2 Sungrow SG250HX    { THPN-SDN100-INVR3.2 }",
+      "equipe": "",
+      "responsavel": "Janderson Miranda ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Janderson Miranda ",
+      "status": "Finalizados",
+      "tarefa": "[Sítio dos Nogueiras 1][Inversor 3.2 Sungrow SG250HX] - Abertura de chamado de garantia",
+      "criticidade": "",
+      "dataProgramada": "2026-12-04",
+      "dataCriacao": "2026-12-03",
+      "dataInicial": "2026-12-09",
+      "dataFinal": "2026-12-09",
+      "linkFracttal": "",
+      "horasAteAbrir": 144.0,
+      "horasAteFechar": 0,
+      "atrasada": false
     }
   ],
-  "historicoTotal": 3982,
-  "totalGeral": 10611,
+  "historicoTotal": 3987,
+  "totalGeral": 10614,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
