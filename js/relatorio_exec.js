@@ -180,8 +180,8 @@ const REX_GRUPOS = ['Preventivas', 'Corretiva', 'Corretiva Emergencial', 'Religa
                     'Inspeção', 'Handover', 'Handback', 'Administrativa', 'Zeladoria', 'Preditiva', 'Outros'];
 // Relação preventiva × corretiva (22/12/2026, Fabrício), a MESMA do relatório mensal
 // (relatorio_clientes.py): preventiva = Preventiva, Preditiva, Handover e Handback;
-// corretiva = Corretiva e Corretiva Emergencial. Inspeção, Religamento, Zeladoria e
-// Administrativa são categorias próprias: contam na execução, fora desta relação.
+// corretiva = Corretiva e Corretiva Emergencial. Inspeção, Religamento e Administrativa
+// são categorias próprias: contam na execução, fora desta relação. Zeladoria não conta.
 const REX_PC_PREV = ['Preventivas', 'Preditiva', 'Handover', 'Handback'];
 const REX_PC_CORR = ['Corretiva', 'Corretiva Emergencial'];
 // Ronda (Curta/Longa) é ZELADORIA, embora o Fracttal a cadastre como Inspeção
@@ -233,7 +233,9 @@ function rexSemanas(bd) {
     const rowsAll = (w.rows || []).filter(r => rexEscopoFiltro(r) && !r.foraDoPlano);
     // remoto fora do cálculo. ADMINISTRATIVA do time de campo conta na execução (22/12/2026,
     // Fabrício); a do backoffice já saiu no rexEscopoFiltro
-    const rows = rowsAll.filter(r => rexGrupoBd(r.tipo) !== 'Remoto');
+    // ZELADORIA (rondas incluídas) fora da tabela e de todas as contas da semana
+    // (23/12/2026, Fabrício); segue só no HH por usina, que é hora trabalhada
+    const rows = rowsAll.filter(r => !['Remoto', 'Zeladoria'].includes(rexGrupoT(r)));
     const dom = rexIso(new Date(new Date(seg + 'T12:00:00').getTime() + 6 * 86400000));
     // CORTE DO PLANO = quando a planilha da semana foi GERADA (carimbo interno
     // do xlsx, w.geradaEm, em UTC) — mesma régua do card "criadas após o plano"
@@ -304,6 +306,7 @@ function rexSemanas(bd) {
       const g = rexGrupoT(t);
       const fimSem = rexFin(t) && rexRange(t.dataFinal, seg, dom);
       if (g === 'Remoto') { if (fimSem) remotos++; return; }
+      if (g === 'Zeladoria') return;
       if (osPlan.has(String(t.os))) return;
       // criada após o corte conta como surgida NESTA semana só se ainda estava
       // viva na segunda: o que nasceu e foi resolvido entre o corte e domingo
@@ -857,7 +860,7 @@ async function rexGerar() {
   // G1+G2 — programação da semana: execução total + tabela de tipos
   if (SEM.length) {
     h += '<section><h2>' + sec('Programação da semana — planejado × executado')
-      + ' <small>foto do programador semanal · religamentos remotos fora do cálculo</small></h2>';
+      + ' <small>foto do programador semanal · religamentos remotos e zeladoria fora do cálculo</small></h2>';
     SEM.forEach(s => {
       const adP = pctT(s.fin, s.plan), adN = pctT(s.npF, s.npT), adT = pctT(s.fin + s.npF, s.plan + s.npT);
       const _c = s.corte || '';
