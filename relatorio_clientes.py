@@ -1088,7 +1088,7 @@ def acao_sugerida(ativo,n):
     if n>=4: base="PRIORIDADE ALTA — "+base
     return base
 
-def metodologia(doc):
+def metodologia(doc,zel=False):   # zel=True: gerencial, que ainda mostra a zeladoria
     doc.add_page_break(); H(doc,"Glossário dos Indicadores")
     body(doc,"Esta página explica, em linguagem direta, o que cada indicador do relatório representa e por que ele importa "
             "para a confiabilidade e a disponibilidade das usinas.")
@@ -1099,9 +1099,11 @@ def metodologia(doc):
     item("Manutenção preventiva","atividades planejadas para evitar falhas e preservar o desempenho dos ativos. Organizada por periodicidade (semanal, quinzenal, mensal, trimestral, semestral, anual e bianual).")
     item("Manutenção corretiva","intervenções para restabelecer um ativo após uma falha. Quanto menor a proporção de corretivas, mais madura e confiável é a operação.")
     item("Corretiva emergencial","corretiva de caráter urgente, indicando falha relevante que exigiu ação imediata.")
-    item("Relação preventiva × corretiva","preventivas, preditivas, handover e handback de um lado; corretivas e corretivas emergenciais do outro. Inspeções, religamentos, zeladoria e administrativas têm categoria própria e ficam fora desta relação.")
+    item("Relação preventiva × corretiva","preventivas, preditivas, handover e handback de um lado; corretivas e corretivas emergenciais do outro. "
+         +("Inspeções, religamentos, zeladoria e administrativas têm categoria própria e ficam fora desta relação." if zel else
+           "Inspeções, religamentos e administrativas têm categoria própria e ficam fora desta relação. Rondas e serviços de zeladoria não entram nas contas deste relatório."))
+    if zel: item("Zeladoria","rondas e cuidados de rotina com a usina.")
     item("Inspeção","verificação pontual em campo, em geral ligada a um alarme, teste ou chamado com o fabricante.")
-    item("Zeladoria","rondas e cuidados de rotina com a usina.")
     item("Religamento","retorno de operação após eventos da rede elétrica (concessionária), em geral fora do controle da O&M.")
     H(doc,"Avanço das Preventivas",2)
     item("Avanço de preventivas (mês)","quanto do plano preventivo previsto para o mês foi efetivamente concluído.")
@@ -1173,10 +1175,15 @@ def secao_servicos(doc,regs,ini,fim,rot,detalhe=True):
         td(r[4],fdate(o["ini"]) if o["ini"] else "–",7.5); td(r[5],fdate(o["fim"]) if o["fim"] else (o["est"] or "Em aberto")[:16],7.5)
 
 # ----------------------------------------------------------------- RELATORIO
+def sem_zeladoria(regs):
+    """Relatório do cliente (23/12/2026, Fabrício): zeladoria (rondas incluídas) fora de tudo e preditiva
+    somada em Preventiva, sem linha própria. O gerencial do portfólio continua com as duas; o plano
+    preventivo e a seção de roçagem/limpeza usam a lista completa."""
+    return [dict(x,categoria="Preventiva") if x["categoria"]=="Preditiva" else x for x in regs if x["categoria"]!="Zeladoria"]
 def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_base):
     ini,fim,rot,tipo=janela(periodo,ref)
     regs=coletar(escopo_tipo,escopo_nome,idx,rows,aux)
-    regs_os=regs                                  # ANÁLISE POR TAREFA (sem dedup por OS)
+    regs_os=sem_zeladoria(regs)                   # ANÁLISE POR TAREFA (sem dedup por OS)
     k=kpis_mes(regs_os,ini,fim); conc=k["conc"]; abert=k["abert"]
     ho=handover_mes(regs,ini,fim)                  # usinas em handover no mês (seção própria)
     hist=historico_mensal(regs_os,fim); clusters=por_cluster(conc); utab=por_usina_tab(conc)
@@ -1488,7 +1495,7 @@ def gerar(escopo_tipo,escopo_nome,cliente_pai,periodo,ref,idx,rows,aux,saida_bas
     for m in ("top_margin","bottom_margin","left_margin","right_margin"): setattr(secA,m,Inches(0.6))
     secA.top_margin=Inches(0.8); footer(secA); header_setup(secA,titulo_hdr,rot,width_in=10.3)
     H(doc,"Anexo — Ordens de Serviço do Período")
-    mes_t=[x for x in regs if no_mes(x,ini,fim)]
+    mes_t=[x for x in regs_os if no_mes(x,ini,fim)]
     conc_t=[x for x in mes_t if FINALIZADO(x) or x["dfim"]]
     abert_t=[x for x in mes_t if not (FINALIZADO(x) or x["dfim"])]
     conc=conc_t; abert=abert_t; universo=mes_t
@@ -1796,7 +1803,7 @@ def gerar_portfolio(periodo,ref,idx,rows,aux,saida_base,clientes=None):
 
     out_dir=os.path.join(saida_base,"Relatórios","_Portfólio Grid",{"mensal":"Mensal","semanal":"Semanal","semestral":"Semestral","anual":"Anual"}[periodo])
     os.makedirs(out_dir,exist_ok=True)
-    metodologia(doc); aplicar_estilo_tabelas(doc)
+    metodologia(doc,zel=True); aplicar_estilo_tabelas(doc)
     out=os.path.join(out_dir,f"Relatorio_Portfolio_Grid_{re.sub(r'[^0-9A-Za-z]+','_',rot)}.docx"); doc.save(out)
     return out,k
 
