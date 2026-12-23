@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-23T16:05:14Z",
+  "geradoEm": "2026-12-23T17:00:00Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -9,16 +9,16 @@
       "cor": "#f59e0b",
       "kpis": {
         "total": 7520,
-        "emAberto": 24,
+        "emAberto": 22,
         "atrasadas": 20,
-        "concluidas30d": 1014,
-        "concluidas7d": 250,
+        "concluidas30d": 1016,
+        "concluidas7d": 252,
         "naSemanaCorrente": 86
       },
       "mttr": {
-        "horas": 11.17,
-        "label": "11h 10min",
-        "amostra": 1014
+        "horas": 11.15,
+        "label": "11h 9min",
+        "amostra": 1016
       },
       "tendencia4Semanas": [
         {
@@ -39,7 +39,7 @@
         {
           "semana": "W52",
           "criadas": 86,
-          "finalizadas": 84
+          "finalizadas": 86
         }
       ],
       "topOfensores": {
@@ -47,7 +47,7 @@
           {
             "nome": "(sem equipe)",
             "total": 7520,
-            "emAberto": 24
+            "emAberto": 22
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 24,
+      "total": 22,
       "atrasadas": 20,
       "porStatus": {
-        "naoIniciada": 15,
-        "emProgresso": 1,
+        "naoIniciada": 14,
+        "emProgresso": 0,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 24
+        "(sem equipe)": 22
       },
       "oss": [
         {
@@ -459,24 +459,6 @@
           "atrasada": true
         },
         {
-          "osId": "23224",
-          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
-          "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Carlos  Godoi",
-          "status": "Não Iniciada",
-          "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-23",
-          "dataCriacao": "2026-12-23",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "23216",
           "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
           "equipe": "",
@@ -491,25 +473,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23214",
-          "ativo": "QGBT 1  Tupi Paulista  São Paulo Brasil { TPP100-QGBT1 }",
-          "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Carlos  Godoi",
-          "status": "Em progresso",
-          "tarefa": "[QGBT 1] - Religamento do QGBT 1",
-          "criticidade": "",
-          "dataProgramada": "2026-12-23",
-          "dataCriacao": "2026-12-23",
-          "dataInicial": "2026-12-23",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -533,6 +496,46 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "23224",
+          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-23",
+          "dataInicial": "2026-12-23",
+          "dataFinal": "2026-12-23",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23214",
+          "ativo": "QGBT 1  Tupi Paulista  São Paulo Brasil { TPP100-QGBT1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[QGBT 1] - Religamento do QGBT 1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-23",
+          "dataInicial": "2026-12-23",
+          "dataFinal": "2026-12-23",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "22100",
           "ativo": "Inversor 1.9 Huawei     { THPN-NVL200-INVR1.9 }",
@@ -582,46 +585,6 @@
           "supervisor": "Luely  Santos",
           "status": "Finalizada",
           "tarefa": "[SKID 2] - Religamento do SKID 2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-23",
-          "dataCriacao": "2026-12-23",
-          "dataInicial": "2026-12-23",
-          "dataFinal": "2026-12-23",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23188",
-          "ativo": "Thopen - Primavera 1 - ES BR 101 KM 80 São Mateus  Espírito Santo Brasil { THPN-PRM100 }",
-          "equipe": "",
-          "responsavel": "Luely  Santos",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Luely  Santos",
-          "status": "Finalizada",
-          "tarefa": "[Thopen - Primavera 1 - ES] - Religamento do Thopen - Primavera 1 - ES",
-          "criticidade": "",
-          "dataProgramada": "2026-12-23",
-          "dataCriacao": "2026-12-23",
-          "dataInicial": "2026-12-23",
-          "dataFinal": "2026-12-23",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23183",
-          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
-          "equipe": "",
-          "responsavel": "Raphael Vitoriano ",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Raphael Vitoriano ",
-          "status": "Finalizada",
-          "tarefa": "[Axis - Marialva 1 - PR] - Religamento do Axis - Marialva 1 - PR",
           "criticidade": "",
           "dataProgramada": "2026-12-23",
           "dataCriacao": "2026-12-23",
@@ -3534,12 +3497,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2883,
+      "historicoTotal": 2885,
       "subClassificacao": {
         "remoto": 760,
         "local": 6760,
         "remotoEmAberto": 0,
-        "localEmAberto": 24,
+        "localEmAberto": 22,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3762,16 +3725,16 @@
       "cor": "#10b981",
       "kpis": {
         "total": 1285,
-        "emAberto": 144,
-        "atrasadas": 52,
-        "concluidas30d": 184,
-        "concluidas7d": 47,
+        "emAberto": 143,
+        "atrasadas": 51,
+        "concluidas30d": 185,
+        "concluidas7d": 48,
         "naSemanaCorrente": 3
       },
       "mttr": {
-        "horas": 375.65,
+        "horas": 375.57,
         "label": "15d 15h",
-        "amostra": 184
+        "amostra": 185
       },
       "tendencia4Semanas": [
         {
@@ -3792,7 +3755,7 @@
         {
           "semana": "W52",
           "criadas": 67,
-          "finalizadas": 24
+          "finalizadas": 25
         }
       ],
       "topOfensores": {
@@ -3800,7 +3763,7 @@
           {
             "nome": "(sem equipe)",
             "total": 1285,
-            "emAberto": 144
+            "emAberto": 143
           }
         ],
         "responsaveis": [
@@ -3831,16 +3794,16 @@
           }
         ]
       },
-      "total": 144,
-      "atrasadas": 52,
+      "total": 143,
+      "atrasadas": 51,
       "porStatus": {
-        "naoIniciada": 126,
+        "naoIniciada": 125,
         "emProgresso": 3,
         "pausada": 15,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 144
+        "(sem equipe)": 143
       },
       "oss": [
         {
@@ -4464,23 +4427,6 @@
           "dataFinal": "",
           "linkFracttal": "",
           "horasAteAbrir": 504.0,
-          "atrasada": true
-        },
-        {
-          "osId": "21722",
-          "ativo": "Transformador 2      { THPN-SRD100-TRFR2 }",
-          "equipe": "",
-          "responsavel": "Marcos  Camargo",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Marcos  Camargo",
-          "status": "Não Iniciada",
-          "tarefa": "[Grid Co.] - MPM - Transformador",
-          "criticidade": "",
-          "dataProgramada": "2026-12-11",
-          "dataCriacao": "2026-12-08",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
           "atrasada": true
         },
         {
@@ -6312,6 +6258,25 @@
       ],
       "ossHistorico": [
         {
+          "osId": "21722",
+          "ativo": "Transformador 2      { THPN-SRD100-TRFR2 }",
+          "equipe": "",
+          "responsavel": "Marcos  Camargo",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Marcos  Camargo",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2026-12-11",
+          "dataCriacao": "2026-12-08",
+          "dataInicial": "2026-12-23",
+          "dataFinal": "2026-12-23",
+          "linkFracttal": "",
+          "horasAteAbrir": 360.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
           "osId": "21715",
           "ativo": "Preventiva Grupo de Inversores      { THPN-SBT500-PGINVR1 }",
           "equipe": "",
@@ -6407,25 +6372,6 @@
           "atrasada": false
         },
         {
-          "osId": "21599",
-          "ativo": "Transformador 1      { THPN-SPM100-TRFR1 }",
-          "equipe": "",
-          "responsavel": "Rafael Zocarato ",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Rafael Zocarato ",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Transformador",
-          "criticidade": "",
-          "dataProgramada": "2026-12-16",
-          "dataCriacao": "2026-12-07",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "2026-12-22",
-          "linkFracttal": "",
-          "horasAteAbrir": 360.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "21070",
           "ativo": "Infraestrutura Civil FZ. Pau da Imbira, S/N, Zona Rural Ouro Branco  Alagoas Brasil { THPN-ORB100-INFC1 }",
           "equipe": "",
@@ -6493,6 +6439,25 @@
           "tarefa": "[Grid Co.] - MPM - Transformador",
           "criticidade": "",
           "dataProgramada": "2026-12-08",
+          "dataCriacao": "2026-12-07",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-22",
+          "linkFracttal": "",
+          "horasAteAbrir": 360.0,
+          "horasAteFechar": 0,
+          "atrasada": false
+        },
+        {
+          "osId": "21599",
+          "ativo": "Transformador 1      { THPN-SPM100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Rafael Zocarato ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Rafael Zocarato ",
+          "status": "Finalizados",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2026-12-16",
           "dataCriacao": "2026-12-07",
           "dataInicial": "2026-12-22",
           "dataFinal": "2026-12-22",
@@ -9086,25 +9051,6 @@
           "atrasada": false
         },
         {
-          "osId": "19009",
-          "ativo": "Nobreak 1      { THPN-NVL100-NBRK1 }",
-          "equipe": "",
-          "responsavel": "Ronaldo  Silva",
-          "criadoPor": "Maria Luiza Oliveira",
-          "supervisor": "Ronaldo  Silva",
-          "status": "Finalizados",
-          "tarefa": "[Grid Co.] - MPM - Nobreak e Banco de Baterias",
-          "criticidade": "",
-          "dataProgramada": "2026-11-17",
-          "dataCriacao": "2026-11-09",
-          "dataInicial": "2026-11-12",
-          "dataFinal": "2026-11-12",
-          "linkFracttal": "",
-          "horasAteAbrir": 72.0,
-          "horasAteFechar": 0,
-          "atrasada": false
-        },
-        {
           "osId": "18307",
           "ativo": "Cabine 1 Rodovia MA-262Km  Nº 01 Matões  Maranhão Brasil { MTS100-CABN1 }",
           "equipe": "",
@@ -9162,7 +9108,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 403
+      "historicoTotal": 404
     },
     "chamadosGarantia": {
       "label": "Chamados em Garantia",
@@ -10978,12 +10924,12 @@
       "icone": "ti-chart-line",
       "cor": "#8b5cf6",
       "kpis": {
-        "total": 1364,
-        "emAberto": 102,
+        "total": 1365,
+        "emAberto": 103,
         "atrasadas": 85,
         "concluidas30d": 201,
         "concluidas7d": 32,
-        "naSemanaCorrente": 27
+        "naSemanaCorrente": 28
       },
       "mttr": {
         "horas": 220.9,
@@ -11008,7 +10954,7 @@
         },
         {
           "semana": "W52",
-          "criadas": 29,
+          "criadas": 30,
           "finalizadas": 15
         }
       ],
@@ -11016,8 +10962,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 1364,
-            "emAberto": 102
+            "total": 1365,
+            "emAberto": 103
           }
         ],
         "responsaveis": [
@@ -11048,16 +10994,16 @@
           }
         ]
       },
-      "total": 102,
+      "total": 103,
       "atrasadas": 85,
       "porStatus": {
-        "naoIniciada": 91,
-        "emProgresso": 1,
-        "pausada": 10,
+        "naoIniciada": 92,
+        "emProgresso": 2,
+        "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 102
+        "(sem equipe)": 103
       },
       "oss": [
         {
@@ -12516,6 +12462,23 @@
           "atrasada": true
         },
         {
+          "osId": "23226",
+          "ativo": "Inversor 1.8 Huawei SUN2000-250KTL-H1    { THPN-CNN200-INVR1.8 }",
+          "equipe": "",
+          "responsavel": "Marcelo Lino de Souza ",
+          "criadoPor": "Lara Fortes",
+          "supervisor": "Marcelo Lino de Souza ",
+          "status": "Não Iniciada",
+          "tarefa": "Recomposição de String",
+          "criticidade": "",
+          "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-23",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
           "osId": "23146",
           "ativo": "Tracker 4.102  STI Norland    { MAB100-ETKR4.102 }",
           "equipe": "",
@@ -12556,7 +12519,7 @@
           "responsavel": "Milton Ramos ",
           "criadoPor": "Gabriela Dias",
           "supervisor": "Milton Ramos ",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[Estrutura Trackers] - Verificar comunicação dos Trackers",
           "criticidade": "",
           "dataProgramada": "2026-12-23",
@@ -17163,21 +17126,20 @@
   },
   "ossPublicas": [
     {
-      "osId": "23224",
-      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
+      "osId": "23226",
+      "ativo": "Inversor 1.8 Huawei SUN2000-250KTL-H1    { THPN-CNN200-INVR1.8 }",
       "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Carlos  Godoi",
+      "responsavel": "Marcelo Lino de Souza ",
+      "criadoPor": "Lara Fortes",
+      "supervisor": "Marcelo Lino de Souza ",
       "status": "Não Iniciada",
-      "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
+      "tarefa": "Recomposição de String",
       "criticidade": "",
       "dataProgramada": "2026-12-23",
       "dataCriacao": "2026-12-23",
       "dataInicial": "",
       "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
+      "linkFracttal": ""
     },
     {
       "osId": "23223",
@@ -17226,24 +17188,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
-      "osId": "23214",
-      "ativo": "QGBT 1  Tupi Paulista  São Paulo Brasil { TPP100-QGBT1 }",
-      "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Carlos  Godoi",
-      "status": "Em progresso",
-      "tarefa": "[QGBT 1] - Religamento do QGBT 1",
-      "criticidade": "",
-      "dataProgramada": "2026-12-23",
-      "dataCriacao": "2026-12-23",
-      "dataInicial": "2026-12-23",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17419,7 +17363,7 @@
       "responsavel": "Milton Ramos ",
       "criadoPor": "Gabriela Dias",
       "supervisor": "Milton Ramos ",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[Estrutura Trackers] - Verificar comunicação dos Trackers",
       "criticidade": "",
       "dataProgramada": "2026-12-23",
@@ -20368,22 +20312,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "21722",
-      "ativo": "Transformador 2      { THPN-SRD100-TRFR2 }",
-      "equipe": "",
-      "responsavel": "Marcos  Camargo",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Marcos  Camargo",
-      "status": "Não Iniciada",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-11",
-      "dataCriacao": "2026-12-08",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": ""
-    },
-    {
       "osId": "21703",
       "ativo": "Inversor 1.4 Huawei     { LNH100-INVR1.4 }",
       "equipe": "",
@@ -22203,6 +22131,25 @@
       "atrasada": false
     },
     {
+      "osId": "21722",
+      "ativo": "Transformador 2      { THPN-SRD100-TRFR2 }",
+      "equipe": "",
+      "responsavel": "Marcos  Camargo",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Marcos  Camargo",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2026-12-11",
+      "dataCriacao": "2026-12-08",
+      "dataInicial": "2026-12-23",
+      "dataFinal": "2026-12-23",
+      "linkFracttal": "",
+      "horasAteAbrir": 360.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "21700",
       "ativo": "Nobreak 1      { MTS100-NBRK1 }",
       "equipe": "",
@@ -22232,25 +22179,6 @@
       "tarefa": "[Grid Co.] - MPM - Transformador",
       "criticidade": "",
       "dataProgramada": "2026-12-10",
-      "dataCriacao": "2026-12-07",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "2026-12-22",
-      "linkFracttal": "",
-      "horasAteAbrir": 360.0,
-      "horasAteFechar": 0,
-      "atrasada": false
-    },
-    {
-      "osId": "21599",
-      "ativo": "Transformador 1      { THPN-SPM100-TRFR1 }",
-      "equipe": "",
-      "responsavel": "Rafael Zocarato ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Rafael Zocarato ",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-16",
       "dataCriacao": "2026-12-07",
       "dataInicial": "2026-12-22",
       "dataFinal": "2026-12-22",
@@ -22770,6 +22698,46 @@
       "linkFracttal": "",
       "horasAteAbrir": 4056.0,
       "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
+      "osId": "23224",
+      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { TPP100-SKID2 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[TPP100-SKID2] - Religamento do TPP100-SKID2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-23",
+      "dataCriacao": "2026-12-23",
+      "dataInicial": "2026-12-23",
+      "dataFinal": "2026-12-23",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
+      "osId": "23214",
+      "ativo": "QGBT 1  Tupi Paulista  São Paulo Brasil { TPP100-QGBT1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[QGBT 1] - Religamento do QGBT 1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-23",
+      "dataCriacao": "2026-12-23",
+      "dataInicial": "2026-12-23",
+      "dataFinal": "2026-12-23",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
       "atrasada": false
     },
     {
@@ -24502,6 +24470,25 @@
       "atrasada": false
     },
     {
+      "osId": "21599",
+      "ativo": "Transformador 1      { THPN-SPM100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Rafael Zocarato ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Rafael Zocarato ",
+      "status": "Finalizados",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2026-12-16",
+      "dataCriacao": "2026-12-07",
+      "dataInicial": "2026-12-22",
+      "dataFinal": "2026-12-22",
+      "linkFracttal": "",
+      "horasAteAbrir": 360.0,
+      "horasAteFechar": 0,
+      "atrasada": false
+    },
+    {
       "osId": "21598",
       "ativo": "Transformador de Potencial 1      { THPN-CMB100-TRTP1 }",
       "equipe": "",
@@ -24962,69 +24949,10 @@
       "horasAteAbrir": 312.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "21239",
-      "ativo": "Cabine 2 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN2 }",
-      "equipe": "",
-      "responsavel": "Milton Ramos ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Milton Ramos ",
-      "status": "Finalizados",
-      "tarefa": "[Cabine 2] - Religamento da usina",
-      "criticidade": "",
-      "dataProgramada": "2026-12-03",
-      "dataCriacao": "2026-12-03",
-      "dataInicial": "2026-12-03",
-      "dataFinal": "2026-12-03",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
-    },
-    {
-      "osId": "21238",
-      "ativo": "Cabine 1 M87V+PCJ Boituva, São Paulo Boituva  São Paulo Brasil { E1EN-BOU180-CABN1 }",
-      "equipe": "",
-      "responsavel": "Milton Ramos ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Milton Ramos ",
-      "status": "Finalizados",
-      "tarefa": "[Cabine 1] - Religamento da usina",
-      "criticidade": "",
-      "dataProgramada": "2026-12-03",
-      "dataCriacao": "2026-12-03",
-      "dataInicial": "2026-12-03",
-      "dataFinal": "2026-12-03",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
-    },
-    {
-      "osId": "21230",
-      "ativo": "Inversor 3.2 Sungrow SG250HX    { THPN-SDN100-INVR3.2 }",
-      "equipe": "",
-      "responsavel": "Janderson Miranda ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Janderson Miranda ",
-      "status": "Finalizados",
-      "tarefa": "[Sítio dos Nogueiras 1][Inversor 3.2 Sungrow SG250HX] - Abertura de chamado de garantia",
-      "criticidade": "",
-      "dataProgramada": "2026-12-04",
-      "dataCriacao": "2026-12-03",
-      "dataInicial": "2026-12-09",
-      "dataFinal": "2026-12-09",
-      "linkFracttal": "",
-      "horasAteAbrir": 144.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3973,
-  "totalGeral": 10633,
+  "historicoTotal": 3976,
+  "totalGeral": 10634,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
