@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-23T08:13:27Z",
+  "geradoEm": "2026-12-23T10:24:24Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7511,
-        "emAberto": 24,
+        "total": 7513,
+        "emAberto": 25,
         "atrasadas": 24,
-        "concluidas30d": 1005,
-        "concluidas7d": 241,
-        "naSemanaCorrente": 77
+        "concluidas30d": 1006,
+        "concluidas7d": 242,
+        "naSemanaCorrente": 79
       },
       "mttr": {
-        "horas": 10.96,
-        "label": "10h 58min",
-        "amostra": 1005
+        "horas": 10.95,
+        "label": "10h 57min",
+        "amostra": 1006
       },
       "tendencia4Semanas": [
         {
@@ -38,22 +38,22 @@
         },
         {
           "semana": "W52",
-          "criadas": 77,
-          "finalizadas": 75
+          "criadas": 79,
+          "finalizadas": 76
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7511,
-            "emAberto": 24
+            "total": 7513,
+            "emAberto": 25
           }
         ],
         "responsaveis": [
           {
             "nome": "Raphael Vitoriano",
-            "total": 858,
+            "total": 859,
             "emAberto": 0
           },
           {
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 24,
+      "total": 25,
       "atrasadas": 24,
       "porStatus": {
         "naoIniciada": 14,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 10,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 24
+        "(sem equipe)": 25
       },
       "oss": [
         {
@@ -375,14 +375,15 @@
           "responsavel": "Carlos Bruno  Pessanha Pereira",
           "criadoPor": " Narcélio Vieira de Sousa ",
           "supervisor": "Carlos Bruno  Pessanha Pereira",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-22",
-          "dataInicial": "",
+          "dataInicial": "2026-12-23",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -531,9 +532,47 @@
           "linkFracttal": "",
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "23182",
+          "ativo": "Thopen - Córrego do Sapucaia 1 - ES Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100 }",
+          "equipe": "",
+          "responsavel": "Marcos Duarte ",
+          "criadoPor": " Narcélio Vieira de Sousa ",
+          "supervisor": "Marcos Duarte ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-CDS100] - Religamento do THPN-CDS100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-23",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "23183",
+          "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
+          "equipe": "",
+          "responsavel": "Raphael Vitoriano ",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Raphael Vitoriano ",
+          "status": "Finalizada",
+          "tarefa": "[Axis - Marialva 1 - PR] - Religamento do Axis - Marialva 1 - PR",
+          "criticidade": "",
+          "dataProgramada": "2026-12-23",
+          "dataCriacao": "2026-12-23",
+          "dataInicial": "2026-12-23",
+          "dataFinal": "2026-12-23",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "23141",
           "ativo": "Greenyellow - Demerval Lobão 1 - PI  Demerval Lobão  Piauí Brasil { GY-DML100 }",
@@ -643,26 +682,6 @@
           "supervisor": " Narcélio Vieira de Sousa ",
           "status": "Finalizada",
           "tarefa": "[THPN-MRJ100] - Religamento do THPN-MRJ100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-22",
-          "dataCriacao": "2026-12-22",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "2026-12-22",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23172",
-          "ativo": "CGC - Cipó Guaçu - SP Estr. do Gramado, km 423 Jardim dos Eucaliptos  São Paulo Brasil { CGC-CGU100 }",
-          "equipe": "",
-          "responsavel": "Juliana Rogério ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Juliana Rogério ",
-          "status": "Finalizada",
-          "tarefa": "[CGC - Cipó Guaçu - SP] - Religamento do CGC - Cipó Guaçu - SP",
           "criticidade": "",
           "dataProgramada": "2026-12-22",
           "dataCriacao": "2026-12-22",
@@ -3535,12 +3554,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2874,
+      "historicoTotal": 2875,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6751,
+        "local": 6753,
         "remotoEmAberto": 0,
-        "localEmAberto": 24,
+        "localEmAberto": 25,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17196,20 +17215,38 @@
   },
   "ossPublicas": [
     {
+      "osId": "23182",
+      "ativo": "Thopen - Córrego do Sapucaia 1 - ES Rodovia Governador Mário Covas, Barra Nova São Mateus  Espírito Santo Brasil { THPN-CDS100 }",
+      "equipe": "",
+      "responsavel": "Marcos Duarte ",
+      "criadoPor": " Narcélio Vieira de Sousa ",
+      "supervisor": "Marcos Duarte ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-CDS100] - Religamento do THPN-CDS100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-23",
+      "dataCriacao": "2026-12-23",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23178",
       "ativo": "Thopen - Fazenda Limão 1 - RJ  Campos dos Goytacazes  Rio de Janeiro Brasil { THPN-FZL100 }",
       "equipe": "",
       "responsavel": "Carlos Bruno  Pessanha Pereira",
       "criadoPor": " Narcélio Vieira de Sousa ",
       "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
       "criticidade": "",
       "dataProgramada": "2026-12-22",
       "dataCriacao": "2026-12-22",
-      "dataInicial": "",
+      "dataInicial": "2026-12-23",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -25106,8 +25143,8 @@
       "atrasada": false
     }
   ],
-  "historicoTotal": 3958,
-  "totalGeral": 10621,
+  "historicoTotal": 3959,
+  "totalGeral": 10623,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
