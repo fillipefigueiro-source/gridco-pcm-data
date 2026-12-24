@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-24T13:40:26Z",
+  "geradoEm": "2026-12-24T14:43:10Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7550,
-        "emAberto": 23,
+        "total": 7553,
+        "emAberto": 26,
         "atrasadas": 20,
         "concluidas30d": 1003,
         "concluidas7d": 240,
-        "naSemanaCorrente": 116
+        "naSemanaCorrente": 119
       },
       "mttr": {
         "horas": 11.44,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W52",
-          "criadas": 116,
+          "criadas": 119,
           "finalizadas": 114
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7550,
-            "emAberto": 23
+            "total": 7553,
+            "emAberto": 26
           }
         ],
         "responsaveis": [
@@ -58,8 +58,8 @@
           },
           {
             "nome": "Marcos  Camargo",
-            "total": 574,
-            "emAberto": 1
+            "total": 573,
+            "emAberto": 0
           },
           {
             "nome": "Felipe Silva",
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 23,
+      "total": 26,
       "atrasadas": 20,
       "porStatus": {
-        "naoIniciada": 16,
-        "emProgresso": 0,
+        "naoIniciada": 17,
+        "emProgresso": 2,
         "pausada": 7,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 23
+        "(sem equipe)": 26
       },
       "oss": [
         {
@@ -371,9 +371,9 @@
           "osId": "23269",
           "ativo": "Thopen - Mandaguaçu 1 - PR Estrada Jussara S/N Mandaguaçu  Paraná Brasil { THPN-MNG100 }",
           "equipe": "",
-          "responsavel": "Marcos  Camargo",
+          "responsavel": "Igor Menezes ",
           "criadoPor": "DavidNascimento",
-          "supervisor": "Marcos  Camargo",
+          "supervisor": "Igor Menezes ",
           "status": "Não Iniciada",
           "tarefa": "[THPN-MNG100] - Religamento do THPN-MNG100",
           "criticidade": "",
@@ -392,14 +392,15 @@
           "responsavel": "Rafael Zocarato ",
           "criadoPor": "LuelySantos",
           "supervisor": "Rafael Zocarato ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Inversor 1.5] - Religamento do Inversor 1.5",
           "criticidade": "",
           "dataProgramada": "2026-12-23",
           "dataCriacao": "2026-12-23",
-          "dataInicial": "",
+          "dataInicial": "2026-12-24",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -458,20 +459,75 @@
           "atrasada": true
         },
         {
-          "osId": "23293",
-          "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+          "osId": "23297",
+          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
           "equipe": "",
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Rúben Nunes da Silva ",
           "supervisor": "Carlos  Godoi",
           "status": "Não Iniciada",
-          "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+          "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
           "criticidade": "",
           "dataProgramada": "2026-12-24",
           "dataCriacao": "2026-12-24",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23296",
+          "ativo": "Inversor 2.5  Sungrow - SG125HV    { CGC-SGD100-INVR2.5 }",
+          "equipe": "",
+          "responsavel": "Pedro Silvério ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Pedro Silvério ",
+          "status": "Não Iniciada",
+          "tarefa": "[Inversor 2.5] - Religamento do Inversor 2.5",
+          "criticidade": "",
+          "dataProgramada": "2026-12-24",
+          "dataCriacao": "2026-12-24",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23295",
+          "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
+          "equipe": "",
+          "responsavel": "Matheus Gois ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Matheus Gois ",
+          "status": "Não Iniciada",
+          "tarefa": "[THPN-APR100] - Religamento do THPN-APR100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-24",
+          "dataCriacao": "2026-12-24",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23293",
+          "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Em progresso",
+          "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-24",
+          "dataCriacao": "2026-12-24",
+          "dataInicial": "2026-12-24",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3517,9 +3573,9 @@
       "historicoTotal": 2886,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6790,
+        "local": 6793,
         "remotoEmAberto": 0,
-        "localEmAberto": 23,
+        "localEmAberto": 26,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17174,20 +17230,72 @@
   },
   "ossPublicas": [
     {
-      "osId": "23293",
-      "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+      "osId": "23297",
+      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
       "equipe": "",
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Rúben Nunes da Silva ",
       "supervisor": "Carlos  Godoi",
       "status": "Não Iniciada",
-      "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+      "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
       "criticidade": "",
       "dataProgramada": "2026-12-24",
       "dataCriacao": "2026-12-24",
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "23296",
+      "ativo": "Inversor 2.5  Sungrow - SG125HV    { CGC-SGD100-INVR2.5 }",
+      "equipe": "",
+      "responsavel": "Pedro Silvério ",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Pedro Silvério ",
+      "status": "Não Iniciada",
+      "tarefa": "[Inversor 2.5] - Religamento do Inversor 2.5",
+      "criticidade": "",
+      "dataProgramada": "2026-12-24",
+      "dataCriacao": "2026-12-24",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "23295",
+      "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
+      "equipe": "",
+      "responsavel": "Matheus Gois ",
+      "criadoPor": "Juliana Rogério ",
+      "supervisor": "Matheus Gois ",
+      "status": "Não Iniciada",
+      "tarefa": "[THPN-APR100] - Religamento do THPN-APR100",
+      "criticidade": "",
+      "dataProgramada": "2026-12-24",
+      "dataCriacao": "2026-12-24",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
+      "osId": "23293",
+      "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Em progresso",
+      "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-24",
+      "dataCriacao": "2026-12-24",
+      "dataInicial": "2026-12-24",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17228,9 +17336,9 @@
       "osId": "23269",
       "ativo": "Thopen - Mandaguaçu 1 - PR Estrada Jussara S/N Mandaguaçu  Paraná Brasil { THPN-MNG100 }",
       "equipe": "",
-      "responsavel": "Marcos  Camargo",
+      "responsavel": "Igor Menezes ",
       "criadoPor": "DavidNascimento",
-      "supervisor": "Marcos  Camargo",
+      "supervisor": "Igor Menezes ",
       "status": "Não Iniciada",
       "tarefa": "[THPN-MNG100] - Religamento do THPN-MNG100",
       "criticidade": "",
@@ -17248,14 +17356,15 @@
       "responsavel": "Rafael Zocarato ",
       "criadoPor": "LuelySantos",
       "supervisor": "Rafael Zocarato ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Inversor 1.5] - Religamento do Inversor 1.5",
       "criticidade": "",
       "dataProgramada": "2026-12-23",
       "dataCriacao": "2026-12-23",
-      "dataInicial": "",
+      "dataInicial": "2026-12-24",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -25070,7 +25179,7 @@
     }
   ],
   "historicoTotal": 3971,
-  "totalGeral": 10672,
+  "totalGeral": 10675,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
