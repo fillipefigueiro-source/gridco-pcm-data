@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-25T12:56:30Z",
+  "geradoEm": "2026-12-25T13:46:18Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7584,
-        "emAberto": 20,
+        "total": 7585,
+        "emAberto": 21,
         "atrasadas": 18,
         "concluidas30d": 1006,
         "concluidas7d": 243,
-        "naSemanaCorrente": 150
+        "naSemanaCorrente": 151
       },
       "mttr": {
         "horas": 11.04,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W52",
-          "criadas": 150,
+          "criadas": 151,
           "finalizadas": 151
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7584,
-            "emAberto": 20
+            "total": 7585,
+            "emAberto": 21
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 20,
+      "total": 21,
       "atrasadas": 18,
       "porStatus": {
         "naoIniciada": 14,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 6,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 20
+        "(sem equipe)": 21
       },
       "oss": [
         {
@@ -421,6 +421,24 @@
           "atrasada": true
         },
         {
+          "osId": "23348",
+          "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Não Iniciada",
+          "tarefa": "[SKID 1] - Religamento do SKID 1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-25",
+          "dataCriacao": "2026-12-25",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23335",
           "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
           "equipe": "",
@@ -445,14 +463,15 @@
           "responsavel": "Valdério Paz ",
           "criadoPor": " Narcélio Vieira de Sousa ",
           "supervisor": "Valdério Paz ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-RDR200] - Religamento do THPN-RDR200",
           "criticidade": "",
           "dataProgramada": "2026-12-25",
           "dataCriacao": "2026-12-25",
-          "dataInicial": "",
+          "dataInicial": "2026-12-25",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         }
@@ -3462,9 +3481,9 @@
       "historicoTotal": 2904,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6824,
+        "local": 6825,
         "remotoEmAberto": 0,
-        "localEmAberto": 20,
+        "localEmAberto": 21,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17173,6 +17192,23 @@
   },
   "ossPublicas": [
     {
+      "osId": "23348",
+      "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Não Iniciada",
+      "tarefa": "[SKID 1] - Religamento do SKID 1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-25",
+      "dataCriacao": "2026-12-25",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23335",
       "ativo": "Thopen - Nova Londrina 1 - PR Rua Marginal Superior S/N Nova Londrina  Paraná Brasil { THPN-NVL100 }",
       "equipe": "",
@@ -17196,14 +17232,15 @@
       "responsavel": "Valdério Paz ",
       "criadoPor": " Narcélio Vieira de Sousa ",
       "supervisor": "Valdério Paz ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-RDR200] - Religamento do THPN-RDR200",
       "criticidade": "",
       "dataProgramada": "2026-12-25",
       "dataCriacao": "2026-12-25",
-      "dataInicial": "",
+      "dataInicial": "2026-12-25",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -25064,7 +25101,7 @@
     }
   ],
   "historicoTotal": 3980,
-  "totalGeral": 10709,
+  "totalGeral": 10710,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
