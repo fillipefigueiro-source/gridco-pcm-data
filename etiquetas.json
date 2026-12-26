@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-26T09:27:10Z",
+  "geradoEm": "2026-12-26T10:25:33Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7610,
-        "emAberto": 25,
+        "total": 7614,
+        "emAberto": 26,
         "atrasadas": 24,
-        "concluidas30d": 993,
-        "concluidas7d": 235,
-        "naSemanaCorrente": 176
+        "concluidas30d": 996,
+        "concluidas7d": 238,
+        "naSemanaCorrente": 180
       },
       "mttr": {
-        "horas": 11.16,
-        "label": "11h 10min",
-        "amostra": 993
+        "horas": 11.13,
+        "label": "11h 8min",
+        "amostra": 996
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W52",
-          "criadas": 176,
-          "finalizadas": 172
+          "criadas": 180,
+          "finalizadas": 175
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7610,
-            "emAberto": 25
+            "total": 7614,
+            "emAberto": 26
           }
         ],
         "responsaveis": [
@@ -58,8 +58,8 @@
           },
           {
             "nome": "Marcos  Camargo",
-            "total": 575,
-            "emAberto": 2
+            "total": 576,
+            "emAberto": 3
           },
           {
             "nome": "Felipe Silva",
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 25,
+      "total": 26,
       "atrasadas": 24,
       "porStatus": {
         "naoIniciada": 17,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 25
+        "(sem equipe)": 26
       },
       "oss": [
         {
@@ -373,14 +373,15 @@
           "responsavel": "Carlos Bruno  Pessanha Pereira",
           "criadoPor": "DavidNascimento",
           "supervisor": "Carlos Bruno  Pessanha Pereira",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
           "criticidade": "",
           "dataProgramada": "2026-12-25",
           "dataCriacao": "2026-12-25",
-          "dataInicial": "",
+          "dataInicial": "2026-12-26",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -531,12 +532,30 @@
           "atrasada": true
         },
         {
+          "osId": "23385",
+          "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { AXIS-PTL300-INVR1.2 }",
+          "equipe": "",
+          "responsavel": "Joseildo Amorim ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Joseildo Amorim ",
+          "status": "Não Iniciada",
+          "tarefa": "[AXIS-PTL300-INVR1.2] - Religamento do AXIS-PTL300-INVR1.2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23378",
           "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
           "equipe": "",
-          "responsavel": "Matheus Gois ",
+          "responsavel": "Marcos  Camargo",
           "criadoPor": "DavidNascimento",
-          "supervisor": "Matheus Gois ",
+          "supervisor": "Marcos  Camargo",
           "status": "Não Iniciada",
           "tarefa": "[AXIS-MRV100] - Religamento do AXIS-MRV100",
           "criticidade": "",
@@ -550,6 +569,66 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "23382",
+          "ativo": "Cabine 6  Capitão Poço  Pará Brasil { ATHN-CPP100-CABN6 }",
+          "equipe": "",
+          "responsavel": "Rúben Nunes da Silva ",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Rúben Nunes da Silva ",
+          "status": "Finalizados",
+          "tarefa": "[Cabine 6] - Religamento da Cabine 6",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "2026-12-26",
+          "dataFinal": "2026-12-26",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23383",
+          "ativo": "Thopen - Primavera 1 - ES BR 101 KM 80 São Mateus  Espírito Santo Brasil { THPN-PRM100 }",
+          "equipe": "",
+          "responsavel": "Juliana Rogério ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Juliana Rogério ",
+          "status": "Finalizada",
+          "tarefa": "[Thopen - Primavera 1 - ES] - Religamento do Thopen - Primavera 1 - ES",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "2026-12-26",
+          "dataFinal": "2026-12-26",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23381",
+          "ativo": "Thopen - Primavera 1 - ES BR 101 KM 80 São Mateus  Espírito Santo Brasil { THPN-PRM100 }",
+          "equipe": "",
+          "responsavel": "Juliana Rogério ",
+          "criadoPor": "Juliana Rogério ",
+          "supervisor": "Juliana Rogério ",
+          "status": "Finalizada",
+          "tarefa": "[THPN-PRM100] - Religamento do THPN-PRM100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "2026-12-26",
+          "dataFinal": "2026-12-26",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "23367",
           "ativo": "Thopen - Ceilândia 1 - DF BR 070 km 8,5 CH454 Ceilândia  Distrito Federal Brasil { THPN-CLN100 }",
@@ -1039,66 +1118,6 @@
           "supervisor": "Raphael Vitoriano ",
           "status": "Finalizada",
           "tarefa": "[ATHN-JCD100] - Religamento do ATHN-JCD100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-25",
-          "dataCriacao": "2026-12-25",
-          "dataInicial": "2026-12-25",
-          "dataFinal": "2026-12-25",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23347",
-          "ativo": "Thopen - Primavera 1 - ES BR 101 KM 80 São Mateus  Espírito Santo Brasil { THPN-PRM100 }",
-          "equipe": "",
-          "responsavel": "Luely  Santos",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Luely  Santos",
-          "status": "Finalizada",
-          "tarefa": "[THPN-PRM100] - Religamento do THPN-PRM100",
-          "criticidade": "",
-          "dataProgramada": "2026-12-25",
-          "dataCriacao": "2026-12-25",
-          "dataInicial": "2026-12-25",
-          "dataFinal": "2026-12-25",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23344",
-          "ativo": "Thopen - Araçoiaba da Serra 2 - SP  Araçoiaba  São Paulo Brasil { THPN-ADS200 }",
-          "equipe": "",
-          "responsavel": "Luely  Santos",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Luely  Santos",
-          "status": "Finalizada",
-          "tarefa": "[THPN-ADS200] - Religamento do THPN-ADS200",
-          "criticidade": "",
-          "dataProgramada": "2026-12-25",
-          "dataCriacao": "2026-12-25",
-          "dataInicial": "2026-12-25",
-          "dataFinal": "2026-12-25",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23342",
-          "ativo": "Cabine 1 FZ. Pau da Imbira, S/N, Zona Rural Ouro Branco  Alagoas Brasil { THPN-ORB100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Luely  Santos",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Luely  Santos",
-          "status": "Finalizada",
-          "tarefa": "[THPN-ORB100-CABN1] - Religamento do THPN-ORB100-CABN1",
           "criticidade": "",
           "dataProgramada": "2026-12-25",
           "dataCriacao": "2026-12-25",
@@ -3551,12 +3570,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2900,
+      "historicoTotal": 2903,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6850,
+        "local": 6854,
         "remotoEmAberto": 0,
-        "localEmAberto": 25,
+        "localEmAberto": 26,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17266,12 +17285,29 @@
   },
   "ossPublicas": [
     {
+      "osId": "23385",
+      "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { AXIS-PTL300-INVR1.2 }",
+      "equipe": "",
+      "responsavel": "Joseildo Amorim ",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Joseildo Amorim ",
+      "status": "Não Iniciada",
+      "tarefa": "[AXIS-PTL300-INVR1.2] - Religamento do AXIS-PTL300-INVR1.2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-26",
+      "dataCriacao": "2026-12-26",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23378",
       "ativo": "Axis - Marialva 1 - PR  Marialva  Paraná Brasil { AXIS-MRV100 }",
       "equipe": "",
-      "responsavel": "Matheus Gois ",
+      "responsavel": "Marcos  Camargo",
       "criadoPor": "DavidNascimento",
-      "supervisor": "Matheus Gois ",
+      "supervisor": "Marcos  Camargo",
       "status": "Não Iniciada",
       "tarefa": "[AXIS-MRV100] - Religamento do AXIS-MRV100",
       "criticidade": "",
@@ -17289,14 +17325,15 @@
       "responsavel": "Carlos Bruno  Pessanha Pereira",
       "criadoPor": "DavidNascimento",
       "supervisor": "Carlos Bruno  Pessanha Pereira",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-FZL100] - Religamento do THPN-FZL100",
       "criticidade": "",
       "dataProgramada": "2026-12-25",
       "dataCriacao": "2026-12-25",
-      "dataInicial": "",
+      "dataInicial": "2026-12-26",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -22936,6 +22973,26 @@
       "atrasada": false
     },
     {
+      "osId": "23382",
+      "ativo": "Cabine 6  Capitão Poço  Pará Brasil { ATHN-CPP100-CABN6 }",
+      "equipe": "",
+      "responsavel": "Rúben Nunes da Silva ",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Rúben Nunes da Silva ",
+      "status": "Finalizados",
+      "tarefa": "[Cabine 6] - Religamento da Cabine 6",
+      "criticidade": "",
+      "dataProgramada": "2026-12-26",
+      "dataCriacao": "2026-12-26",
+      "dataInicial": "2026-12-26",
+      "dataFinal": "2026-12-26",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "23367",
       "ativo": "Thopen - Ceilândia 1 - DF BR 070 km 8,5 CH454 Ceilândia  Distrito Federal Brasil { THPN-CLN100 }",
       "equipe": "",
@@ -25214,29 +25271,10 @@
       "horasAteAbrir": 360.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "21637",
-      "ativo": "Transformador 1      { THPN-CNN100-TRFR1 }",
-      "equipe": "",
-      "responsavel": "Marcelo Lino de Souza ",
-      "criadoPor": "Milena Araújo",
-      "supervisor": "Marcelo Lino de Souza ",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-07",
-      "dataInicial": "2026-12-10",
-      "dataFinal": "2026-12-10",
-      "linkFracttal": "",
-      "horasAteAbrir": 72.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3973,
-  "totalGeral": 10735,
+  "historicoTotal": 3976,
+  "totalGeral": 10739,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
