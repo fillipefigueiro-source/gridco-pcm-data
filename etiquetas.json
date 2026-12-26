@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-26T14:11:18Z",
+  "geradoEm": "2026-12-26T15:04:11Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7623,
-        "emAberto": 28,
+        "total": 7624,
+        "emAberto": 29,
         "atrasadas": 22,
         "concluidas30d": 1003,
         "concluidas7d": 245,
-        "naSemanaCorrente": 189
+        "naSemanaCorrente": 190
       },
       "mttr": {
         "horas": 11.1,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W52",
-          "criadas": 189,
+          "criadas": 190,
           "finalizadas": 182
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7623,
-            "emAberto": 28
+            "total": 7624,
+            "emAberto": 29
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 28,
+      "total": 29,
       "atrasadas": 22,
       "porStatus": {
         "naoIniciada": 20,
-        "emProgresso": 0,
+        "emProgresso": 1,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 28
+        "(sem equipe)": 29
       },
       "oss": [
         {
@@ -373,14 +373,15 @@
           "responsavel": "Igor Silva ",
           "criadoPor": "DavidNascimento",
           "supervisor": "Igor Silva ",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[THPN-PRB100] - Religamento do THPN-PRB100",
           "criticidade": "",
           "dataProgramada": "2026-12-25",
           "dataCriacao": "2026-12-25",
-          "dataInicial": "",
+          "dataInicial": "2026-12-26",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 24.0,
           "modalidade": "local",
           "atrasada": true
         },
@@ -444,9 +445,9 @@
           "osId": "23351",
           "ativo": "Inversor 1.4 Huawei SUN2000-330KTL-H1    { THPN-ADS100-INVR1.4 }",
           "equipe": "",
-          "responsavel": "Igor Silva ",
+          "responsavel": "Milton Ramos ",
           "criadoPor": "LuelySantos",
-          "supervisor": "Igor Silva ",
+          "supervisor": "Milton Ramos ",
           "status": "Não Iniciada",
           "tarefa": "[Inversor 1.4] - Religamento do Inversor 1.4",
           "criticidade": "",
@@ -493,6 +494,24 @@
           "linkFracttal": "",
           "modalidade": "local",
           "atrasada": true
+        },
+        {
+          "osId": "23398",
+          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Não Iniciada",
+          "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
         },
         {
           "osId": "23397",
@@ -3608,9 +3627,9 @@
       "historicoTotal": 2910,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6863,
+        "local": 6864,
         "remotoEmAberto": 0,
-        "localEmAberto": 28,
+        "localEmAberto": 29,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17320,6 +17339,23 @@
   },
   "ossPublicas": [
     {
+      "osId": "23398",
+      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Não Iniciada",
+      "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-26",
+      "dataCriacao": "2026-12-26",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23397",
       "ativo": "Inversor 3.2 Sungrow SG75CX    { THPN-ORB100-INVR3.2 }",
       "equipe": "",
@@ -17428,14 +17464,15 @@
       "responsavel": "Igor Silva ",
       "criadoPor": "DavidNascimento",
       "supervisor": "Igor Silva ",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[THPN-PRB100] - Religamento do THPN-PRB100",
       "criticidade": "",
       "dataProgramada": "2026-12-25",
       "dataCriacao": "2026-12-25",
-      "dataInicial": "",
+      "dataInicial": "2026-12-26",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 24.0,
       "modalidade": "local"
     },
     {
@@ -17495,9 +17532,9 @@
       "osId": "23351",
       "ativo": "Inversor 1.4 Huawei SUN2000-330KTL-H1    { THPN-ADS100-INVR1.4 }",
       "equipe": "",
-      "responsavel": "Igor Silva ",
+      "responsavel": "Milton Ramos ",
       "criadoPor": "LuelySantos",
-      "supervisor": "Igor Silva ",
+      "supervisor": "Milton Ramos ",
       "status": "Não Iniciada",
       "tarefa": "[Inversor 1.4] - Religamento do Inversor 1.4",
       "criticidade": "",
@@ -25346,7 +25383,7 @@
     }
   ],
   "historicoTotal": 3983,
-  "totalGeral": 10748,
+  "totalGeral": 10749,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
