@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-27T18:19:32Z",
+  "geradoEm": "2026-12-27T19:12:10Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -9,16 +9,16 @@
       "cor": "#f59e0b",
       "kpis": {
         "total": 7662,
-        "emAberto": 33,
-        "atrasadas": 26,
-        "concluidas30d": 1011,
-        "concluidas7d": 244,
+        "emAberto": 32,
+        "atrasadas": 25,
+        "concluidas30d": 1012,
+        "concluidas7d": 245,
         "naSemanaCorrente": 228
       },
       "mttr": {
-        "horas": 11.13,
-        "label": "11h 8min",
-        "amostra": 1011
+        "horas": 11.14,
+        "label": "11h 9min",
+        "amostra": 1012
       },
       "tendencia4Semanas": [
         {
@@ -39,7 +39,7 @@
         {
           "semana": "W52",
           "criadas": 228,
-          "finalizadas": 216
+          "finalizadas": 217
         }
       ],
       "topOfensores": {
@@ -47,7 +47,7 @@
           {
             "nome": "(sem equipe)",
             "total": 7662,
-            "emAberto": 33
+            "emAberto": 32
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 33,
-      "atrasadas": 26,
+      "total": 32,
+      "atrasadas": 25,
       "porStatus": {
-        "naoIniciada": 22,
-        "emProgresso": 2,
+        "naoIniciada": 20,
+        "emProgresso": 3,
         "pausada": 9,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 33
+        "(sem equipe)": 32
       },
       "oss": [
         {
@@ -513,25 +513,6 @@
           "atrasada": true
         },
         {
-          "osId": "23398",
-          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
-          "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Rúben Nunes da Silva ",
-          "supervisor": "Carlos  Godoi",
-          "status": "pausado",
-          "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-26",
-          "dataCriacao": "2026-12-26",
-          "dataInicial": "2026-12-26",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
           "osId": "23396",
           "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
           "equipe": "",
@@ -574,14 +555,15 @@
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Carlos  Godoi",
-          "status": "Não Iniciada",
+          "status": "pausado",
           "tarefa": "[SKID 2] - Religamento do SKID 2",
           "criticidade": "",
           "dataProgramada": "2026-12-27",
           "dataCriacao": "2026-12-27",
-          "dataInicial": "",
+          "dataInicial": "2026-12-27",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -610,14 +592,15 @@
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Carlos  Godoi",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
           "criticidade": "",
           "dataProgramada": "2026-12-27",
           "dataCriacao": "2026-12-27",
-          "dataInicial": "",
+          "dataInicial": "2026-12-27",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -834,6 +817,26 @@
           "linkFracttal": "",
           "horasAteAbrir": 24.0,
           "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23398",
+          "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Rúben Nunes da Silva ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-26",
+          "dataCriacao": "2026-12-26",
+          "dataInicial": "2026-12-26",
+          "dataFinal": "2026-12-27",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 24.0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3676,34 +3679,14 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "14814",
-          "ativo": "2C - Ipixuna do Pará 1 - PA Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100 }",
-          "equipe": "",
-          "responsavel": "Wesllen  Castro",
-          "criadoPor": "Raphael Vitoriano",
-          "supervisor": "Wesllen  Castro",
-          "status": "Finalizados",
-          "tarefa": "[Usina] - Religamento da Usina",
-          "criticidade": "",
-          "dataProgramada": "2026-09-28",
-          "dataCriacao": "2026-09-28",
-          "dataInicial": "2026-09-29",
-          "dataFinal": "2026-09-29",
-          "linkFracttal": "",
-          "horasAteAbrir": 24.0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2923,
+      "historicoTotal": 2924,
       "subClassificacao": {
         "remoto": 760,
         "local": 6902,
         "remotoEmAberto": 0,
-        "localEmAberto": 33,
+        "localEmAberto": 32,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -17402,14 +17385,15 @@
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Carlos  Godoi",
-      "status": "Não Iniciada",
+      "status": "pausado",
       "tarefa": "[SKID 2] - Religamento do SKID 2",
       "criticidade": "",
       "dataProgramada": "2026-12-27",
       "dataCriacao": "2026-12-27",
-      "dataInicial": "",
+      "dataInicial": "2026-12-27",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17436,14 +17420,15 @@
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Carlos  Godoi",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
       "criticidade": "",
       "dataProgramada": "2026-12-27",
       "dataCriacao": "2026-12-27",
-      "dataInicial": "",
+      "dataInicial": "2026-12-27",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -17600,24 +17585,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
-      "osId": "23398",
-      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
-      "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Rúben Nunes da Silva ",
-      "supervisor": "Carlos  Godoi",
-      "status": "pausado",
-      "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
-      "criticidade": "",
-      "dataProgramada": "2026-12-26",
-      "dataCriacao": "2026-12-26",
-      "dataInicial": "2026-12-26",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -23389,6 +23356,26 @@
       "atrasada": false
     },
     {
+      "osId": "23398",
+      "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Rúben Nunes da Silva ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[2C-TPP100-SKID2] - Religamento do 2C-TPP100-SKID2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-26",
+      "dataCriacao": "2026-12-26",
+      "dataInicial": "2026-12-26",
+      "dataFinal": "2026-12-27",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 24.0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "23394",
       "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
       "equipe": "",
@@ -25484,29 +25471,9 @@
       "horasAteAbrir": 144.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "21815",
-      "ativo": "Inversor 5.10 SOLAREDGE SE100K    { CTS100-INVR5.10 }",
-      "equipe": "",
-      "responsavel": "Railson Gomes ",
-      "criadoPor": "Luely  Santos",
-      "supervisor": "Railson Gomes ",
-      "status": "Finalizados",
-      "tarefa": "[Inversor 5.10] - Religamento do Inversor 5.10",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-09",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "2026-12-22",
-      "linkFracttal": "",
-      "horasAteAbrir": 312.0,
-      "horasAteFechar": 0,
-      "modalidade": "local",
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3996,
+  "historicoTotal": 3997,
   "totalGeral": 10787,
   "verificacao": {
     "total": 0,
