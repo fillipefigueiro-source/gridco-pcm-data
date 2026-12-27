@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-27T19:12:10Z",
+  "geradoEm": "2026-12-27T20:18:56Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-21 .. 2026-12-27",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7662,
+        "total": 7667,
         "emAberto": 32,
         "atrasadas": 25,
-        "concluidas30d": 1012,
-        "concluidas7d": 245,
-        "naSemanaCorrente": 228
+        "concluidas30d": 1017,
+        "concluidas7d": 250,
+        "naSemanaCorrente": 233
       },
       "mttr": {
-        "horas": 11.14,
-        "label": "11h 9min",
-        "amostra": 1012
+        "horas": 11.09,
+        "label": "11h 5min",
+        "amostra": 1017
       },
       "tendencia4Semanas": [
         {
@@ -38,15 +38,15 @@
         },
         {
           "semana": "W52",
-          "criadas": 228,
-          "finalizadas": 217
+          "criadas": 233,
+          "finalizadas": 222
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7662,
+            "total": 7667,
             "emAberto": 32
           }
         ],
@@ -81,9 +81,9 @@
       "total": 32,
       "atrasadas": 25,
       "porStatus": {
-        "naoIniciada": 20,
+        "naoIniciada": 21,
         "emProgresso": 3,
-        "pausada": 9,
+        "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
@@ -549,13 +549,31 @@
           "atrasada": true
         },
         {
+          "osId": "23453",
+          "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
+          "equipe": "",
+          "responsavel": "Gabriel Oliveira ",
+          "criadoPor": "Luely  Santos",
+          "supervisor": "Gabriel Oliveira ",
+          "status": "Não Iniciada",
+          "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
+          "criticidade": "",
+          "dataProgramada": "2026-12-27",
+          "dataCriacao": "2026-12-27",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23449",
           "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
           "equipe": "",
           "responsavel": "Carlos  Godoi",
           "criadoPor": "Raphael Vitoriano ",
           "supervisor": "Carlos  Godoi",
-          "status": "pausado",
+          "status": "Em progresso",
           "tarefa": "[SKID 2] - Religamento do SKID 2",
           "criticidade": "",
           "dataProgramada": "2026-12-27",
@@ -582,25 +600,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23446",
-          "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
-          "equipe": "",
-          "responsavel": "Carlos  Godoi",
-          "criadoPor": "Raphael Vitoriano ",
-          "supervisor": "Carlos  Godoi",
-          "status": "Em progresso",
-          "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
-          "criticidade": "",
-          "dataProgramada": "2026-12-27",
-          "dataCriacao": "2026-12-27",
-          "dataInicial": "2026-12-27",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -680,6 +679,46 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "23451",
+          "ativo": "Thopen - Sítio dos Nogueiras 1 - GO Rodovia BR 040, KM 24 a KM 13 Cidade Ocidental  Goiás Brasil { THPN-SDN100 }",
+          "equipe": "",
+          "responsavel": "Janderson Miranda ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Janderson Miranda ",
+          "status": "Finalizados",
+          "tarefa": "[Thopen - Sítio dos Nogueiras 1 - GO] - Religamento do Thopen - Sítio dos Nogueiras 1 - GO",
+          "criticidade": "",
+          "dataProgramada": "2026-12-27",
+          "dataCriacao": "2026-12-27",
+          "dataInicial": "2026-12-27",
+          "dataFinal": "2026-12-27",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23446",
+          "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Carlos  Godoi",
+          "status": "Finalizados",
+          "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+          "criticidade": "",
+          "dataProgramada": "2026-12-27",
+          "dataCriacao": "2026-12-27",
+          "dataInicial": "2026-12-27",
+          "dataFinal": "2026-12-27",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
         {
           "osId": "23438",
           "ativo": "Cabine 1  Ipixuna  Pará Brasil { THPN-IPX100-CABN1 }",
@@ -3639,52 +3678,12 @@
           "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
-        },
-        {
-          "osId": "14860",
-          "ativo": "Thopen - Araçoiaba da Serra 2 - SP  Araçoiaba  São Paulo Brasil { THPN-ADS200 }",
-          "equipe": "",
-          "responsavel": "Cícero  Willian",
-          "criadoPor": "CíceroWillian",
-          "supervisor": "Cícero  Willian",
-          "status": "Finalizados",
-          "tarefa": "[THPN-ADS200] - Religamento do THPN-ADS200",
-          "criticidade": "",
-          "dataProgramada": "2026-09-29",
-          "dataCriacao": "2026-09-29",
-          "dataInicial": "2026-09-29",
-          "dataFinal": "2026-09-29",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "14859",
-          "ativo": "Thopen - Araçoiaba da Serra 1- SP  Araçoiaba  São Paulo Brasil { THPN-ADS100 }",
-          "equipe": "",
-          "responsavel": "Cícero  Willian",
-          "criadoPor": "CíceroWillian",
-          "supervisor": "Cícero  Willian",
-          "status": "Finalizados",
-          "tarefa": "[THPN-ADS100] - Religamento do THPN-ADS100",
-          "criticidade": "",
-          "dataProgramada": "2026-09-29",
-          "dataCriacao": "2026-09-29",
-          "dataInicial": "2026-09-29",
-          "dataFinal": "2026-09-29",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
         }
       ],
-      "historicoTotal": 2924,
+      "historicoTotal": 2929,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6902,
+        "local": 6907,
         "remotoEmAberto": 0,
         "localEmAberto": 32,
         "pctRemoto": 10,
@@ -17379,13 +17378,30 @@
   },
   "ossPublicas": [
     {
+      "osId": "23453",
+      "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
+      "equipe": "",
+      "responsavel": "Gabriel Oliveira ",
+      "criadoPor": "Luely  Santos",
+      "supervisor": "Gabriel Oliveira ",
+      "status": "Não Iniciada",
+      "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
+      "criticidade": "",
+      "dataProgramada": "2026-12-27",
+      "dataCriacao": "2026-12-27",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "modalidade": "local"
+    },
+    {
       "osId": "23449",
       "ativo": "SKID 2  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID2 }",
       "equipe": "",
       "responsavel": "Carlos  Godoi",
       "criadoPor": "Raphael Vitoriano ",
       "supervisor": "Carlos  Godoi",
-      "status": "pausado",
+      "status": "Em progresso",
       "tarefa": "[SKID 2] - Religamento do SKID 2",
       "criticidade": "",
       "dataProgramada": "2026-12-27",
@@ -17411,24 +17427,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
-      "osId": "23446",
-      "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
-      "equipe": "",
-      "responsavel": "Carlos  Godoi",
-      "criadoPor": "Raphael Vitoriano ",
-      "supervisor": "Carlos  Godoi",
-      "status": "Em progresso",
-      "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
-      "criticidade": "",
-      "dataProgramada": "2026-12-27",
-      "dataCriacao": "2026-12-27",
-      "dataInicial": "2026-12-27",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -23156,6 +23154,46 @@
       "atrasada": false
     },
     {
+      "osId": "23451",
+      "ativo": "Thopen - Sítio dos Nogueiras 1 - GO Rodovia BR 040, KM 24 a KM 13 Cidade Ocidental  Goiás Brasil { THPN-SDN100 }",
+      "equipe": "",
+      "responsavel": "Janderson Miranda ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Janderson Miranda ",
+      "status": "Finalizados",
+      "tarefa": "[Thopen - Sítio dos Nogueiras 1 - GO] - Religamento do Thopen - Sítio dos Nogueiras 1 - GO",
+      "criticidade": "",
+      "dataProgramada": "2026-12-27",
+      "dataCriacao": "2026-12-27",
+      "dataInicial": "2026-12-27",
+      "dataFinal": "2026-12-27",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
+      "osId": "23446",
+      "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Carlos  Godoi",
+      "status": "Finalizados",
+      "tarefa": "[2C-TPP100-SKID1] - Religamento do 2C-TPP100-SKID1",
+      "criticidade": "",
+      "dataProgramada": "2026-12-27",
+      "dataCriacao": "2026-12-27",
+      "dataInicial": "2026-12-27",
+      "dataFinal": "2026-12-27",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "23438",
       "ativo": "Cabine 1  Ipixuna  Pará Brasil { THPN-IPX100-CABN1 }",
       "equipe": "",
@@ -25433,48 +25471,10 @@
       "horasAteAbrir": 24.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "21851",
-      "ativo": "Inversor 1.8 Huawei SUN2000 – 250KTL – H1    { AXIS-LHN100-INVR1.8 }",
-      "equipe": "",
-      "responsavel": "Marcos Duarte ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Marcos Duarte ",
-      "status": "Finalizados",
-      "tarefa": "[Linhares 1][Inversor 1.8 Huawei SUN2000 – 250KTL – H1] - Abertura de chamado de garantia",
-      "criticidade": "",
-      "dataProgramada": "2026-12-09",
-      "dataCriacao": "2026-12-09",
-      "dataInicial": "2026-12-09",
-      "dataFinal": "2026-12-10",
-      "linkFracttal": "",
-      "horasAteAbrir": 0,
-      "horasAteFechar": 24.0,
-      "atrasada": false
-    },
-    {
-      "osId": "21841",
-      "ativo": "Transformador 5      { THPN-SGD100-TRFR5 }",
-      "equipe": "",
-      "responsavel": "Pedro Silvério ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Pedro Silvério ",
-      "status": "Finalizados",
-      "tarefa": "[Grid Co.] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-14",
-      "dataCriacao": "2026-12-09",
-      "dataInicial": "2026-12-15",
-      "dataFinal": "2026-12-15",
-      "linkFracttal": "",
-      "horasAteAbrir": 144.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3997,
-  "totalGeral": 10787,
+  "historicoTotal": 4002,
+  "totalGeral": 10792,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
