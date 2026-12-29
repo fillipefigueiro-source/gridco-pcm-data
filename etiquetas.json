@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-29T11:02:17Z",
+  "geradoEm": "2026-12-29T11:57:09Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-28 .. 2027-01-03",
   "tipologias": {
@@ -8,17 +8,17 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7713,
-        "emAberto": 19,
-        "atrasadas": 18,
-        "concluidas30d": 1005,
-        "concluidas7d": 247,
-        "naSemanaCorrente": 37
+        "total": 7716,
+        "emAberto": 18,
+        "atrasadas": 17,
+        "concluidas30d": 1009,
+        "concluidas7d": 251,
+        "naSemanaCorrente": 40
       },
       "mttr": {
         "horas": 10.55,
         "label": "10h 33min",
-        "amostra": 1005
+        "amostra": 1009
       },
       "tendencia4Semanas": [
         {
@@ -38,16 +38,16 @@
         },
         {
           "semana": "W53",
-          "criadas": 42,
-          "finalizadas": 38
+          "criadas": 45,
+          "finalizadas": 42
         }
       ],
       "topOfensores": {
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7713,
-            "emAberto": 19
+            "total": 7716,
+            "emAberto": 18
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 19,
-      "atrasadas": 18,
+      "total": 18,
+      "atrasadas": 17,
       "porStatus": {
-        "naoIniciada": 11,
+        "naoIniciada": 10,
         "emProgresso": 0,
         "pausada": 8,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 19
+        "(sem equipe)": 18
       },
       "oss": [
         {
@@ -333,24 +333,6 @@
           "atrasada": true
         },
         {
-          "osId": "23453",
-          "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
-          "equipe": "",
-          "responsavel": "Gabriel Oliveira ",
-          "criadoPor": "Luely  Santos",
-          "supervisor": "Gabriel Oliveira ",
-          "status": "Não Iniciada",
-          "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
-          "criticidade": "",
-          "dataProgramada": "2026-12-27",
-          "dataCriacao": "2026-12-27",
-          "dataInicial": "",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "modalidade": "local",
-          "atrasada": true
-        },
-        {
           "osId": "23551",
           "ativo": "SKID 1  Tupi Paulista  São Paulo Brasil { 2C-TPP100-SKID1 }",
           "equipe": "",
@@ -443,6 +425,26 @@
       ],
       "ossHistorico": [
         {
+          "osId": "23453",
+          "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
+          "equipe": "",
+          "responsavel": "Gabriel Oliveira ",
+          "criadoPor": "Luely  Santos",
+          "supervisor": "Gabriel Oliveira ",
+          "status": "Finalizados",
+          "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
+          "criticidade": "",
+          "dataProgramada": "2026-12-27",
+          "dataCriacao": "2026-12-27",
+          "dataInicial": "2026-12-29",
+          "dataFinal": "2026-12-29",
+          "linkFracttal": "",
+          "horasAteAbrir": 48.0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23437",
           "ativo": "Thopen - Canarana 2 - MT MT-110, S/N, Zona Rural Canarana  Mato Grosso Brasil { THPN-CNN200 }",
           "equipe": "",
@@ -459,6 +461,66 @@
           "linkFracttal": "",
           "horasAteAbrir": 0,
           "horasAteFechar": 48.0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23633",
+          "ativo": "Thopen - Matão 1 - SP Estrada Pedreira, S/N Matão  São Paulo Brasil { THPN-MTO100 }",
+          "equipe": "",
+          "responsavel": "Luely  Santos",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Luely  Santos",
+          "status": "Finalizada",
+          "tarefa": "[Thopen - Matão 1 - SP] - Religamento do Thopen - Matão 1 - SP",
+          "criticidade": "",
+          "dataProgramada": "2026-12-29",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "2026-12-29",
+          "dataFinal": "2026-12-29",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23625",
+          "ativo": "Thopen - Topázio (Matão 2) - SP Via Carl Fisher, 5350 Matão  São Paulo Brasil { THPN-TPZ100 }",
+          "equipe": "",
+          "responsavel": "Luely  Santos",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Luely  Santos",
+          "status": "Finalizada",
+          "tarefa": "[THPN-TPZ100] - Religamento do THPN-TPZ100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-29",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "2026-12-29",
+          "dataFinal": "2026-12-29",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
+          "osId": "23612",
+          "ativo": "Thopen - Santarém 1 e 2 - PA  Santarém  Pará Brasil { THPN-STR100 }",
+          "equipe": "",
+          "responsavel": "Luely  Santos",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Luely  Santos",
+          "status": "Finalizada",
+          "tarefa": "[THPN-STR100] - Religamento do THPN-STR100",
+          "criticidade": "",
+          "dataProgramada": "2026-12-29",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "2026-12-29",
+          "dataFinal": "2026-12-29",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "horasAteFechar": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -2023,86 +2085,6 @@
           "atrasada": false
         },
         {
-          "osId": "23403",
-          "ativo": "Cabine 2  Santarém  Pará Brasil { THPN-STR100-CABN2 }",
-          "equipe": "",
-          "responsavel": "Juliana Rogério ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Juliana Rogério ",
-          "status": "Finalizada",
-          "tarefa": "[Cabine 2] - Religamento da Cabine 2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-26",
-          "dataCriacao": "2026-12-26",
-          "dataInicial": "2026-12-26",
-          "dataFinal": "2026-12-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23402",
-          "ativo": "Cabine 1  Santarém  Pará Brasil { THPN-STR100-CABN1 }",
-          "equipe": "",
-          "responsavel": "Juliana Rogério ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Juliana Rogério ",
-          "status": "Finalizada",
-          "tarefa": "[STR100-CABN1] - Religamento do STR100-CABN1",
-          "criticidade": "",
-          "dataProgramada": "2026-12-26",
-          "dataCriacao": "2026-12-26",
-          "dataInicial": "2026-12-26",
-          "dataFinal": "2026-12-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23401",
-          "ativo": "Thopen - São Bento 5 - RJ  São Bento  Rio de Janeiro Brasil { THPN-SBT500 }",
-          "equipe": "",
-          "responsavel": "Juliana Rogério ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Juliana Rogério ",
-          "status": "Finalizada",
-          "tarefa": "[Thopen - São Bento 5 - RJ] - Religamento do Thopen - São Bento 5 - RJ",
-          "criticidade": "",
-          "dataProgramada": "2026-12-26",
-          "dataCriacao": "2026-12-26",
-          "dataInicial": "2026-12-26",
-          "dataFinal": "2026-12-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
-          "osId": "23400",
-          "ativo": "SKID 2 Rod. Balseiros do Rio Uruguai Guatambú  Santa Catarina Brasil { THPN-GTB100-SKID2 }",
-          "equipe": "",
-          "responsavel": "Pedro Oliveira ",
-          "criadoPor": "Juliana Rogério ",
-          "supervisor": "Pedro Oliveira ",
-          "status": "Finalizada",
-          "tarefa": "[SKID 2] - Religamento do SKID 2",
-          "criticidade": "",
-          "dataProgramada": "2026-12-26",
-          "dataCriacao": "2026-12-26",
-          "dataInicial": "2026-12-26",
-          "dataFinal": "2026-12-26",
-          "linkFracttal": "",
-          "horasAteAbrir": 0,
-          "horasAteFechar": 0,
-          "modalidade": "local",
-          "atrasada": false
-        },
-        {
           "osId": "20197",
           "ativo": "Inversor 1.1 Huawei SUN2000-100KTL-H1    { MAB200-INVR1.1 }",
           "equipe": "",
@@ -3443,12 +3425,12 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 2921,
+      "historicoTotal": 2925,
       "subClassificacao": {
         "remoto": 760,
-        "local": 6953,
+        "local": 6956,
         "remotoEmAberto": 0,
-        "localEmAberto": 19,
+        "localEmAberto": 18,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -3670,8 +3652,8 @@
       "icone": "ti-tool",
       "cor": "#10b981",
       "kpis": {
-        "total": 1283,
-        "emAberto": 139,
+        "total": 1294,
+        "emAberto": 150,
         "atrasadas": 52,
         "concluidas30d": 154,
         "concluidas7d": 17,
@@ -3700,7 +3682,7 @@
         },
         {
           "semana": "W53",
-          "criadas": 2,
+          "criadas": 13,
           "finalizadas": 2
         }
       ],
@@ -3708,8 +3690,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 1283,
-            "emAberto": 139
+            "total": 1294,
+            "emAberto": 150
           }
         ],
         "responsaveis": [
@@ -3740,16 +3722,16 @@
           }
         ]
       },
-      "total": 139,
+      "total": 150,
       "atrasadas": 52,
       "porStatus": {
-        "naoIniciada": 123,
+        "naoIniciada": 134,
         "emProgresso": 0,
         "pausada": 16,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 139
+        "(sem equipe)": 150
       },
       "oss": [
         {
@@ -4653,6 +4635,159 @@
           "atrasada": true
         },
         {
+          "osId": "23629",
+          "ativo": "Transformador 1  Tamura | 2.500 kVA    { APOL-IRM200-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Marcos Henrique Santos Novais ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Marcos Henrique Santos Novais ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23627",
+          "ativo": "Transformador 1  Tamura | 2.500 kVA    { APOL-GVT200-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Manoel Messias da Silva ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Manoel Messias da Silva ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23626",
+          "ativo": "Transformador 1      { ALLM-MRN100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Cláudio  Ferreira",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Cláudio  Ferreira",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23623",
+          "ativo": "Transformador 1 WEG     { 2C-UNI100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Ailton Leal ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Ailton Leal ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23622",
+          "ativo": "Infraestrutura Civil  Tupi Paulista  São Paulo Brasil { 2C-TPP100-INFC1 }",
+          "equipe": "",
+          "responsavel": "Carlos  Godoi",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Carlos  Godoi",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Infraestrutura",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23618",
+          "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Heitor Vidal ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Heitor Vidal ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23617",
+          "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
+          "equipe": "",
+          "responsavel": "Wesllen  Castro",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Wesllen  Castro",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23615",
+          "ativo": "Transformador 1 WEG     { 2C-APG100-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Adriano  Moraes",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Adriano  Moraes",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-04",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23630",
+          "ativo": "Transformador 4  WEG | seco | 1.250 kVA    { APOL-RDP100-TRFR4 }",
+          "equipe": "",
+          "responsavel": "Caio da Silva Cordeiro ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Caio da Silva Cordeiro ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-05",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
           "osId": "22549",
           "ativo": "Transformador 4 Gazquez     { IND100-TRFR4 }",
           "equipe": "",
@@ -4698,6 +4833,40 @@
           "criticidade": "",
           "dataProgramada": "2027-01-06",
           "dataCriacao": "2026-12-14",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23621",
+          "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX200-TRFR1 }",
+          "equipe": "",
+          "responsavel": "Heitor Vidal ",
+          "criadoPor": "Maria Luiza Oliveira",
+          "supervisor": "Heitor Vidal ",
+          "status": "Não Iniciada",
+          "tarefa": "[Grid Co.] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-07",
+          "dataCriacao": "2026-12-29",
+          "dataInicial": "",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "atrasada": false
+        },
+        {
+          "osId": "23632",
+          "ativo": "Transformador 5 COMTRAFO     { ATHN-TIM100-TRFR5 }",
+          "equipe": "",
+          "responsavel": "Luiz  Silva",
+          "criadoPor": "Davi Damasceno",
+          "supervisor": "Luiz  Silva",
+          "status": "Não Iniciada",
+          "tarefa": "[Athon] - MPM - Transformador",
+          "criticidade": "",
+          "dataProgramada": "2027-01-11",
+          "dataCriacao": "2026-12-29",
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
@@ -8992,16 +9161,16 @@
       "cor": "#ef4444",
       "kpis": {
         "total": 249,
-        "emAberto": 21,
-        "atrasadas": 18,
-        "concluidas30d": 39,
-        "concluidas7d": 5,
+        "emAberto": 20,
+        "atrasadas": 17,
+        "concluidas30d": 40,
+        "concluidas7d": 6,
         "naSemanaCorrente": 5
       },
       "mttr": {
-        "horas": 307.08,
-        "label": "12d 19h",
-        "amostra": 39
+        "horas": 306.0,
+        "label": "12d 18h",
+        "amostra": 40
       },
       "tendencia4Semanas": [
         {
@@ -9022,7 +9191,7 @@
         {
           "semana": "W53",
           "criadas": 3,
-          "finalizadas": 1
+          "finalizadas": 2
         }
       ],
       "topOfensores": {
@@ -9030,7 +9199,7 @@
           {
             "nome": "(sem equipe)",
             "total": 249,
-            "emAberto": 21
+            "emAberto": 20
           }
         ],
         "responsaveis": [
@@ -9061,16 +9230,16 @@
           }
         ]
       },
-      "total": 21,
-      "atrasadas": 18,
+      "total": 20,
+      "atrasadas": 17,
       "porStatus": {
         "naoIniciada": 14,
-        "emProgresso": 6,
+        "emProgresso": 5,
         "pausada": 1,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 21
+        "(sem equipe)": 20
       },
       "oss": [
         {
@@ -9242,24 +9411,6 @@
           "dataInicial": "",
           "dataFinal": "",
           "linkFracttal": "",
-          "atrasada": true
-        },
-        {
-          "osId": "22760",
-          "ativo": "Inversor 2.8 SOLAREDGE     { NVX200-INVR2.8 }",
-          "equipe": "",
-          "responsavel": "Luana Pereira ",
-          "criadoPor": "Luana Pereira",
-          "supervisor": "Luana Pereira ",
-          "status": "Em progresso",
-          "tarefa": "[Inversor 2.8] - Chamado em garantia - Inversor 2,8 - 18 - SJ3723 – 07B0C5000-D7",
-          "criticidade": "",
-          "dataProgramada": "2026-12-19",
-          "dataCriacao": "2026-12-18",
-          "dataInicial": "2026-12-22",
-          "dataFinal": "",
-          "linkFracttal": "",
-          "horasAteAbrir": 96.0,
           "atrasada": true
         },
         {
@@ -9439,6 +9590,25 @@
         }
       ],
       "ossHistorico": [
+        {
+          "osId": "22760",
+          "ativo": "Inversor 2.8 SOLAREDGE     { NVX200-INVR2.8 }",
+          "equipe": "",
+          "responsavel": "Luana Pereira ",
+          "criadoPor": "Luana Pereira",
+          "supervisor": "Luana Pereira ",
+          "status": "Finalizada",
+          "tarefa": "[Inversor 2.8] - Chamado em garantia - Inversor 2,8 - 18 - SJ3723 – 07B0C5000-D7",
+          "criticidade": "",
+          "dataProgramada": "2026-12-19",
+          "dataCriacao": "2026-12-18",
+          "dataInicial": "2026-12-22",
+          "dataFinal": "2026-12-29",
+          "linkFracttal": "",
+          "horasAteAbrir": 96.0,
+          "horasAteFechar": 168.0,
+          "atrasada": false
+        },
         {
           "osId": "23059",
           "ativo": "Inversor 1.2 Huawei SUN2000-250KTL-H1    { SMP100-INVR1.2 }",
@@ -10770,7 +10940,7 @@
           "atrasada": false
         }
       ],
-      "historicoTotal": 70
+      "historicoTotal": 71
     },
     "performance": {
       "label": "Performance",
@@ -10850,8 +11020,8 @@
       "total": 114,
       "atrasadas": 88,
       "porStatus": {
-        "naoIniciada": 103,
-        "emProgresso": 1,
+        "naoIniciada": 102,
+        "emProgresso": 2,
         "pausada": 10,
         "verificacao": 0
       },
@@ -12338,14 +12508,15 @@
           "responsavel": "Francisco  Santos",
           "criadoPor": "Gabriela Dias ",
           "supervisor": "Francisco  Santos",
-          "status": "Não Iniciada",
+          "status": "Em progresso",
           "tarefa": "[Inversor 2.8] - Recomposição de String",
           "criticidade": "",
           "dataProgramada": "2026-12-28",
           "dataCriacao": "2026-12-23",
-          "dataInicial": "",
+          "dataInicial": "2026-12-29",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 144.0,
           "atrasada": true
         },
         {
@@ -17128,6 +17299,182 @@
   },
   "ossPublicas": [
     {
+      "osId": "23632",
+      "ativo": "Transformador 5 COMTRAFO     { ATHN-TIM100-TRFR5 }",
+      "equipe": "",
+      "responsavel": "Luiz  Silva",
+      "criadoPor": "Davi Damasceno",
+      "supervisor": "Luiz  Silva",
+      "status": "Não Iniciada",
+      "tarefa": "[Athon] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-11",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23630",
+      "ativo": "Transformador 4  WEG | seco | 1.250 kVA    { APOL-RDP100-TRFR4 }",
+      "equipe": "",
+      "responsavel": "Caio da Silva Cordeiro ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Caio da Silva Cordeiro ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-05",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23629",
+      "ativo": "Transformador 1  Tamura | 2.500 kVA    { APOL-IRM200-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Marcos Henrique Santos Novais ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Marcos Henrique Santos Novais ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23627",
+      "ativo": "Transformador 1  Tamura | 2.500 kVA    { APOL-GVT200-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Manoel Messias da Silva ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Manoel Messias da Silva ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23626",
+      "ativo": "Transformador 1      { ALLM-MRN100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Cláudio  Ferreira",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Cláudio  Ferreira",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23623",
+      "ativo": "Transformador 1 WEG     { 2C-UNI100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Ailton Leal ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Ailton Leal ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23622",
+      "ativo": "Infraestrutura Civil  Tupi Paulista  São Paulo Brasil { 2C-TPP100-INFC1 }",
+      "equipe": "",
+      "responsavel": "Carlos  Godoi",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Carlos  Godoi",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Infraestrutura",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23621",
+      "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX200-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Heitor Vidal ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Heitor Vidal ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-07",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23618",
+      "ativo": "Transformador 1  WEG | seco | 2.700 kVA    { 2C-NPX100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Heitor Vidal ",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Heitor Vidal ",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23617",
+      "ativo": "Cabine 1 Fazenda Santa Cecília S/N Ipixuna do Pará  Pará Brasil { 2C-IPX100-CABN1 }",
+      "equipe": "",
+      "responsavel": "Wesllen  Castro",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Wesllen  Castro",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Cabine de Medição",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
+      "osId": "23615",
+      "ativo": "Transformador 1 WEG     { 2C-APG100-TRFR1 }",
+      "equipe": "",
+      "responsavel": "Adriano  Moraes",
+      "criadoPor": "Maria Luiza Oliveira",
+      "supervisor": "Adriano  Moraes",
+      "status": "Não Iniciada",
+      "tarefa": "[Grid Co.] - MPM - Transformador",
+      "criticidade": "",
+      "dataProgramada": "2027-01-04",
+      "dataCriacao": "2026-12-29",
+      "dataInicial": "",
+      "dataFinal": "",
+      "linkFracttal": ""
+    },
+    {
       "osId": "23602",
       "ativo": "Thopen - Coração 1 e 2 - SC Estrada Vargem Bonita a Celulose Irani, Km 8, Glebas 1 e 2, s/nº Vargem Bonita  Santa Catarina Brasil { THPN-COR100 }",
       "equipe": "",
@@ -17518,23 +17865,6 @@
       "linkFracttal": ""
     },
     {
-      "osId": "23453",
-      "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
-      "equipe": "",
-      "responsavel": "Gabriel Oliveira ",
-      "criadoPor": "Luely  Santos",
-      "supervisor": "Gabriel Oliveira ",
-      "status": "Não Iniciada",
-      "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
-      "criticidade": "",
-      "dataProgramada": "2026-12-27",
-      "dataCriacao": "2026-12-27",
-      "dataInicial": "",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "modalidade": "local"
-    },
-    {
       "osId": "23364",
       "ativo": "Thopen - Alto Paraná 1 - PR Sítio Olho D'água s/n Alto Paraná  Paraná Brasil { THPN-APR100 }",
       "equipe": "",
@@ -17802,14 +18132,15 @@
       "responsavel": "Francisco  Santos",
       "criadoPor": "Gabriela Dias ",
       "supervisor": "Francisco  Santos",
-      "status": "Não Iniciada",
+      "status": "Em progresso",
       "tarefa": "[Inversor 2.8] - Recomposição de String",
       "criticidade": "",
       "dataProgramada": "2026-12-28",
       "dataCriacao": "2026-12-23",
-      "dataInicial": "",
+      "dataInicial": "2026-12-29",
       "dataFinal": "",
-      "linkFracttal": ""
+      "linkFracttal": "",
+      "horasAteAbrir": 144.0
     },
     {
       "osId": "23154",
@@ -19111,23 +19442,6 @@
       "dataInicial": "",
       "dataFinal": "",
       "linkFracttal": ""
-    },
-    {
-      "osId": "22760",
-      "ativo": "Inversor 2.8 SOLAREDGE     { NVX200-INVR2.8 }",
-      "equipe": "",
-      "responsavel": "Luana Pereira ",
-      "criadoPor": "Luana Pereira",
-      "supervisor": "Luana Pereira ",
-      "status": "Em progresso",
-      "tarefa": "[Inversor 2.8] - Chamado em garantia - Inversor 2,8 - 18 - SJ3723 – 07B0C5000-D7",
-      "criticidade": "",
-      "dataProgramada": "2026-12-19",
-      "dataCriacao": "2026-12-18",
-      "dataInicial": "2026-12-22",
-      "dataFinal": "",
-      "linkFracttal": "",
-      "horasAteAbrir": 96.0
     },
     {
       "osId": "22757",
@@ -22185,6 +22499,26 @@
   ],
   "ossHistorico": [
     {
+      "osId": "23453",
+      "ativo": "Inversor 2.8 SOLAREDGE     { RNGD-NVX200-INVR2.8 }",
+      "equipe": "",
+      "responsavel": "Gabriel Oliveira ",
+      "criadoPor": "Luely  Santos",
+      "supervisor": "Gabriel Oliveira ",
+      "status": "Finalizados",
+      "tarefa": "[Inversor 2.8] - Religamento do Inversor 2.8",
+      "criticidade": "",
+      "dataProgramada": "2026-12-27",
+      "dataCriacao": "2026-12-27",
+      "dataInicial": "2026-12-29",
+      "dataFinal": "2026-12-29",
+      "linkFracttal": "",
+      "horasAteAbrir": 48.0,
+      "horasAteFechar": 0,
+      "modalidade": "local",
+      "atrasada": false
+    },
+    {
       "osId": "22479",
       "ativo": "Transformador 1 WEG     { SLG200-TRFR1 }",
       "equipe": "",
@@ -25039,29 +25373,10 @@
       "horasAteAbrir": 48.0,
       "horasAteFechar": 0,
       "atrasada": false
-    },
-    {
-      "osId": "20776",
-      "ativo": "Transformador 6 COMTRAFO     { CPP100-TRFR6 }",
-      "equipe": "",
-      "responsavel": "Gilson Souza ",
-      "criadoPor": "Maria Luiza Oliveira",
-      "supervisor": "Gilson Souza ",
-      "status": "Finalizados",
-      "tarefa": "[Athon] - MPM - Transformador",
-      "criticidade": "",
-      "dataProgramada": "2026-12-07",
-      "dataCriacao": "2026-11-27",
-      "dataInicial": "2026-12-01",
-      "dataFinal": "2026-12-01",
-      "linkFracttal": "",
-      "horasAteAbrir": 96.0,
-      "horasAteFechar": 0,
-      "atrasada": false
     }
   ],
-  "historicoTotal": 3975,
-  "totalGeral": 10859,
+  "historicoTotal": 3980,
+  "totalGeral": 10873,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
