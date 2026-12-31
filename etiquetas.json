@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-31T17:13:29Z",
+  "geradoEm": "2026-12-31T18:23:15Z",
   "fonte": "BD_Relatorio Semanal.xlsx",
   "semana": "2026-12-28 .. 2027-01-03",
   "tipologias": {
@@ -8,12 +8,12 @@
       "icone": "ti-bolt",
       "cor": "#f59e0b",
       "kpis": {
-        "total": 7782,
-        "emAberto": 16,
+        "total": 7783,
+        "emAberto": 17,
         "atrasadas": 11,
         "concluidas30d": 1028,
         "concluidas7d": 241,
-        "naSemanaCorrente": 106
+        "naSemanaCorrente": 107
       },
       "mttr": {
         "horas": 9.95,
@@ -38,7 +38,7 @@
         },
         {
           "semana": "W53",
-          "criadas": 111,
+          "criadas": 112,
           "finalizadas": 106
         }
       ],
@@ -46,8 +46,8 @@
         "clusters": [
           {
             "nome": "(sem equipe)",
-            "total": 7782,
-            "emAberto": 16
+            "total": 7783,
+            "emAberto": 17
           }
         ],
         "responsaveis": [
@@ -78,16 +78,16 @@
           }
         ]
       },
-      "total": 16,
+      "total": 17,
       "atrasadas": 11,
       "porStatus": {
-        "naoIniciada": 10,
-        "emProgresso": 0,
-        "pausada": 6,
+        "naoIniciada": 9,
+        "emProgresso": 1,
+        "pausada": 7,
         "verificacao": 0
       },
       "porEquipe": {
-        "(sem equipe)": 16
+        "(sem equipe)": 17
       },
       "oss": [
         {
@@ -294,14 +294,14 @@
           "atrasada": true
         },
         {
-          "osId": "23963",
-          "ativo": "Inversor 3.2 Sungrow SG75CX    { THPN-ORB100-INVR3.2 }",
+          "osId": "23967",
+          "ativo": "Axis - Petrolina 3 - PE  Petrolina  Pernambuco Brasil { AXIS-PTL300 }",
           "equipe": "",
-          "responsavel": "Ricardo Silva ",
-          "criadoPor": "LuelySantos",
-          "supervisor": "Ricardo Silva ",
+          "responsavel": "Joseildo Amorim ",
+          "criadoPor": "Raphael Vitoriano ",
+          "supervisor": "Joseildo Amorim ",
           "status": "Não Iniciada",
-          "tarefa": "[Inversor 3.2] - Religamento do Inversor 3.2",
+          "tarefa": "[Axis - Petrolina 3 - PE] - Religamento do Axis - Petrolina 3 - PE",
           "criticidade": "",
           "dataProgramada": "2026-12-31",
           "dataCriacao": "2026-12-31",
@@ -312,20 +312,40 @@
           "atrasada": false
         },
         {
+          "osId": "23963",
+          "ativo": "Inversor 3.2 Sungrow SG75CX    { THPN-ORB100-INVR3.2 }",
+          "equipe": "",
+          "responsavel": "Ricardo Silva ",
+          "criadoPor": "LuelySantos",
+          "supervisor": "Ricardo Silva ",
+          "status": "Em progresso",
+          "tarefa": "[Inversor 3.2] - Religamento do Inversor 3.2",
+          "criticidade": "",
+          "dataProgramada": "2026-12-31",
+          "dataCriacao": "2026-12-31",
+          "dataInicial": "2026-12-31",
+          "dataFinal": "",
+          "linkFracttal": "",
+          "horasAteAbrir": 0,
+          "modalidade": "local",
+          "atrasada": false
+        },
+        {
           "osId": "23962",
           "ativo": "Cabine 2 FZ. Pau da Imbira, S/N, Zona Rural Ouro Branco  Alagoas Brasil { THPN-ORB100-CABN2 }",
           "equipe": "",
           "responsavel": "Ricardo Silva ",
           "criadoPor": "LuelySantos",
           "supervisor": "Ricardo Silva ",
-          "status": "Não Iniciada",
+          "status": "pausado",
           "tarefa": "[THPN-ORB100-CABN2] - Religamento do THPN-ORB100-CABN2",
           "criticidade": "",
           "dataProgramada": "2026-12-31",
           "dataCriacao": "2026-12-31",
-          "dataInicial": "",
+          "dataInicial": "2026-12-31",
           "dataFinal": "",
           "linkFracttal": "",
+          "horasAteAbrir": 0,
           "modalidade": "local",
           "atrasada": false
         },
@@ -3390,9 +3410,9 @@
       "historicoTotal": 2935,
       "subClassificacao": {
         "remoto": 760,
-        "local": 7022,
+        "local": 7023,
         "remotoEmAberto": 0,
-        "localEmAberto": 16,
+        "localEmAberto": 17,
         "pctRemoto": 10,
         "alerta": true
       },
@@ -18835,14 +18855,14 @@
   },
   "ossPublicas": [
     {
-      "osId": "23963",
-      "ativo": "Inversor 3.2 Sungrow SG75CX    { THPN-ORB100-INVR3.2 }",
+      "osId": "23967",
+      "ativo": "Axis - Petrolina 3 - PE  Petrolina  Pernambuco Brasil { AXIS-PTL300 }",
       "equipe": "",
-      "responsavel": "Ricardo Silva ",
-      "criadoPor": "LuelySantos",
-      "supervisor": "Ricardo Silva ",
+      "responsavel": "Joseildo Amorim ",
+      "criadoPor": "Raphael Vitoriano ",
+      "supervisor": "Joseildo Amorim ",
       "status": "Não Iniciada",
-      "tarefa": "[Inversor 3.2] - Religamento do Inversor 3.2",
+      "tarefa": "[Axis - Petrolina 3 - PE] - Religamento do Axis - Petrolina 3 - PE",
       "criticidade": "",
       "dataProgramada": "2026-12-31",
       "dataCriacao": "2026-12-31",
@@ -18852,20 +18872,39 @@
       "modalidade": "local"
     },
     {
+      "osId": "23963",
+      "ativo": "Inversor 3.2 Sungrow SG75CX    { THPN-ORB100-INVR3.2 }",
+      "equipe": "",
+      "responsavel": "Ricardo Silva ",
+      "criadoPor": "LuelySantos",
+      "supervisor": "Ricardo Silva ",
+      "status": "Em progresso",
+      "tarefa": "[Inversor 3.2] - Religamento do Inversor 3.2",
+      "criticidade": "",
+      "dataProgramada": "2026-12-31",
+      "dataCriacao": "2026-12-31",
+      "dataInicial": "2026-12-31",
+      "dataFinal": "",
+      "linkFracttal": "",
+      "horasAteAbrir": 0,
+      "modalidade": "local"
+    },
+    {
       "osId": "23962",
       "ativo": "Cabine 2 FZ. Pau da Imbira, S/N, Zona Rural Ouro Branco  Alagoas Brasil { THPN-ORB100-CABN2 }",
       "equipe": "",
       "responsavel": "Ricardo Silva ",
       "criadoPor": "LuelySantos",
       "supervisor": "Ricardo Silva ",
-      "status": "Não Iniciada",
+      "status": "pausado",
       "tarefa": "[THPN-ORB100-CABN2] - Religamento do THPN-ORB100-CABN2",
       "criticidade": "",
       "dataProgramada": "2026-12-31",
       "dataCriacao": "2026-12-31",
-      "dataInicial": "",
+      "dataInicial": "2026-12-31",
       "dataFinal": "",
       "linkFracttal": "",
+      "horasAteAbrir": 0,
       "modalidade": "local"
     },
     {
@@ -28304,7 +28343,7 @@
     }
   ],
   "historicoTotal": 3992,
-  "totalGeral": 11056,
+  "totalGeral": 11057,
   "verificacao": {
     "total": 0,
     "atrasadas": 0,
